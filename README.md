@@ -6,30 +6,43 @@ Work is organised by internship level. Each level folder holds that level's
 project files directly (no per-task subfolders).
 
 ```
-BASIC LEVEL/          # TaskFlow — responsive SaaS landing page
+BASIC LEVEL/
+├── Task 1/           # TaskFlow — responsive SaaS landing page
+└── Task 2/           # TaskFlow — interactive registration form
 INTERMEDIATE LEVEL/   # (coming next)
 ADVANCE LEVEL/        # (coming next)
 ```
 
-## BASIC LEVEL — TaskFlow
+## BASIC LEVEL
 
-A modern, fully responsive SaaS landing page for a fictional productivity
-platform, built with HTML5, CSS3 and vanilla JavaScript (no frameworks).
+Both tasks share one TaskFlow design system and link to each other.
 
-**Files**
+### Task 1 — Landing page
 
-- `BASIC LEVEL/index.html` — semantic markup
-- `BASIC LEVEL/style.css` — design tokens, layout, animations, media queries
-- `BASIC LEVEL/script.js` — mobile nav, smooth scroll, reveals, FAQ accordion
-- `BASIC LEVEL/README.md` — full project documentation
+A modern, fully responsive SaaS landing page built with HTML5, CSS3 and vanilla
+JavaScript (no frameworks), including a light/dark theme toggle.
 
-**Run it:** open `BASIC LEVEL/index.html` in a browser, or use VS Code's
-*Live Server* extension. You can also run:
+- `BASIC LEVEL/Task 1/index.html`
+- `BASIC LEVEL/Task 1/style.css`
+- `BASIC LEVEL/Task 1/script.js`
+
+### Task 2 — Interactive registration form
+
+An account creation form with real-time validation, password strength feedback,
+show/hide password buttons and a success modal.
+
+- `BASIC LEVEL/Task 2/index.html`
+- `BASIC LEVEL/Task 2/style.css`
+- `BASIC LEVEL/Task 2/script.js`
+
+**Run it:** open either `index.html` in a browser, or use VS Code's *Live Server*
+extension. Or serve the folder:
 
 ```bash
 cd "BASIC LEVEL"
 python3 -m http.server 8000
-# then visit http://localhost:8000
+# Task 1 → http://localhost:8000/Task%201/index.html
+# Task 2 → http://localhost:8000/Task%202/index.html
 ```
 
 ## Tech
