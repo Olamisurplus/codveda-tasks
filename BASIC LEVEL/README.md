@@ -41,15 +41,39 @@ script.js     # navigation, smooth scroll, reveals, ripple, FAQ accordion
 
 | Token | Value |
 |---|---|
-| Background | `#0B1020` |
-| Card | `#151D33` |
+| Background (dark) | `#0B1020` |
+| Card (dark) | `#151D33` |
+| Background (light) | `#F5F7FC` |
+| Card (light) | `#FFFFFF` |
 | Primary accent | `#8B5CF6` |
 | Secondary accent | `#38BDF8` |
 | Text | `#F8FAFC` |
-| Muted text | `#94A3B8` |
+| Muted text | `#94A3B8` (dark) / `#52627A` (light) |
 
 Typography is **Inter** (with a system-font fallback), gradients and soft shadows are
 used sparingly, and cards use a subtle gradient hairline on hover.
+
+## Dark & light mode
+
+The page ships with **two themes** and a toggle in the header (sun / moon icon).
+
+- **Dark** is the default (matches the design brief).
+- **Light** remaps the same design tokens, so every component adapts — cards,
+  dashboard preview, accordion, CTA panel and footer included.
+- The choice is saved to `localStorage` (`taskflow-theme`) and restored on the
+  next visit. A tiny inline script in `<head>` applies it **before first paint**,
+  so there is no flash of the wrong theme.
+- Visitors who have never chosen follow their OS setting
+  (`prefers-color-scheme`), and live OS changes are respected too.
+- The button exposes `aria-pressed` and an `aria-label` that names the mode it
+  will switch to; the `<meta name="theme-color">` value updates with the theme.
+- Colours were checked for WCAG AA contrast in **both** themes.
+
+Toggle it in the browser, or from the console:
+
+```js
+document.documentElement.setAttribute("data-theme", "light"); // or "dark"
+```
 
 ## JavaScript features
 
@@ -59,6 +83,7 @@ used sparingly, and cards use a subtle gradient hairline on hover.
 - Button ripple on click
 - FAQ accordion — one answer at a time, `aria-expanded` / `aria-controls`
 - Active nav link tracking
+- Light / dark theme switch with saved preference
 - Automatic footer year
 
 ## Responsiveness

@@ -24,6 +24,8 @@
 
 /* ============================ 01. DESIGN TOKENS ========================= */
 :root {
+  color-scheme: dark;
+
   /* Brand palette (from the brief) */
   --bg: #0b1020;
   --bg-alt: #0e1427;
@@ -40,9 +42,43 @@
 
   --border: rgba(148, 163, 184, 0.16);
   --border-strong: rgba(148, 163, 184, 0.3);
+  --border-brand: rgba(139, 92, 246, 0.32);
+  --hairline: rgba(148, 163, 184, 0.1);
+
+  /* Themeable surfaces — remapped by the light theme in section 18 */
+  --surface-header: rgba(11, 16, 32, 0.72);
+  --surface-header-solid: rgba(11, 16, 32, 0.9);
+  --surface-nav: rgba(11, 16, 32, 0.98);
+  --surface-toggle: rgba(21, 29, 51, 0.7);
+  --surface-panel: rgba(26, 35, 64, 0.6);
+  --surface-panel-strong: rgba(26, 35, 64, 0.85);
+  --surface-task: rgba(11, 16, 32, 0.5);
+  --surface-dashbar: rgba(11, 16, 32, 0.55);
+  --surface-alt: rgba(21, 29, 51, 0.55);
+  --surface-step: rgba(21, 29, 51, 0.7);
+  --surface-subtle: rgba(148, 163, 184, 0.08);
+  --surface-subtle-hover: rgba(148, 163, 184, 0.16);
+  --surface-brand: rgba(139, 92, 246, 0.14);
+  --surface-brand-strong: rgba(139, 92, 246, 0.2);
+
+  --footer-bg: #080d19;
+  --cta-grad-1: #171f38;
+  --cta-grad-2: #111933;
+  --hero-glow: rgba(139, 92, 246, 0.35);
+
+  --on-accent: #0b1020;
+  --avatar-ink: #0b1020; /* fixed: avatars are always light pastel */
+  --ring-track: rgba(148, 163, 184, 0.18);
+  --checkbox-border: #4b5a7d;
+  --dot: #2b3757;
+  --positive: #34d399;
+  --body-glow-1: rgba(139, 92, 246, 0.18);
+  --body-glow-2: rgba(56, 189, 248, 0.12);
 
   /* Effects */
   --gradient-brand: linear-gradient(120deg, var(--primary) 0%, var(--secondary) 100%);
+  /* Buttons use a deeper purple -> indigo ramp so white labels stay AA on every stop */
+  --btn-grad: linear-gradient(120deg, #7c3aed 0%, #4f46e5 100%);
   --shadow-sm: 0 2px 8px rgba(3, 7, 18, 0.4);
   --shadow: 0 18px 40px -18px rgba(3, 7, 18, 0.9);
   --shadow-lg: 0 40px 80px -32px rgba(3, 7, 18, 0.95);
@@ -90,8 +126,8 @@ body {
   background-color: var(--bg);
   /* Subtle ambient glows — no images, so nothing to load or distort */
   background-image:
-    radial-gradient(1000px 520px at 78% -10%, rgba(139, 92, 246, 0.18), transparent 60%),
-    radial-gradient(900px 480px at 8% 6%, rgba(56, 189, 248, 0.12), transparent 62%);
+    radial-gradient(1000px 520px at 78% -10%, var(--body-glow-1), transparent 60%),
+    radial-gradient(900px 480px at 8% 6%, var(--body-glow-2), transparent 62%);
   background-repeat: no-repeat;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -168,7 +204,7 @@ button {
   padding: 0.7rem 1.15rem;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #0b1020;
+  color: var(--on-accent);
   background: var(--secondary);
   border-radius: 0 0 var(--radius-sm) var(--radius-sm);
   transition: top 0.2s var(--ease);
@@ -232,7 +268,7 @@ button {
 
 .btn--primary {
   color: #fff;
-  background: var(--gradient-brand);
+  background: var(--btn-grad);
   box-shadow: 0 10px 26px -12px rgba(139, 92, 246, 0.9);
 }
 
@@ -243,14 +279,14 @@ button {
 
 .btn--ghost {
   color: var(--text);
-  background: rgba(148, 163, 184, 0.08);
+  background: var(--surface-subtle);
   border-color: var(--border-strong);
 }
 
 .btn--ghost:hover {
   transform: translateY(-2px);
-  background: rgba(148, 163, 184, 0.16);
-  border-color: rgba(148, 163, 184, 0.5);
+  background: var(--surface-subtle-hover);
+  border-color: var(--border-strong);
 }
 
 .btn:active {
@@ -279,7 +315,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(11, 16, 32, 0.72);
+  background: var(--surface-header);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid transparent;
@@ -288,7 +324,7 @@ button {
 }
 
 .site-header.is-scrolled {
-  background: rgba(11, 16, 32, 0.9);
+  background: var(--surface-header-solid);
   border-bottom-color: var(--border);
   box-shadow: 0 12px 30px -24px rgba(0, 0, 0, 0.9);
 }
@@ -332,7 +368,7 @@ button {
   padding: 0 11px;
   border: 1px solid var(--border-strong);
   border-radius: 12px;
-  background: rgba(21, 29, 51, 0.7);
+  background: var(--surface-toggle);
   transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease);
 }
 
@@ -371,7 +407,7 @@ button {
   max-height: 0;
   padding-inline: var(--gutter);
   overflow: hidden;
-  background: rgba(11, 16, 32, 0.98);
+  background: var(--surface-nav);
   border-bottom: 1px solid transparent;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -408,12 +444,57 @@ button {
 .nav__link:hover,
 .nav__link.is-active {
   color: var(--text);
-  background: rgba(139, 92, 246, 0.14);
+  background: var(--surface-brand);
 }
 
 .nav__cta {
   margin-top: 0.5rem;
   width: 100%;
+}
+
+/* Header right-hand cluster: theme toggle + hamburger */
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Light / dark theme toggle */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--text);
+  background: var(--surface-toggle);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease),
+    background-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.theme-toggle:hover {
+  color: var(--primary);
+  border-color: var(--border-brand);
+  transform: translateY(-1px);
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Moon is hidden in dark mode (the sun means "switch to light") */
+.theme-toggle__icon--moon {
+  display: none;
+}
+
+[data-theme="light"] .theme-toggle__icon--sun {
+  display: none;
+}
+
+[data-theme="light"] .theme-toggle__icon--moon {
+  display: block;
 }
 
 /* ================================ 06. HERO ============================== */
@@ -429,7 +510,7 @@ button {
   right: -8rem;
   width: 30rem;
   height: 30rem;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.35), transparent 65%);
+  background: radial-gradient(circle, var(--hero-glow), transparent 65%);
   filter: blur(30px);
   pointer-events: none;
 }
@@ -449,8 +530,8 @@ button {
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--muted-strong);
-  background: rgba(139, 92, 246, 0.12);
-  border: 1px solid rgba(139, 92, 246, 0.32);
+  background: var(--surface-brand);
+  border: 1px solid var(--border-brand);
   border-radius: 999px;
 }
 
@@ -507,7 +588,7 @@ button {
   margin-left: -10px;
   font-size: 0.72rem;
   font-weight: 700;
-  color: #0b1020;
+  color: var(--avatar-ink);
   background: linear-gradient(135deg, #c4b5fd, #7dd3fc);
   border: 2px solid var(--bg);
   border-radius: 50%;
@@ -567,7 +648,7 @@ button {
   align-items: center;
   gap: 0.7rem;
   padding: 0.75rem 1rem;
-  background: rgba(11, 16, 32, 0.55);
+  background: var(--surface-dashbar);
   border-bottom: 1px solid var(--border);
 }
 
@@ -580,7 +661,7 @@ button {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #2b3757;
+  background: var(--dot);
 }
 
 .dash__dots i:nth-child(1) { background: #f87171; }
@@ -604,7 +685,7 @@ button {
   height: 24px;
   font-size: 0.62rem;
   font-weight: 700;
-  color: #0b1020;
+  color: var(--avatar-ink);
   background: linear-gradient(135deg, #c4b5fd, #7dd3fc);
   border-radius: 50%;
 }
@@ -624,7 +705,7 @@ button {
 
 .mini {
   padding: 0.65rem 0.7rem;
-  background: rgba(26, 35, 64, 0.85);
+  background: var(--surface-panel-strong);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
 }
@@ -651,7 +732,7 @@ button {
 }
 
 .mini__delta--up {
-  color: #34d399;
+  color: var(--positive);
 }
 
 /* Panels */
@@ -662,7 +743,7 @@ button {
 
 .panel {
   padding: 0.85rem;
-  background: rgba(26, 35, 64, 0.6);
+  background: var(--surface-panel);
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
@@ -697,8 +778,8 @@ button {
   align-items: center;
   gap: 0.55rem;
   padding: 0.5rem 0.6rem;
-  background: rgba(11, 16, 32, 0.5);
-  border: 1px solid rgba(148, 163, 184, 0.1);
+  background: var(--surface-task);
+  border: 1px solid var(--hairline);
   border-radius: 8px;
 }
 
@@ -707,7 +788,7 @@ button {
   flex: none;
   width: 14px;
   height: 14px;
-  border: 1.6px solid #4b5a7d;
+  border: 1.6px solid var(--checkbox-border);
   border-radius: 4px;
 }
 
@@ -785,7 +866,7 @@ button {
 }
 
 .ring__track {
-  stroke: rgba(148, 163, 184, 0.18);
+  stroke: var(--ring-track);
 }
 
 .ring__value {
@@ -864,7 +945,7 @@ button {
 }
 
 .section--alt {
-  background: linear-gradient(180deg, rgba(21, 29, 51, 0.55), rgba(11, 16, 32, 0));
+  background: linear-gradient(180deg, var(--surface-alt), transparent);
   border-block: 1px solid var(--border);
 }
 
@@ -976,7 +1057,7 @@ button {
 .step {
   position: relative;
   padding: 1.6rem;
-  background: rgba(21, 29, 51, 0.7);
+  background: var(--surface-step);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   transition: border-color 0.35s var(--ease), transform 0.35s var(--ease);
@@ -1085,7 +1166,8 @@ button {
 }
 
 .accordion__item.is-open {
-  border-color: rgba(139, 92, 246, 0.45);
+  border-color: var(--border-brand);
+  box-shadow: var(--shadow-sm);
 }
 
 .accordion__heading {
@@ -1117,7 +1199,7 @@ button {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: rgba(139, 92, 246, 0.18);
+  background: var(--surface-brand);
   transition: background-color 0.3s var(--ease), transform 0.35s var(--ease);
 }
 
@@ -1175,8 +1257,8 @@ button {
   text-align: center;
   background:
     radial-gradient(600px 240px at 50% -30%, rgba(139, 92, 246, 0.45), transparent 70%),
-    linear-gradient(160deg, #171f38, #111933);
-  border: 1px solid rgba(139, 92, 246, 0.32);
+    linear-gradient(160deg, var(--cta-grad-1), var(--cta-grad-2));
+  border: 1px solid var(--border-brand);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
 }
@@ -1204,7 +1286,7 @@ button {
 /* ================================ 14. FOOTER ============================ */
 .site-footer {
   padding-block: 3rem 1.5rem;
-  background: #080d19;
+  background: var(--footer-bg);
   border-top: 1px solid var(--border);
 }
 
@@ -1232,7 +1314,7 @@ button {
   width: 40px;
   height: 40px;
   color: var(--muted-strong);
-  background: rgba(148, 163, 184, 0.08);
+  background: var(--surface-subtle);
   border: 1px solid var(--border);
   border-radius: 12px;
   transition: color 0.25s var(--ease), border-color 0.25s var(--ease),
@@ -1241,8 +1323,8 @@ button {
 
 .social:hover {
   color: #fff;
-  background: rgba(139, 92, 246, 0.2);
-  border-color: rgba(139, 92, 246, 0.55);
+  background: var(--surface-brand-strong);
+  border-color: var(--border-brand);
   transform: translateY(-3px);
 }
 
@@ -1366,7 +1448,12 @@ button {
     display: none;
   }
 
+  .header__inner {
+    gap: 1.5rem;
+  }
+
   .nav {
+    margin-left: auto;
     position: static;
     flex-direction: row;
     align-items: center;
@@ -1549,4 +1636,85 @@ button {
   .socials {
     display: none;
   }
+}
+
+/* =========================== 18. LIGHT THEME =========================== */
+/* The dark palette above is the default. [data-theme="light"] on <html>
+   remaps the same tokens, so every component adapts without duplication. */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f5f7fc;
+  --bg-alt: #eef2f9;
+  --card: #ffffff;
+  --card-soft: #f8fafc;
+
+  --primary: #7c3aed;
+  --primary-dark: #6d28d9;
+  --secondary: #0369a1; /* darker cyan: readable for small text on light surfaces */
+
+  --text: #0f172a;
+  --muted: #52627a;
+  --muted-strong: #334155;
+
+  --border: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.2);
+  --border-brand: rgba(124, 58, 237, 0.3);
+  --hairline: rgba(15, 23, 42, 0.08);
+
+  --surface-header: rgba(245, 247, 252, 0.82);
+  --surface-header-solid: rgba(245, 247, 252, 0.95);
+  --surface-nav: rgba(245, 247, 252, 0.99);
+  --surface-toggle: #ffffff;
+  --surface-panel: #f1f5fb;
+  --surface-panel-strong: #ffffff;
+  --surface-task: #ffffff;
+  --surface-dashbar: rgba(241, 245, 251, 0.92);
+  --surface-alt: rgba(15, 23, 42, 0.03);
+  --surface-step: #ffffff;
+  --surface-subtle: rgba(15, 23, 42, 0.05);
+  --surface-subtle-hover: rgba(15, 23, 42, 0.09);
+  --surface-brand: rgba(124, 58, 237, 0.1);
+  --surface-brand-strong: rgba(124, 58, 237, 0.16);
+
+  --footer-bg: #eef2f8;
+  --cta-grad-1: #ffffff;
+  --cta-grad-2: #f5f3ff;
+  --hero-glow: rgba(139, 92, 246, 0.22);
+
+  --on-accent: #ffffff;
+  --ring-track: rgba(15, 23, 42, 0.1);
+  --checkbox-border: #b9c3d6;
+  --dot: #cbd5e1;
+  --positive: #059669;
+
+  --body-glow-1: rgba(139, 92, 246, 0.14);
+  --body-glow-2: rgba(56, 189, 248, 0.14);
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --shadow: 0 16px 34px -18px rgba(15, 23, 42, 0.28);
+  --shadow-lg: 0 34px 64px -30px rgba(15, 23, 42, 0.3);
+  --glow: 0 0 0 1px rgba(124, 58, 237, 0.16),
+    0 22px 50px -26px rgba(124, 58, 237, 0.35);
+}
+
+[data-theme="light"] .cta__inner {
+  background:
+    radial-gradient(600px 240px at 50% -30%, rgba(124, 58, 237, 0.16), transparent 70%),
+    linear-gradient(160deg, var(--cta-grad-1), var(--cta-grad-2));
+}
+
+/* Priority pills need darker text to stay readable on a light surface */
+[data-theme="light"] .pill--high { color: #9f1239; background: rgba(244, 63, 94, 0.12); }
+[data-theme="light"] .pill--med { color: #5b21b6; background: rgba(124, 58, 237, 0.12); }
+[data-theme="light"] .pill--low { color: #0369a1; background: rgba(2, 132, 199, 0.12); }
+
+/* Smooth cross-fade while the theme switches (added by script.js for 400ms) */
+html.is-theming,
+html.is-theming *,
+html.is-theming *::before,
+html.is-theming *::after {
+  transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease),
+    color 0.35s var(--ease), fill 0.35s var(--ease), stroke 0.35s var(--ease),
+    box-shadow 0.35s var(--ease) !important;
 }

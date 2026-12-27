@@ -12,7 +12,8 @@
    06. Button ripple interaction
    07. FAQ accordion
    08. Active navigation link
-   09. Footer year
+   09. Light / dark theme toggle
+   10. Footer year
    ========================================================================== */
 
 (function () {
@@ -308,7 +309,93 @@
   }
 
   /* ======================================================================
-     09. Footer year
+     09. Light / dark theme toggle
+     ----------------------------------------------------------------------
+     The saved preference is applied in <head> before paint (see index.html),
+     so this module only keeps the button, the meta tag and localStorage in
+     sync, and handles switching.
+     ====================================================================== */
+
+  const themeToggle = document.getElementById("themeToggle");
+  const themeMeta = document.getElementById("themeColorMeta");
+  const rootEl = document.documentElement;
+
+  const THEME_KEY = "taskflow-theme";
+  const THEME_COLORS = { dark: "#0B1020", light: "#F5F7FC" };
+
+  function currentTheme() {
+    return rootEl.getAttribute("data-theme") === "light" ? "light" : "dark";
+  }
+
+  function syncThemeControls(theme) {
+    if (themeMeta) themeMeta.setAttribute("content", THEME_COLORS[theme]);
+
+    if (!themeToggle) return;
+
+    const nextTheme = theme === "dark" ? "light" : "dark";
+
+    /* aria-pressed = "true" while light mode is active */
+    themeToggle.setAttribute("aria-pressed", String(theme === "light"));
+    themeToggle.setAttribute(
+      "aria-label",
+      "Switch to " + nextTheme + " mode"
+    );
+    themeToggle.setAttribute("title", "Switch to " + nextTheme + " mode");
+  }
+
+  function applyTheme(theme, remember) {
+    rootEl.setAttribute("data-theme", theme);
+
+    /* Briefly enable colour transitions so the switch feels intentional */
+    if (!prefersReducedMotion) {
+      rootEl.classList.add("is-theming");
+      window.setTimeout(function () {
+        rootEl.classList.remove("is-theming");
+      }, 400);
+    }
+
+    syncThemeControls(theme);
+
+    if (remember) {
+      try {
+        localStorage.setItem(THEME_KEY, theme);
+      } catch (error) {
+        /* Private browsing or storage disabled — the theme still switches */
+      }
+    }
+  }
+
+  if (themeToggle) {
+    /* Reflect the theme the bootstrap already applied */
+    syncThemeControls(currentTheme());
+
+    themeToggle.addEventListener("click", function () {
+      applyTheme(currentTheme() === "dark" ? "light" : "dark", true);
+    });
+  }
+
+  /* Follow the operating system only if the visitor has never chosen */
+  const systemTheme = window.matchMedia("(prefers-color-scheme: light)");
+  const handleSystemTheme = function (event) {
+    let hasSavedChoice = false;
+    try {
+      hasSavedChoice = Boolean(localStorage.getItem(THEME_KEY));
+    } catch (error) {
+      hasSavedChoice = true; // cannot check, so leave the theme alone
+    }
+    if (!hasSavedChoice) {
+      applyTheme(event.matches ? "light" : "dark", false);
+    }
+  };
+
+  if (typeof systemTheme.addEventListener === "function") {
+    systemTheme.addEventListener("change", handleSystemTheme);
+  } else if (typeof systemTheme.addListener === "function") {
+    systemTheme.addListener(handleSystemTheme);
+  }
+
+  /* ======================================================================
+     10. Footer year
      ====================================================================== */
 
   const yearEl = document.getElementById("year");

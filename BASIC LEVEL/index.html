@@ -1,18 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <title>TaskFlow — Get More Done. Stress Less.</title>
   <meta name="description" content="TaskFlow is a productivity platform for students, freelancers and professionals. Organise daily tasks, manage deadlines, track progress and stay productive." />
-  <meta name="theme-color" content="#0B1020" />
+  <meta name="theme-color" content="#0B1020" id="themeColorMeta" />
   <meta name="author" content="TaskFlow" />
 
   <!-- Social sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TaskFlow — Get More Done. Stress Less." />
   <meta property="og:description" content="Organise your tasks, manage deadlines and finally track the progress you actually make." />
+
+  <!-- Theme bootstrap: runs before the stylesheet loads so the page never
+       flashes the wrong colour scheme. The toggle itself lives in script.js. -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("taskflow-theme");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: light)").matches
+          ? "light"
+          : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (error) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
 
   <!-- Inline SVG favicon keeps the project dependency-free -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%238B5CF6'/%3E%3Cpath d='M9 16.5l4.8 4.8L23 11' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
@@ -48,12 +64,33 @@
         <span class="logo__text">Task<span class="logo__accent">Flow</span></span>
       </a>
 
-      <button class="nav-toggle" id="navToggle" type="button"
-              aria-expanded="false" aria-controls="navMenu" aria-label="Open navigation menu">
-        <span class="nav-toggle__bar" aria-hidden="true"></span>
-        <span class="nav-toggle__bar" aria-hidden="true"></span>
-        <span class="nav-toggle__bar" aria-hidden="true"></span>
-      </button>
+      <div class="header__actions">
+        <!-- Light / dark mode switch -->
+        <button class="theme-toggle" id="themeToggle" type="button"
+                aria-pressed="false" aria-label="Switch to light mode"
+                title="Switch to light mode">
+          <!-- Sun: shown in dark mode -->
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24"
+               aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"
+                  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <!-- Moon: shown in light mode -->
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24"
+               aria-hidden="true" focusable="false">
+            <path d="M20 14.2A8.2 8.2 0 019.8 4a8.4 8.4 0 100 16 8.4 8.4 0 0010.2-5.8z"
+                  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <button class="nav-toggle" id="navToggle" type="button"
+                aria-expanded="false" aria-controls="navMenu" aria-label="Open navigation menu">
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+        </button>
+      </div>
 
       <nav class="nav" id="navMenu" aria-label="Primary navigation">
         <ul class="nav__list">
