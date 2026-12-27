@@ -9,10 +9,12 @@ Basic Level/
 │   ├── style.css
 │   ├── script.js
 │   └── README.md
-└── Task 2/          # TaskFlow account registration form
-    ├── index.html
-    ├── style.css
-    └── script.js
+└── Task 2/          # TaskFlow account sign-up + sign-in
+    ├── index.html   # Create account (interactive form)
+    ├── login.html   # Sign in (demo account)
+    ├── style.css    # shared by both pages
+    ├── script.js    # registration logic
+    └── login.js     # sign-in logic
 ```
 
 Each task is a standalone project with its own `index.html`, `style.css` and
@@ -22,8 +24,9 @@ folder and visit the task you want:
 ```bash
 cd "Basic Level"      # adjust to your folder name
 python3 -m http.server 8000
-# Task 1 → http://localhost:8000/Task%201/index.html
-# Task 2 → http://localhost:8000/Task%202/index.html
+# Task 1            → http://localhost:8000/Task%201/index.html
+# Task 2 (sign up)  → http://localhost:8000/Task%202/index.html
+# Task 2 (sign in)  → http://localhost:8000/Task%202/login.html
 ```
 
 Both tasks share the same TaskFlow design system (palette, type, radii, shadows).
@@ -35,6 +38,21 @@ form links back to the landing page — so the two run as one small site.
 Modern SaaS landing page: navigation, hero with dashboard preview, four feature
 cards, how-it-works steps, about, FAQ accordion, call to action and footer.
 Mobile-first, Flexbox + Grid, scroll reveals, and a light/dark theme toggle.
+
+## Demo account
+
+The sign-in page is checked in the browser against one demo account:
+
+```
+Email:    demo@taskflow.io
+Password: Taskflow123
+```
+
+Use the **Use demo account** button on the page to fill both fields instantly,
+then press **Sign In**. Wrong details show an inline error plus a short shake.
+
+Task 1's **Get Started** buttons open the sign-in page, which links to the
+registration page — and registration links back to sign-in.
 
 ## Task 2 — Interactive registration form
 

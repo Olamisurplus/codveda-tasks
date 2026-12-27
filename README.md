@@ -26,14 +26,19 @@ JavaScript (no frameworks), including a light/dark theme toggle.
 - `BASIC LEVEL/Task 1/style.css`
 - `BASIC LEVEL/Task 1/script.js`
 
-### Task 2 — Interactive registration form
+### Task 2 — Interactive registration form + sign-in
 
 An account creation form with real-time validation, password strength feedback,
-show/hide password buttons and a success modal.
+show/hide password buttons and a success modal — plus a matching sign-in page
+with a working demo account.
 
-- `BASIC LEVEL/Task 2/index.html`
-- `BASIC LEVEL/Task 2/style.css`
-- `BASIC LEVEL/Task 2/script.js`
+- `BASIC LEVEL/Task 2/index.html` — create account
+- `BASIC LEVEL/Task 2/login.html` — sign in (`demo@taskflow.io` / `Taskflow123`)
+- `BASIC LEVEL/Task 2/style.css` — shared styles
+- `BASIC LEVEL/Task 2/script.js` — registration logic
+- `BASIC LEVEL/Task 2/login.js` — sign-in logic
+
+Task 1's **Get Started** buttons open `Task 2/login.html`.
 
 **Run it:** open either `index.html` in a browser, or use VS Code's *Live Server*
 extension. Or serve the folder:
