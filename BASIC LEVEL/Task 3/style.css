@@ -1,0 +1,429 @@
+/* ==========================================================================
+   TaskFlow — Simple Counter (Task 3)
+   Codveda Frontend Internship · Basic Level · Task 3
+
+   Same visual identity as Tasks 1 and 2: dark navy, purple/cyan accents,
+   Inter, soft radii and shadows. Mobile-first and deliberately minimal.
+
+   Contents
+   01. Design tokens
+   02. Reset & base
+   03. Utilities
+   04. Top bar (wordmark)
+   05. Page layout
+   06. Counter card
+   07. The number
+   08. Buttons & controls
+   09. Feedback message
+   10. Responsive breakpoints
+   11. Reduced motion
+   ========================================================================== */
+
+/* ============================ 01. DESIGN TOKENS ========================= */
+:root {
+  --bg: #0b1020;
+  --card: #151d33;
+  --card-soft: #1a2340;
+
+  --primary: #8b5cf6;
+  --primary-dark: #7c3aed;
+  --secondary: #38bdf8;
+
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --muted-strong: #cbd5e1;
+
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.3);
+
+  --btn-grad: linear-gradient(120deg, #7c3aed 0%, #4f46e5 100%);
+  --text-gradient: linear-gradient(120deg, var(--primary) 0%, var(--secondary) 100%);
+
+  --radius: 14px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  --shadow: 0 18px 40px -18px rgba(3, 7, 18, 0.9);
+  --shadow-lg: 0 40px 80px -32px rgba(3, 7, 18, 0.95);
+
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --gutter: 1.25rem;
+}
+
+/* =========================== 02. RESET & BASE =========================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(820px 480px at 80% -8%, rgba(139, 92, 246, 0.2), transparent 62%),
+    radial-gradient(680px 420px at 4% 100%, rgba(56, 189, 248, 0.14), transparent 64%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, p {
+  margin: 0;
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+::selection {
+  color: #fff;
+  background: rgba(139, 92, 246, 0.55);
+}
+
+/* ============================= 03. UTILITIES ============================ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 50;
+  padding: 0.7rem 1.15rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0b1020;
+  background: var(--secondary);
+  border-radius: 0 0 10px 10px;
+  transition: top 0.2s var(--ease);
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* ============================ 04. TOP BAR =============================== */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 1140px;
+  margin-inline: auto;
+  padding: 1.5rem var(--gutter) 0;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.logo__mark {
+  filter: drop-shadow(0 6px 16px rgba(139, 92, 246, 0.45));
+}
+
+.logo__accent {
+  color: var(--secondary);
+}
+
+.task-tag {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 999px;
+}
+
+/* ============================ 05. PAGE LAYOUT =========================== */
+.page {
+  display: grid;
+  flex: 1;
+  place-content: center;
+  justify-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+  padding: 2rem var(--gutter) 2.5rem;
+}
+
+/* =========================== 06. COUNTER CARD =========================== */
+.card {
+  width: 100%;
+  padding: 2rem 1.5rem 1.75rem;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  /* Subtle inner highlight so the card feels lit from above */
+  background-image: linear-gradient(180deg, rgba(139, 92, 246, 0.09), transparent 45%);
+}
+
+.card__title {
+  font-size: clamp(1.4rem, 5vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.card__subtitle {
+  margin-top: 0.35rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+/* ============================= 07. THE NUMBER =========================== */
+.count {
+  margin-top: 1.75rem;
+  font-size: clamp(4.5rem, 26vw, 7.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  background: var(--text-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Playful bump when the value changes (class toggled from script.js) */
+.count.is-bumping {
+  animation: bump 0.3s var(--ease);
+}
+
+@keyframes bump {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+
+.count__hint {
+  min-height: 1.2rem;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ========================= 08. BUTTONS & CONTROLS ======================= */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease),
+    background-color 0.2s var(--ease), border-color 0.2s var(--ease),
+    color 0.2s var(--ease), opacity 0.2s var(--ease);
+}
+
+/* Round +/− buttons */
+.btn--step {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  color: var(--text);
+  background: var(--card-soft);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow);
+}
+
+.btn--step:hover:not(:disabled) {
+  transform: translateY(-3px);
+  border-color: rgba(139, 92, 246, 0.6);
+  color: #fff;
+}
+
+.btn--step:active:not(:disabled) {
+  transform: translateY(0) scale(0.95);
+}
+
+.btn--plus {
+  color: #fff;
+  background: var(--btn-grad);
+  border-color: transparent;
+  box-shadow: 0 12px 30px -12px rgba(139, 92, 246, 0.95);
+}
+
+.btn--plus:hover:not(:disabled) {
+  box-shadow: 0 18px 36px -14px rgba(139, 92, 246, 1);
+}
+
+/* Disabled decrement at zero */
+.btn--step:disabled {
+  color: rgba(148, 163, 184, 0.45);
+  background: rgba(148, 163, 184, 0.06);
+  border-color: var(--border);
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Reset button */
+.btn--reset {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.8rem 1.4rem;
+  font-size: 0.92rem;
+  color: var(--muted-strong);
+  background: rgba(148, 163, 184, 0.08);
+  border-color: var(--border-strong);
+  border-radius: 999px;
+}
+
+.btn--reset:hover {
+  color: var(--text);
+  background: rgba(148, 163, 184, 0.16);
+  transform: translateY(-2px);
+}
+
+.btn--reset:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* ========================== 09. FEEDBACK MESSAGE ======================== */
+.message {
+  min-height: 1.3rem;
+  margin-top: 1rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--secondary);
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.message.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.footnote {
+  max-width: 26rem;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ======================= 10. RESPONSIVE BREAKPOINTS ===================== */
+@media (min-width: 480px) {
+  :root {
+    --gutter: 1.5rem;
+  }
+
+  .card {
+    padding: 2.5rem 2rem 2rem;
+  }
+
+  .btn--step {
+    width: 76px;
+    height: 76px;
+  }
+}
+
+@media (min-width: 768px) {
+  .page {
+    gap: 2rem;
+    padding-block: 2.5rem 3.5rem;
+  }
+
+  .card {
+    padding: 3rem 2.75rem 2.5rem;
+  }
+
+  .controls {
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .btn--step {
+    width: 84px;
+    height: 84px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .count {
+    margin-top: 2rem;
+  }
+
+  .btn--reset {
+    max-width: 20rem;
+    margin-inline: auto;
+  }
+}
+
+/* ========================= 11. REDUCED MOTION =========================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Simple Counter — TaskFlow</title>
+  <meta name="description" content="A simple, accessible counter built with vanilla JavaScript as part of the TaskFlow project." />
+  <meta name="theme-color" content="#0B1020" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%238B5CF6'/%3E%3Cpath d='M9 16.5l4.8 4.8L23 11' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#counterCard">Skip to the counter</a>
+
+  <!-- TaskFlow wordmark, linking back to the landing page -->
+  <header class="topbar">
+    <a class="logo" href="../Task 1/index.html" aria-label="TaskFlow — back to the landing page">
+      <span class="logo__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30" focusable="false">
+          <rect width="32" height="32" rx="9" fill="url(#tfGradCounter)" />
+          <path d="M9 16.5l4.8 4.8L23 11" fill="none" stroke="#fff" stroke-width="3.4"
+                stroke-linecap="round" stroke-linejoin="round" />
+          <defs>
+            <linearGradient id="tfGradCounter" x1="0" y1="0" x2="32" y2="32">
+              <stop offset="0%" stop-color="#8B5CF6" />
+              <stop offset="100%" stop-color="#38BDF8" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+      <span class="logo__text">Task<span class="logo__accent">Flow</span></span>
+    </a>
+
+    <span class="task-tag">Task 3 · DOM Manipulation</span>
+  </header>
+
+  <main class="page">
+    <section class="card" id="counterCard" aria-labelledby="counterTitle">
+      <header class="card__head">
+        <h1 class="card__title" id="counterTitle">Simple Counter</h1>
+        <p class="card__subtitle">Keep track of every step.</p>
+      </header>
+
+      <!-- The number itself. aria-live announces each change to screen readers. -->
+      <p class="count" id="count" role="status" aria-live="polite" aria-atomic="true">0</p>
+
+      <p class="count__hint" id="countHint">Zero is the starting point.</p>
+
+      <div class="controls">
+        <button class="btn btn--step btn--minus" id="decrementBtn" type="button"
+                aria-label="Decrease the count by one" disabled>
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false">
+            <path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+          <span class="sr-only">Decrement</span>
+        </button>
+
+        <button class="btn btn--step btn--plus" id="incrementBtn" type="button"
+                aria-label="Increase the count by one">
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false">
+            <path d="M12 6v12M6 12h12" fill="none" stroke="currentColor" stroke-width="2.4"
+                  stroke-linecap="round" />
+          </svg>
+          <span class="sr-only">Increment</span>
+        </button>
+      </div>
+
+      <button class="btn btn--reset" id="resetBtn" type="button">Reset</button>
+
+      <!-- Live feedback (reset message, limits) -->
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <p class="footnote">
+      Count never goes below zero. Built with HTML, CSS and vanilla JavaScript —
+      no frameworks, no page reloads.
+    </p>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

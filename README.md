@@ -8,7 +8,8 @@ project files directly (no per-task subfolders).
 ```
 BASIC LEVEL/
 ├── Task 1/           # TaskFlow — responsive SaaS landing page
-└── Task 2/           # TaskFlow — interactive registration form
+├── Task 2/           # TaskFlow — registration form + sign-in
+└── Task 3/           # TaskFlow — basic DOM manipulation (counter)
 INTERMEDIATE LEVEL/   # (coming next)
 ADVANCE LEVEL/        # (coming next)
 ```
@@ -40,6 +41,16 @@ with a working demo account.
 
 Task 1's **Get Started** buttons open `Task 2/login.html`.
 
+### Task 3 — Simple Counter
+
+A minimal counter app demonstrating DOM manipulation: increment, decrement
+(never below zero, disabled at zero) and reset, with a subtle change animation
+and a feedback message.
+
+- `BASIC LEVEL/Task 3/index.html`
+- `BASIC LEVEL/Task 3/style.css`
+- `BASIC LEVEL/Task 3/script.js`
+
 **Run it:** open either `index.html` in a browser, or use VS Code's *Live Server*
 extension. Or serve the folder:
 
@@ -48,6 +59,7 @@ cd "BASIC LEVEL"
 python3 -m http.server 8000
 # Task 1 → http://localhost:8000/Task%201/index.html
 # Task 2 → http://localhost:8000/Task%202/index.html
+# Task 3 → http://localhost:8000/Task%203/index.html
 ```
 
 ## Tech
