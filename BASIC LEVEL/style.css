@@ -457,6 +457,7 @@ button {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  margin-left: 0.25rem;
 }
 
 /* Light / dark theme toggle */
@@ -1448,8 +1449,12 @@ button {
     display: none;
   }
 
+  /* Left-to-right flow so `margin-left: auto` on the nav pushes the menu and
+     the theme switch together against the right edge. Using space-between here
+     would strand the toggle in the middle of the header. */
   .header__inner {
-    gap: 1.5rem;
+    justify-content: flex-start;
+    gap: 1.25rem;
   }
 
   .nav {
