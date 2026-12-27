@@ -1,79 +1,37 @@
-# TaskFlow — Premium SaaS Landing Page
+# Codveda Frontend Internship — Tasks
 
-A modern, fully responsive landing page for **TaskFlow**, a productivity platform for
-students, freelancers and professionals.
+My submission repository for the **Codveda Technologies Frontend Internship**.
 
-Built with **HTML5, CSS3 and vanilla JavaScript** only — no frameworks, no build step,
-no dependencies. Works directly with VS Code Live Server.
-
-**Codveda Frontend Internship · Basic Level · Task 1**
-
----
-
-## Files
+Work is organised by internship level. Each level folder holds that level's
+project files directly (no per-task subfolders).
 
 ```
-index.html    # semantic markup for all sections
-style.css     # design tokens, layout, components, animations, media queries
-script.js     # navigation, smooth scroll, reveals, ripple, FAQ accordion
+BASIC LEVEL/          # TaskFlow — responsive SaaS landing page
+INTERMEDIATE LEVEL/   # (coming next)
+ADVANCE LEVEL/        # (coming next)
 ```
 
-## Running it
+## BASIC LEVEL — TaskFlow
 
-- **VS Code:** right-click `index.html` → *Open with Live Server*
-- **Or:** double-click `index.html`
-- **Or terminal:** `python3 -m http.server 8000` → visit `http://localhost:8000`
+A modern, fully responsive SaaS landing page for a fictional productivity
+platform, built with HTML5, CSS3 and vanilla JavaScript (no frameworks).
 
----
+**Files**
 
-## Sections
+- `BASIC LEVEL/index.html` — semantic markup
+- `BASIC LEVEL/style.css` — design tokens, layout, animations, media queries
+- `BASIC LEVEL/script.js` — mobile nav, smooth scroll, reveals, FAQ accordion
+- `BASIC LEVEL/README.md` — full project documentation
 
-1. **Navigation bar** — logo, links (Home, Features, How It Works, About), *Get Started* button, hamburger menu below 900px
-2. **Hero** — "Get More Done. Stress Less.", supporting copy, two CTAs, social proof, dashboard preview (stats, task list, progress ring, weekly chart)
-3. **Features** — four cards: Smart Task Management, Deadline Tracking, Progress Monitoring, Productivity Insights
-4. **How It Works** — three numbered steps
-5. **About** — mission statement plus four key metrics
-6. **FAQ** — accessible accordion (extra section)
-7. **Call to action** — "Your Goals Deserve More Than Good Intentions." + *Start Your Journey*
-8. **Footer** — logo, description, social icons, three link columns, copyright
+**Run it:** open `BASIC LEVEL/index.html` in a browser, or use VS Code's
+*Live Server* extension. You can also run:
 
-## Design system
+```bash
+cd "BASIC LEVEL"
+python3 -m http.server 8000
+# then visit http://localhost:8000
+```
 
-| Token | Value |
-|---|---|
-| Background | `#0B1020` |
-| Card | `#151D33` |
-| Primary accent | `#8B5CF6` |
-| Secondary accent | `#38BDF8` |
-| Text | `#F8FAFC` |
-| Muted text | `#94A3B8` |
+## Tech
 
-Typography is **Inter** (with a system-font fallback), gradients and soft shadows are
-used sparingly, and cards use a subtle gradient hairline on hover.
-
-## JavaScript features
-
-- Functional mobile menu — closes on link click, `Escape`, and on resize past 900px
-- Smooth scrolling with sticky-header offset, plus focus management for keyboard users
-- `IntersectionObserver` scroll reveals (once per element, then unobserved)
-- Button ripple on click
-- FAQ accordion — one answer at a time, `aria-expanded` / `aria-controls`
-- Active nav link tracking
-- Automatic footer year
-
-## Responsiveness
-
-Mobile-first, with breakpoints at **480px, 640px, 900px and 1200px**, plus a
-`max-width: 359px` guard for the smallest phones.
-
-Checked from **320px** up to large desktop: no horizontal overflow, no overlapping
-text, and the dashboard preview reflows from stacked panels to a two-column
-layout as space allows.
-
-## Accessibility
-
-- `header` / `nav` / `main` / `section` / `footer` landmarks, one `h1`, no skipped heading levels
-- Skip link, visible focus rings, `aria-current` on the active nav link
-- Decorative SVGs marked `aria-hidden`; the dashboard preview has a text alternative
-- Colour contrast meets WCAG AA for body text on the dark background
-- All motion respects `prefers-reduced-motion`
+HTML5 · CSS3 (Flexbox & Grid, mobile-first media queries) · Vanilla JavaScript
