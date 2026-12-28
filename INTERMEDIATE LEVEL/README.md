@@ -5,12 +5,12 @@ Codveda Frontend Internship — Intermediate Level tasks.
 ```
 INTERMEDIATE LEVEL/
 ├── Task 1/          # SkillBridge — online learning SPA (React + Vite + Router + Context)
-├── Task 2/          # not built yet
+├── Task 2/          # SkillBridge — Explore Developers (React + Vite + GitHub REST API)
 └── Task 3/          # not built yet
 ```
 
-Only Task 1 is built. Task 2 and Task 3 are intentionally left empty until they
-are assigned.
+Tasks 1 and 2 are built. Task 3 is intentionally left empty until it is
+assigned.
 
 ## Task 1 — SkillBridge (Single Page Application)
 
@@ -76,3 +76,59 @@ npm run preview    # serve the build on http://localhost:4173
 **Deployment:** `public/_redirects` (Netlify) and `vercel.json` (Vercel) are
 included so client-side routes survive a refresh. `npm run build` succeeds.
 The app has **not** been deployed.
+
+---
+
+## Task 2 — SkillBridge: Explore Developers (REST API integration)
+
+A focused React app that searches GitHub for developers and renders **live
+profiles**. Heading: “Discover Developers Around the World”.
+
+**Stack:** React 18 · Vite 6 · JSX · CSS3 · Fetch API · GitHub REST API
+(no UI framework, no icon library, no Axios, no extra dependencies)
+
+**What it does**
+
+- Search field with **Search** and **Clear** buttons, debounced by 500 ms so
+  typing does not fire a request per keystroke; **Enter** searches immediately
+- Real API calls: `GET /search/users?q=<term>&per_page=8` then
+  `GET /users/<login>` for each result, so every card can show name, bio,
+  location, company, public repositories, followers, following and a link to
+  the GitHub profile
+- Results count (“Showing 8 of 12 345 developers for ‘react’”), suggestion
+  chips before the first search, and a helpful empty state
+- Skeleton cards while loading, a friendly no-results message, an error panel
+  with **Try again**, and a dedicated **rate-limit** message that reads GitHub's
+  `x-ratelimit-reset` header and says when the window reopens
+- Old responses can never overwrite new ones: each search aborts the previous
+  request with `AbortController` and a request id discards late arrivals
+- Responsive card grid (1 / 2 / 3 / 4 columns), subtle hover lift, visible focus
+  rings, `aria-live` states and a `prefers-reduced-motion` fallback
+
+**Files**
+
+- `Task 2/src/api/github.js` — the fetch layer (search, profiles, errors,
+  rate-limit parsing)
+- `Task 2/src/hooks/useDeveloperSearch.js` — debounce, submit, abort, retry,
+  clear and the `idle · short · loading · success · empty · error` status machine
+- `Task 2/src/components/` — `Header`, `SearchBar`, `ResultsHeader`,
+  `DeveloperCard`, `LoadingState`, `ErrorMessage`, `EmptyState`, `NoResults`,
+  `Footer`, `Icons`
+- `Task 2/src/App.jsx`, `Task 2/src/main.jsx`, `Task 2/src/index.css`
+- `Task 2/README.md` — full documentation, including the API and rate limits
+
+**Run it**
+
+```bash
+cd "Task 2"
+npm install
+npm run dev        # http://localhost:5174
+npm run build      # production build in dist/
+npm run preview    # serve the build on http://localhost:4174
+```
+
+A network connection is required at runtime: the browser calls
+`api.github.com` directly. Unauthenticated GitHub allows **30 search
+requests/minute** and **60 core requests/hour**, so the debounce and the
+one-search-at-a-time abort are functional, not cosmetic. The project has
+**not** been deployed.

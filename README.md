@@ -12,7 +12,7 @@ BASIC LEVEL/
 └── Task 3/           # TaskFlow — basic DOM manipulation (counter)
 INTERMEDIATE LEVEL/
 ├── Task 1/           # SkillBridge — online learning SPA (React + Vite + Router + Context)
-├── Task 2/           # not built yet
+├── Task 2/           # SkillBridge — Explore Developers (GitHub REST API)
 └── Task 3/           # not built yet
 ADVANCE LEVEL/        # (coming next)
 ```
@@ -110,4 +110,41 @@ npm run build    # production build in dist/
 
 Full documentation: `INTERMEDIATE LEVEL/Task 1/README.md`.
 
-Task 2 and Task 3 of the Intermediate Level have not been built yet.
+### Task 2 — SkillBridge: Explore Developers (REST API integration)
+
+A React app that searches GitHub and shows **real developer profiles** — the
+first intermediate task that talks to a live API.
+
+- Heading “Discover Developers Around the World” with a prominent search field,
+  a **Search** button and a **Clear** button
+- Calls `GET https://api.github.com/search/users?q=<term>&per_page=8`, then
+  `GET https://api.github.com/users/<login>` for each result, so every card
+  shows the avatar, username, name, bio, location, public repositories,
+  followers, following and a link to the GitHub profile — all live data, nothing
+  hardcoded
+- Debounced search (500 ms) so typing does not hit the API per keystroke;
+  **Enter** searches immediately; **Clear** empties both the field and the
+  results
+- Full state coverage: suggestion chips and an empty state before searching,
+  skeleton cards while loading, results count, “no developers found”, an error
+  panel with **Try again**, and an explicit **rate-limit** message that reads
+  GitHub's reset header
+- **Stale-response protection:** an `AbortController` cancels the previous
+  request and a request id drops any late response, so an old search can never
+  overwrite a newer one
+- Responsive 1 / 2 / 3 / 4 column card grid, SkillBridge navy-blue-lavender
+  palette, subtle hover lift, accessible focus states and reduced-motion support
+- Verified with 50 headless-DOM assertions (debounce, Enter, clear, loading,
+  error, rate limit, retry, stale responses) and against the real GitHub API;
+  `npm run build` succeeds. Not deployed
+
+```bash
+cd "INTERMEDIATE LEVEL/Task 2"
+npm install
+npm run dev      # http://localhost:5174
+npm run build    # production build in dist/
+```
+
+Full documentation: `INTERMEDIATE LEVEL/Task 2/README.md`.
+
+Task 3 of the Intermediate Level has not been built yet.
