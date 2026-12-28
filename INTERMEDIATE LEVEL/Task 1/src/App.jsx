@@ -1,7 +1,7 @@
 import { Route, Routes, useLocation } from "react-router-dom";
 
-import SiteHeader from "./components/SiteHeader.jsx";
-import SiteFooter from "./components/SiteFooter.jsx";
+import NavBar from "./components/NavBar.jsx";
+import Footer from "./components/Footer.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
 import Home from "./pages/Home.jsx";
 import About from "./pages/About.jsx";
@@ -13,15 +13,14 @@ export default function App() {
 
   return (
     <div className="app">
-      <a className="skip-link" href="#main">
+      <a className="skip" href="#content">
         Skip to content
       </a>
 
-      <SiteHeader />
+      <NavBar />
 
-      <main id="main" className="app__main">
-        {/* keyed by path so each page plays its own entrance transition */}
-        <div className="page" key={location.pathname}>
+      <main id="content" className="app__content">
+        <div className="view" key={location.pathname}>
           <Routes location={location}>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
@@ -31,7 +30,7 @@ export default function App() {
         </div>
       </main>
 
-      <SiteFooter />
+      <Footer />
       <ScrollToTop />
     </div>
   );

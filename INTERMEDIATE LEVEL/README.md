@@ -24,11 +24,11 @@ courses that end in a project you can show.
 
 **Highlights**
 
-- Dark hero with the exact headline “Build Skills. Unlock Your Potential.”,
-  **Get Started** and **Explore Courses**, plus a working “continue learning”
-  preview card and floating status chips
-- Partner strip, six category tiles in a bento grid, six course cards with
-  artwork, rating, level, hours, learners and price
+- Poster-style hero with the exact headline “Build Skills. Unlock Your
+  Potential.”, **Get Started** and **Explore Courses**, plus three fanned
+  course-preview cards with live progress bars
+- Metrics strip, six category cards, six gradient course cards with rating,
+  level, hours, learners and price
 - “Why SkillBridge” reasons, a stats band, learner testimonials and a call to
   action banner
 - About page covering the introduction, mission, vision, why the platform exists
@@ -42,7 +42,7 @@ courses that end in a project you can show.
   persist to `localStorage`
 - Client-side navigation only — no full page reloads — plus a custom 404 and
   scroll restoration on route change
-- Dark-stage / paper-band design language — Space Grotesk + DM Sans — responsive
+- Poster / paper-band design language — Outfit + Inter Tight — responsive
   from phone to desktop, with smooth hovers, page transitions and a
   `prefers-reduced-motion` fallback
 
@@ -53,10 +53,10 @@ courses that end in a project you can show.
 - `Task 1/src/main.jsx` — React root, `BrowserRouter`, `UserProvider`
 - `Task 1/src/App.jsx` — layout shell, route table, page transitions
 - `Task 1/src/pages/` — `Home.jsx`, `About.jsx`, `Contact.jsx`, `NotFound.jsx`
-- `Task 1/src/components/` — `SiteHeader`, `SiteFooter`, `Brand`, `CourseCard`,
-  `CategoryTile`, `SectionIntro`, `ScrollToTop`, `Icons`
-- `Task 1/src/context/PlatformContext.jsx` — shared name + saved courses
-- `Task 1/src/data/content.js` — categories, courses, stats, copy
+- `Task 1/src/components/` — `NavBar`, `Footer`, `Brand`, `CourseCard`,
+  `CategoryCard`, `Heading`, `ScrollToTop`, `Icons`
+- `Task 1/src/context/SessionContext.jsx` — shared name + saved courses
+- `Task 1/src/data/catalog.js` — categories, courses, metrics, copy
 - `Task 1/src/index.css` — design tokens and all styles
 - `Task 1/public/_redirects`, `Task 1/vercel.json` — SPA redirects for Netlify / Vercel
 - `Task 1/README.md` — full project documentation

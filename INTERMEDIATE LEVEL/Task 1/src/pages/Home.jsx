@@ -1,185 +1,132 @@
 import { Link } from "react-router-dom";
 
 import CourseCard from "../components/CourseCard.jsx";
-import CategoryTile from "../components/CategoryTile.jsx";
-import SectionIntro from "../components/SectionIntro.jsx";
+import CategoryCard from "../components/CategoryCard.jsx";
+import Heading from "../components/Heading.jsx";
+import { Arrow, ICON_MAP, Quote, Star, Tick } from "../components/Icons.jsx";
 import {
-  ArrowRightIcon,
-  CheckIcon,
-  ICONS,
-  QuoteIcon,
-  StarIcon,
-} from "../components/Icons.jsx";
-import { categories, courses, partners, reasons, stats, testimonials } from "../data/content.js";
-import { usePlatform } from "../context/PlatformContext.jsx";
+  advantages,
+  categories,
+  courses,
+  heroCards,
+  metrics,
+  voices,
+} from "../data/catalog.js";
+import { useSession } from "../context/SessionContext.jsx";
 
 export default function Home() {
-  const { firstName, savedCount } = usePlatform();
+  const { firstName, savedCount } = useSession();
 
   return (
     <>
-      {/* ================================================== hero */}
+      {/* ======================================================= hero */}
       <section className="hero">
-        <div className="wrap hero__grid">
-          <div className="hero__lead">
-            <p className="pill pill--dark">Career-first learning</p>
+        <div className="shell">
+          <div className="hero__intro">
+            <p className="tag">Online learning, built around work</p>
 
             <h1 className="hero__title">
               Build Skills.{" "}
-              <span className="hero__title-em">Unlock Your Potential.</span>
+              <span className="hero__title-accent">Unlock Your Potential.</span>
             </h1>
 
-            <p className="hero__text">
-              {firstName}, SkillBridge is where ambition gets a plan: mentor-led
-              courses in design, code, data, product and growth — each one ending
-              in a project you can actually show someone.
+            <p className="hero__lede">
+              {firstName}, SkillBridge is a modern learning platform for people who
+              want a different job: short, mentor-led courses in design, code, data
+              and product — each ending in a project you can show.
             </p>
 
-            <div className="hero__buttons">
-              <Link className="button button--primary" to="/contact">
+            <div className="hero__cta">
+              <Link className="btn btn--primary btn--lg" to="/contact">
                 Get Started
-                <ArrowRightIcon size={17} />
+                <Arrow size={17} />
               </Link>
-              <a className="button button--outline" href="#courses">
+              <a className="btn btn--outline btn--lg" href="#courses">
                 Explore Courses
               </a>
             </div>
 
-            <div className="hero__proof">
-              <ul className="avatars" aria-hidden="true">
-                <li>AO</li>
-                <li>TB</li>
-                <li>NK</li>
-                <li>+</li>
-              </ul>
-              <p className="hero__proof-text">
-                <span className="hero__stars" aria-hidden="true">
-                  <StarIcon />
-                  <StarIcon />
-                  <StarIcon />
-                  <StarIcon />
-                  <StarIcon />
-                </span>
-                <span>
-                  <strong>4.9/5</strong> from 9,400 learners
-                  {savedCount > 0 ? ` · ${savedCount} saved` : " · 62,000 skills built"}
-                </span>
-              </p>
-            </div>
-          </div>
-
-          {/* Product-style preview of the learning experience */}
-          <div className="hero__stage" aria-label="A preview of the SkillBridge learner dashboard">
-            <div className="preview">
-              <div className="preview__top">
-                <p className="preview__label">Continue learning</p>
-                <span className="preview__chip">Week 2 of 3</span>
-              </div>
-
-              <div className="preview__course">
-                <span className="preview__icon" aria-hidden="true">
-                  <ICONS.design size={22} />
-                </span>
-                <div>
-                  <p className="preview__name">UX Foundations</p>
-                  <p className="preview__meta">Design · Beginner · 11 hours</p>
-                </div>
-              </div>
-
-              <div className="preview__progress">
-                <div className="preview__bar">
-                  <span style={{ width: "64%" }} />
-                </div>
-                <p className="preview__percent">
-                  <strong>64%</strong> complete
-                </p>
-              </div>
-
-              <ul className="preview__list">
-                <li>
-                  <CheckIcon size={14} />
-                  Wireframe a three-screen flow
-                </li>
-                <li className="preview__next">
-                  <span className="preview__dot" aria-hidden="true" />
-                  Prototype critique with your mentor
-                </li>
-              </ul>
-
-              <div className="preview__mentor">
-                <span className="preview__avatar" aria-hidden="true">
-                  DE
-                </span>
-                <div>
-                  <p className="preview__mentor-name">Damilola Eze</p>
-                  <p className="preview__mentor-role">Senior Product Designer, mentor</p>
-                </div>
-                <span className="preview__live">Live</span>
-              </div>
-            </div>
-
-            <div className="float float--one">
-              <span className="float__dot" aria-hidden="true" />
-              Mentor feedback · 2h ago
-            </div>
-            <div className="float float--two">
-              <ICONS.sparkle size={15} />
-              +18 skills this month
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =============================================== partners */}
-      <section className="partners" aria-label="Companies that hire SkillBridge learners">
-        <div className="wrap partners__inner">
-          <p className="partners__label">Hiring partners</p>
-          <ul className="partners__list">
-            {partners.map((partner) => (
-              <li key={partner}>{partner}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* ============================================= categories */}
-      <section className="section" id="categories">
-        <div className="wrap">
-          <div className="section__head">
-            <SectionIntro
-              label="Explore"
-              title="Find the skill that changes your work"
-              text="Six tracks, each starting with a two-week foundation sprint so you learn what the job feels like before you commit to it."
-            />
-            <p className="section__aside">
-              480 courses · 145 mentors · new cohorts every month
+            <p className="hero__trust">
+              <span className="hero__stars" aria-hidden="true">
+                <Star />
+                <Star />
+                <Star />
+                <Star />
+                <Star />
+              </span>
+              Rated <strong>4.9/5</strong> by 9,400 learners
+              <span className="hero__sep" aria-hidden="true" />
+              {savedCount > 0 ? `${savedCount} saved in this session` : "62,000 skills built"}
             </p>
           </div>
 
-          <div className="tiles">
+          {/* Three fanned course cards as the hero visual */}
+          <div className="stack" aria-hidden="true">
+            {heroCards.map((item, index) => {
+              const Glyph = ICON_MAP[item.icon];
+              return (
+                <div className={`stack__card stack__card--${index + 1}`} key={item.title}>
+                  <span className={`stack__art stack__art--${item.art}`}>
+                    <Glyph size={22} />
+                  </span>
+                  <p className="stack__title">{item.title}</p>
+                  <p className="stack__meta">{item.meta}</p>
+                  <div className="stack__bar">
+                    <span style={{ width: `${item.progress}%` }} />
+                  </div>
+                  <p className="stack__progress">{item.progress}% complete</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* =================================================== metrics */}
+      <section className="metrics" aria-label="SkillBridge in numbers">
+        <dl className="shell metrics__grid">
+          {metrics.map((metric) => (
+            <div className="metrics__item" key={metric.label}>
+              <dd className="metrics__value">{metric.value}</dd>
+              <dt className="metrics__label">{metric.label}</dt>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* ================================================ categories */}
+      <section className="band" id="categories">
+        <div className="shell">
+          <Heading
+            eyebrow="Featured categories"
+            title="Pick a track. See the job before you commit."
+            text="Every track opens with a two-week foundation sprint, so you find out what the work feels like early."
+          />
+
+          <div className="cats">
             {categories.map((category) => (
-              <CategoryTile key={category.id} category={category} />
+              <CategoryCard key={category.id} category={category} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* ================================================ courses */}
-      <section className="section section--paper" id="courses">
-        <div className="wrap">
-          <div className="section__head">
-            <SectionIntro
-              label="Popular courses"
-              title="Courses people actually finish"
-              text="Short sprints, real projects, and a mentor who notices if you disappear."
+      {/* =================================================== courses */}
+      <section className="band band--paper" id="courses">
+        <div className="shell">
+          <div className="band__split">
+            <Heading
+              eyebrow="Popular courses"
+              title="Courses learners finish"
+              text="Short sprints, one reviewed project each, and mentors who reply in a day."
             />
-            <Link className="text-link" to="/about">
+            <Link className="link" to="/about">
               How our courses work
-              <ArrowRightIcon size={16} />
+              <Arrow size={16} />
             </Link>
           </div>
 
-          <div className="courses">
+          <div className="deck">
             {courses.map((course) => (
               <CourseCard key={course.id} course={course} />
             ))}
@@ -187,59 +134,50 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ==================================================== why */}
-      <section className="section section--lavender" id="why">
-        <div className="wrap">
-          <SectionIntro
-            label="Why SkillBridge"
-            title="Learning that assumes you have a job"
-            text="Most platforms sell access and hope. We sell momentum: a small cohort, a working mentor and a deadline that means something."
-            align="center"
+      {/* ======================================================= why */}
+      <section className="band" id="why">
+        <div className="shell">
+          <Heading
+            eyebrow="Why SkillBridge"
+            title="Three things we do differently"
+            text="No infinite library, no autoplay syllabus. A small group, a working mentor, a deadline that means something."
+            center
           />
 
-          <div className="reasons">
-            {reasons.map((reason) => {
-              const Glyph = ICONS[reason.icon] || ICONS.sparkle;
+          <div className="why">
+            {advantages.map((item) => {
+              const Glyph = ICON_MAP[item.icon] || ICON_MAP.spark;
               return (
-                <article className="reason" key={reason.title}>
-                  <span className="reason__icon" aria-hidden="true">
+                <article className="why__card" key={item.title}>
+                  <span className="why__icon" aria-hidden="true">
                     <Glyph size={22} />
                   </span>
-                  <h3 className="reason__title">{reason.title}</h3>
-                  <p className="reason__text">{reason.text}</p>
+                  <h3 className="why__title">{item.title}</h3>
+                  <p className="why__text">{item.text}</p>
                 </article>
               );
             })}
           </div>
-
-          <div className="stats">
-            {stats.map((stat) => (
-              <div className="stats__item" key={stat.label}>
-                <p className="stats__value">{stat.value}</p>
-                <p className="stats__label">{stat.label}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* ============================================= testimonial */}
-      <section className="section">
-        <div className="wrap">
-          <div className="quotes">
-            {testimonials.map((item) => (
-              <figure className="quote" key={item.name}>
-                <QuoteIcon size={28} />
-                <blockquote className="quote__text">{item.quote}</blockquote>
-                <figcaption className="quote__person">
-                  <span className="quote__avatar" aria-hidden="true">
-                    {item.initials}
+      {/* ====================================================== voices */}
+      <section className="band band--lavender">
+        <div className="shell">
+          <Heading eyebrow="Learner stories" title="What finishing actually looks like" center />
+
+          <div className="voices">
+            {voices.map((voice) => (
+              <figure className="voice" key={voice.name}>
+                <Quote size={26} />
+                <blockquote className="voice__text">{voice.quote}</blockquote>
+                <figcaption className="voice__by">
+                  <span className="voice__avatar" aria-hidden="true">
+                    {voice.initials}
                   </span>
                   <span>
-                    <span className="quote__name">{item.name}</span>
-                    <span className="quote__role">
-                      {item.role} · {item.company}
-                    </span>
+                    <span className="voice__name">{voice.name}</span>
+                    <span className="voice__role">{voice.role}</span>
                   </span>
                 </figcaption>
               </figure>
@@ -248,26 +186,36 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ==================================================== cta */}
-      <section className="section section--tight">
-        <div className="wrap">
-          <div className="banner">
-            <div>
-              <p className="banner__label">Next cohort starts 12 January</p>
-              <h2 className="banner__title">
-                You are one skill away from a different job.
-              </h2>
-              <p className="banner__text">
-                Tell us where you want to be in a year and we will map the
-                shortest credible route — course by course, sprint by sprint.
+      {/* ========================================================= cta */}
+      <section className="band band--tight">
+        <div className="shell">
+          <div className="cta">
+            <div className="cta__copy">
+              <p className="cta__kicker">Cohorts open monthly</p>
+              <h2 className="cta__title">Start with one skill. Finish with proof.</h2>
+              <p className="cta__text">
+                Tell us the role you are aiming for and we will map the shortest
+                credible route to it — course by course.
               </p>
+              <ul className="cta__points">
+                <li>
+                  <Tick size={15} /> Free skills check
+                </li>
+                <li>
+                  <Tick size={15} /> No card required
+                </li>
+                <li>
+                  <Tick size={15} /> Reply in two working days
+                </li>
+              </ul>
             </div>
-            <div className="banner__actions">
-              <Link className="button button--light" to="/contact">
+
+            <div className="cta__actions">
+              <Link className="btn btn--light btn--lg" to="/contact">
                 Get Started
-                <ArrowRightIcon size={17} />
+                <Arrow size={17} />
               </Link>
-              <a className="button button--ghost-light" href="#courses">
+              <a className="btn btn--ghost btn--lg" href="#courses">
                 Browse courses
               </a>
             </div>

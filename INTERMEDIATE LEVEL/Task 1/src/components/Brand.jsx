@@ -1,9 +1,6 @@
-/**
- * SkillBridge identity mark — a bridge deck on two arches.
- * `tone="light"` is used on the dark footer.
- */
-export default function Brand({ size = 36, tone = "dark" }) {
-  const light = tone === "light";
+/** SkillBridge mark: a bridge arch inside a rounded tile. */
+export default function Brand({ size = 36, tone = "blue" }) {
+  const bg = tone === "blue" ? "#3563E9" : tone === "light" ? "rgba(255,255,255,0.12)" : "#101B35";
 
   return (
     <svg
@@ -15,15 +12,14 @@ export default function Brand({ size = 36, tone = "dark" }) {
       aria-hidden="true"
       focusable="false"
     >
-      <rect width="40" height="40" rx="12" fill={light ? "#FFFFFF" : "#101B35"} fillOpacity={light ? 0.1 : 1} />
-      <path d="M9.5 26.8h21" stroke="#FFFFFF" strokeWidth="2.1" strokeLinecap="round" />
+      <rect width="40" height="40" rx="13" fill={bg} />
+      <path d="M9 26.4h22" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" />
       <path
-        d="M12.8 26.8v-5.4a7.2 7.2 0 0 1 14.4 0v5.4"
-        stroke="#3563E9"
-        strokeWidth="2.5"
+        d="M12.6 26.4v-5.2a7.4 7.4 0 0 1 14.8 0v5.2"
+        stroke="#FFFFFF"
+        strokeWidth="2.6"
         strokeLinecap="round"
       />
-      <path d="M20 14.2v-3.1" stroke={light ? "#C6D0E6" : "#FFFFFF"} strokeWidth="2.1" strokeLinecap="round" />
     </svg>
   );
 }

@@ -4,8 +4,8 @@ A modern online-learning single page application for the **Codveda Technologies
 Frontend Internship — Intermediate Level, Task 1**.
 
 SkillBridge helps people discover skills, explore learning opportunities and grow
-their careers. This is a working React application — real routing, real shared
-state, a validated form, and a responsive interface built from scratch.
+their careers. Working React app: real routing, real shared state, a validated
+form, and a responsive interface with no UI framework or icon library.
 
 > **Deployment status: not deployed.** The SPA redirect configs are included so
 > it can be published in one step (see *Deployment*). Nothing is live.
@@ -65,17 +65,17 @@ production too.
 
 ## Shared state (Context API)
 
-`src/context/PlatformContext.jsx` exposes `PlatformProvider` and `usePlatform()`.
+`src/context/SessionContext.jsx` exports `SessionProvider` and `useSession()`.
 
 Two slices live in Context and are available on every route:
 
 1. **Saved courses.** Each course card has a save button (`aria-pressed`) that
-   toggles the course ID. The header counter, the hero proof line and the About
-   page shelf all read the same array — save on Home and the About page already
-   knows; remove on About and the header counter drops immediately.
-2. **Learner display name.** Defaults to `"Amara"`. The header greets
-   `Hi, {name}`, the Home copy addresses the learner, the About shelf headline
-   uses the first name, and the contact receipt signs off with it.
+   toggles the course ID. The navigation counter, the hero trust line and the
+   About page saved list all read the same array — save on Home and About already
+   knows; remove on About and the counter drops immediately.
+2. **Learner display name.** Defaults to `"Amara"`. The navigation greets
+   `Hi, {name}`, the hero opens with the learner's name, the About heading uses
+   it, and the contact receipt signs off with it.
 
 Both slices are written to `localStorage` (`skillbridge:learner`,
 `skillbridge:saved`) through guarded helpers, so state survives a refresh as well
@@ -96,14 +96,13 @@ The palette is fixed by the brief; the layout is not.
 | `--white` | `#FFFFFF` | Cards, catalogue band |
 | `--paper` | `#F7F8FC` | Page background |
 
-- **Space Grotesk** for display type, **DM Sans** for body copy.
-- A dark navy hero with a radial glow holds a working “continue learning”
-  preview card (progress bar, next task, mentor row) plus two floating status
-  chips — the platform is shown, not just described.
-- Category tiles use a 4-column bento at desktop, where the first two tiles span
-  two columns each.
-- Course cards lead with gradient artwork, a level pill and a preview affordance
-  on hover; price, rating and facts are scannable in one pass.
+- **Outfit** for display type, **Inter Tight** for body copy.
+- Poster-style hero: centred display type over a lavender wash, with three
+  fanned course cards (rotated, overlapping, gently spreading on hover) showing
+  real progress bars — the product is demonstrated, not described.
+- Six category cards with circular icon badges; a three-column course deck below.
+- Course cards lead with gradient artwork, a level pill and a hover “Preview”
+  affordance; rating, facts, price and a Context-backed save button below.
 - Responsive at 560 / 720 / 920 / 1180 px. The header collapses to a panel that
   closes on route change and on `Escape`; grids step down to one column.
 - Every transition is disabled under `prefers-reduced-motion: reduce`.
@@ -139,7 +138,7 @@ Task 1/
     ├── App.jsx                 # shell, skip link, route table, transitions
     ├── index.css               # tokens + all styles (19 sections)
     ├── context/PlatformContext.jsx
-    ├── data/content.js         # categories, courses, stats, copy
+    ├── data/catalog.js         # categories, courses, metrics, copy
     ├── components/
     │   ├── SiteHeader.jsx      # sticky header, drawer, saved counter, greeting
     │   ├── SiteFooter.jsx
@@ -160,11 +159,11 @@ Task 1/
 
 ## Verification
 
-A headless DOM (jsdom) run against the real component tree passes **64
+A headless DOM (jsdom) run against the real component tree passes **62
 assertions with 0 console errors**:
 
-- Home: exact headline, both CTAs, 6 category tiles (2 spanning), 6 course cards,
-  partner strip, 3 reasons, 4 stats, 2 testimonials, banner, active nav link
+- Home: exact headline, both CTAs, 3 hero preview cards, 4 metrics, 6 categories,
+  6 course cards, 3 advantages, 2 learner voices, CTA, active nav link
 - Context: save → header counter + hero line; navigate → About shelf lists the
   same courses; remove on About → counter decrements
 - Routing: `/` → `/about` → `/contact` with no reload and correct active states;
@@ -173,8 +172,8 @@ assertions with 0 console errors**:
   live error clearing, `preventDefault`, receipt, restore
 - 404 page, and no React console errors
 
-`npm run build` completes cleanly: ≈ 206 kB JS / 29.5 kB CSS before gzip
-(66 kB / 6.4 kB compressed).
+`npm run build` completes cleanly: ≈ 202 kB JS / 27 kB CSS before gzip
+(65 kB / 6 kB compressed).
 
 ---
 
