@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 
 import Brand from "./Brand.jsx";
-import { Bookmark, Cross, Menu } from "./Icons.jsx";
+import { Bookmark, Cross, Menu, Moon, Sun } from "./Icons.jsx";
 import { useSession } from "../context/SessionContext.jsx";
 
 const LINKS = [
@@ -15,7 +15,8 @@ export default function NavBar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
-  const { savedCount, firstName } = useSession();
+  const { savedCount, firstName, theme, toggleTheme } = useSession();
+  const dark = theme === "dark";
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -79,6 +80,18 @@ export default function NavBar() {
           </ul>
 
           <div className="nav__actions">
+            <button
+              type="button"
+              className="themeToggle"
+              onClick={toggleTheme}
+              aria-pressed={dark}
+              aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+              title={dark ? "Switch to light mode" : "Switch to dark mode"}
+            >
+              {dark ? <Sun size={17} /> : <Moon size={17} />}
+              <span className="themeToggle__text">{dark ? "Light" : "Dark"}</span>
+            </button>
+
             <span className="chip chip--count" aria-label={`${savedCount} saved courses`}>
               <Bookmark size={15} filled={savedCount > 0} />
               <span className="chip__num">{savedCount}</span>

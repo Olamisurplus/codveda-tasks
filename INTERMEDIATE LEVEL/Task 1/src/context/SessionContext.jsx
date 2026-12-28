@@ -5,6 +5,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
  *
  *   learner — the display name used across the header, hero and About page
  *   saved   — bookmarked course ids, surfaced as a header counter and a list
+ *   theme   — "light" or "dark", written to <html data-theme> for the CSS
  *
  * Both are persisted to localStorage (guarded) so a refresh keeps them, and both
  * are visible from every route without passing props through the tree.
@@ -12,6 +13,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 
 const NAME_KEY = "skillbridge:learner-name";
 const SAVED_KEY = "skillbridge:saved-courses";
+const THEME_KEY = "skillbridge:theme";
 const FALLBACK = "Amara";
 
 const SessionContext = createContext(null);
@@ -33,10 +35,33 @@ function write(key, value) {
   }
 }
 
+function initialTheme() {
+  /* The inline script in index.html has already resolved the theme, so read it
+     back from the document to avoid a flash or a mismatch on first render. */
+  if (typeof document !== "undefined") {
+    const applied = document.documentElement.getAttribute("data-theme");
+    if (applied === "dark" || applied === "light") return applied;
+  }
+
+  try {
+    const stored = window.localStorage.getItem(THEME_KEY);
+    if (stored === "dark" || stored === "light") return stored;
+  } catch {
+    /* ignore */
+  }
+
+  if (typeof window.matchMedia === "function") {
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
+  return "light";
+}
+
 export function SessionProvider({ children }) {
   const [learner, setLearnerState] = useState(() =>
     read(NAME_KEY, (raw) => (raw && raw.trim() ? raw : FALLBACK))
   );
+  const [theme, setTheme] = useState(initialTheme);
   const [saved, setSaved] = useState(() =>
     read(SAVED_KEY, (raw) => {
       try {
@@ -55,6 +80,15 @@ export function SessionProvider({ children }) {
   useEffect(() => {
     write(SAVED_KEY, JSON.stringify(saved));
   }, [saved]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    write(THEME_KEY, theme);
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((current) => (current === "dark" ? "light" : "dark"));
+  }, []);
 
   const setLearner = useCallback((value) => {
     setLearnerState(String(value ?? "").replace(/\s+/g, " ").slice(0, 40));
@@ -78,8 +112,11 @@ export function SessionProvider({ children }) {
       savedCount: saved.length,
       isSaved,
       toggleSaved,
+      theme,
+      isDark: theme === "dark",
+      toggleTheme,
     };
-  }, [learner, setLearner, saved, isSaved, toggleSaved]);
+  }, [learner, setLearner, saved, isSaved, toggleSaved, theme, toggleTheme]);
 
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }
