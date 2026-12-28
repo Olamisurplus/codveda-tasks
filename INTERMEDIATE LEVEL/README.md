@@ -6,11 +6,10 @@ Codveda Frontend Internship — Intermediate Level tasks.
 INTERMEDIATE LEVEL/
 ├── Task 1/          # SkillBridge — online learning SPA (React + Vite + Router + Context)
 ├── Task 2/          # SkillBridge — Explore Developers (React + Vite + GitHub REST API)
-└── Task 3/          # not built yet
+└── Task 3/          # SkillBridge — Learning Dashboard (React + Bootstrap 5.3)
 ```
 
-Tasks 1 and 2 are built. Task 3 is intentionally left empty until it is
-assigned.
+All three Intermediate Level tasks are built.
 
 ## Task 1 — SkillBridge (Single Page Application)
 
@@ -143,3 +142,56 @@ A network connection is required at runtime: the browser calls
 requests/minute** and **60 core requests/hour**, so the debounce and the
 one-search-at-a-time abort are functional, not cosmetic. The project has
 **not** been deployed.
+
+---
+
+## Task 3 — SkillBridge: Learning Dashboard (CSS frameworks)
+
+A learning dashboard built with **React 18, Vite 6, Bootstrap 5.3 and Bootstrap
+Icons**, re-skinned to the SkillBridge palette.
+
+**What it does**
+
+- Sticky Bootstrap navbar (brand, Dashboard, Explore Courses, My Learning,
+  Categories, avatar dropdown) that collapses into a toggler panel on mobile
+- “Welcome back, Learner!” banner with a weekly-goal progress panel and two
+  primary actions
+- Four statistic cards (Enrolled Courses, Completed Courses, Learning Hours,
+  Current Streak) marked as demo data
+- **Continue learning** shelf: course artwork, title, instructor, percentage,
+  Bootstrap progress bar, Continue + details buttons, plus an enrolled
+  `list-group`
+- **Explore courses**: live search across titles, instructors and summaries;
+  category chips with counts; level filter; live “13 of 13 courses” count; a
+  friendly empty state with reset
+- **Categories**: six cards that filter the catalogue and jump to it
+- Course modal with description, outcomes, progress and a primary action —
+  Escape, backdrop and close-button support, focus returned to the trigger
+- Footer with brand, link columns, socials and copyright
+
+**Bootstrap done properly** — grid, navbar collapse, cards, badges, progress
+bars, input groups, form-select, list groups, alerts, dropdown and modal all come
+from Bootstrap; `src/index.css` only maps brand tokens onto Bootstrap's CSS
+variables (`--bs-primary`, `--bs-body-bg`, `--bs-card-border-radius`,
+`--bs-progress-*`, …) and adds the blocks Bootstrap has no component for.
+
+**Files**
+
+- `Task 3/src/data/courses.js` — 13 courses, 6 categories, learner, statistics
+- `Task 3/src/components/` — `Navbar`, `WelcomeBanner`, `StatCard`, `CourseCard`,
+  `CourseArt`, `CategoryCard`, `CategoryGrid`, `ExploreCourses`, `MyLearning`,
+  `CourseModal`, `SectionHeading`, `Avatar`, `Brand`, `Footer`
+- `Task 3/src/App.jsx`, `Task 3/src/main.jsx`, `Task 3/src/index.css`
+- `Task 3/README.md` — Bootstrap implementation notes, accessibility and tests
+
+**Run it**
+
+```bash
+cd "Task 3"
+npm install
+npm run dev        # http://localhost:5175
+npm run build      # production build in dist/
+npm run preview    # serve the build on http://localhost:4175
+```
+
+Sample data only — no API, no persistence. Not deployed.
