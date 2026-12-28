@@ -168,7 +168,9 @@ customised to the SkillBridge brand.
 
 - Sticky Bootstrap navbar with brand, Dashboard / Explore Courses / My Learning /
   Categories links, an avatar dropdown and a working mobile collapse
-- “Welcome back, Learner!” banner with weekly-goal progress and two actions
+- “Welcome back, Adeola!” banner — the learner name is read from the dataset, so
+  the greeting, nav pill and avatar all stay in sync — plus weekly-goal progress
+  and two actions
 - Four statistic cards (enrolled, completed, learning hours, streak) labelled as
   demo data
 - **Continue learning** cards with artwork, instructor, percentage, Bootstrap
