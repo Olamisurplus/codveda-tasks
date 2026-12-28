@@ -15,7 +15,10 @@ export default function WelcomeBanner({ onExplore, onContinue }) {
               </p>
 
               <h1 className="sb-hero__title" id="welcome-title">
-                Welcome back, {LEARNER.firstName || "Learner"}!
+                Welcome back, {LEARNER.firstName || "Learner"}!{" "}
+                <span className="sb-hero__emoji" role="img" aria-label="smiling face">
+                  😊
+                </span>
               </h1>
 
               <p className="sb-hero__text">
