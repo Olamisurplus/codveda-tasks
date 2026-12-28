@@ -13,7 +13,7 @@ BASIC LEVEL/
 INTERMEDIATE LEVEL/
 ├── Task 1/           # SkillBridge — online learning SPA (React + Vite + Router + Context)
 ├── Task 2/           # SkillBridge — Explore Developers (GitHub REST API)
-└── Task 3/           # not built yet
+└── Task 3/           # SkillBridge — Learning Dashboard (Bootstrap 5.3)
 ADVANCE LEVEL/        # (coming next)
 ```
 
@@ -161,4 +161,36 @@ cd "INTERMEDIATE LEVEL/Task 2" && npm run dev    # :5174
 
 Full documentation: `INTERMEDIATE LEVEL/Task 2/README.md`.
 
-Task 3 of the Intermediate Level has not been built yet.
+### Task 3 — SkillBridge: Learning Dashboard (CSS frameworks)
+
+A dashboard built with **React 18, Vite, Bootstrap 5.3 and Bootstrap Icons**,
+customised to the SkillBridge brand.
+
+- Sticky Bootstrap navbar with brand, Dashboard / Explore Courses / My Learning /
+  Categories links, an avatar dropdown and a working mobile collapse
+- “Welcome back, Learner!” banner with weekly-goal progress and two actions
+- Four statistic cards (enrolled, completed, learning hours, streak) labelled as
+  demo data
+- **Continue learning** cards with artwork, instructor, percentage, Bootstrap
+  progress bars and Continue buttons; plus an enrolled `list-group`
+- **Explore courses** with working search (title, instructor, summary), category
+  chips with counts, a level filter, a live result count and an empty state
+- **Categories**: six track cards that filter the catalogue and scroll to it
+- Course modal with outcomes and progress — Escape/backdrop/close, focus
+  restoration and scroll lock
+- Responsive grid from phone to desktop; skip link, labelled controls,
+  `aria-pressed` / `aria-valuenow` / `aria-current` states and visible focus rings
+- Bootstrap is used for the grid and components; `index.css` only maps brand
+  tokens onto Bootstrap CSS variables (navy `#101B35`, blue `#3563E9`, lavender
+  `#EEF0FF`, `#F7F8FC` surface, Inter typography)
+- Verified with 86 headless-DOM assertions and a clean class audit;
+  `npm run build` succeeds. Sample data only — not deployed
+
+```bash
+cd "INTERMEDIATE LEVEL/Task 3"
+npm install
+npm run dev      # http://localhost:5175
+npm run build    # production build in dist/
+```
+
+Full documentation: `INTERMEDIATE LEVEL/Task 3/README.md`.

@@ -1,0 +1,400 @@
+/**
+ * Demo dataset for the SkillBridge Learning Dashboard.
+ *
+ * Everything here is sample content for a front-end demo — there is no API and
+ * no backend. Figures are realistic but illustrative, which is why the UI shows
+ * a "Demo data" note next to the statistics.
+ *
+ * Thumbnails are rendered as CSS gradients with a Bootstrap Icon instead of
+ * remote images, so the dashboard never shows a broken image.
+ */
+
+export const CATEGORIES = [
+  {
+    id: "web",
+    name: "Web Development",
+    icon: "bi-code-slash",
+    tint: "blue",
+    blurb: "React, TypeScript, APIs and everything that ships to a browser.",
+  },
+  {
+    id: "design",
+    name: "UI/UX Design",
+    icon: "bi-palette",
+    tint: "violet",
+    blurb: "Research, wireframes, design systems and usability testing.",
+  },
+  {
+    id: "data",
+    name: "Data Science",
+    icon: "bi-bar-chart-line",
+    tint: "teal",
+    blurb: "Python, pandas, dashboards and turning numbers into decisions.",
+  },
+  {
+    id: "marketing",
+    name: "Digital Marketing",
+    icon: "bi-megaphone",
+    tint: "amber",
+    blurb: "Search, content, paid social and measuring what actually works.",
+  },
+  {
+    id: "security",
+    name: "Cybersecurity",
+    icon: "bi-shield-lock",
+    tint: "crimson",
+    blurb: "Threat basics, secure coding habits and incident response.",
+  },
+  {
+    id: "mobile",
+    name: "Mobile Development",
+    icon: "bi-phone",
+    tint: "indigo",
+    blurb: "React Native, offline-first patterns and app store delivery.",
+  },
+];
+
+export const COURSES = [
+  {
+    id: "react-foundations",
+    title: "React Foundations",
+    instructor: "Amara Okafor",
+    category: "web",
+    level: "Beginner",
+    durationHours: 14,
+    lessons: 42,
+    rating: 4.8,
+    learners: 12480,
+    progress: 68,
+    enrolled: true,
+    art: "blue",
+    icon: "bi-braces",
+    summary:
+      "Components, props, state and hooks — the mental model behind every React app, built through six small projects.",
+    outcomes: [
+      "Model UI as components and props",
+      "Manage state with hooks, not guesswork",
+      "Fetch and render real API data",
+    ],
+  },
+  {
+    id: "typescript-in-practice",
+    title: "TypeScript in Practice",
+    instructor: "Daniel Mensah",
+    category: "web",
+    level: "Intermediate",
+    durationHours: 18,
+    lessons: 36,
+    rating: 4.9,
+    learners: 8940,
+    progress: 34,
+    enrolled: true,
+    art: "indigo",
+    icon: "bi-filetype-tsx",
+    summary:
+      "Add types to a real codebase: generics, narrowing, discriminated unions and a migration you can defend in review.",
+    outcomes: [
+      "Type props, hooks and API responses",
+      "Replace any with narrow, honest types",
+      "Migrate a JavaScript app safely",
+    ],
+  },
+  {
+    id: "design-systems",
+    title: "Design Systems that Scale",
+    instructor: "Ifeoma Adeyemi",
+    category: "design",
+    level: "Intermediate",
+    durationHours: 12,
+    lessons: 28,
+    rating: 4.7,
+    learners: 6210,
+    progress: 82,
+    enrolled: true,
+    art: "violet",
+    icon: "bi-grid-1x2",
+    summary:
+      "Tokens, components and documentation that keep a product consistent when the team triples.",
+    outcomes: [
+      "Build a token architecture",
+      "Document components people actually use",
+      "Run a design-system review",
+    ],
+  },
+  {
+    id: "python-for-data",
+    title: "Python for Data Analysis",
+    instructor: "Chinedu Eze",
+    category: "data",
+    level: "Beginner",
+    durationHours: 20,
+    lessons: 48,
+    rating: 4.8,
+    learners: 15320,
+    progress: 12,
+    enrolled: true,
+    art: "teal",
+    icon: "bi-filetype-py",
+    summary:
+      "Notebooks done properly: pandas, cleaning messy CSVs, group-bys and charts that answer a question.",
+    outcomes: [
+      "Load and clean real datasets",
+      "Summarise with pandas",
+      "Tell a story with one chart",
+    ],
+  },
+  {
+    id: "advanced-react-patterns",
+    title: "Advanced React Patterns",
+    instructor: "Amara Okafor",
+    category: "web",
+    level: "Advanced",
+    durationHours: 16,
+    lessons: 30,
+    rating: 4.9,
+    learners: 4380,
+    progress: 0,
+    enrolled: false,
+    art: "navy",
+    icon: "bi-diagram-3",
+    summary:
+      "Compound components, render props, suspense boundaries and performance work you can measure.",
+    outcomes: [
+      "Design composable component APIs",
+      "Profile and fix slow renders",
+      "Use suspense without fear",
+    ],
+  },
+  {
+    id: "ux-research",
+    title: "UX Research Essentials",
+    instructor: "Tara Bello",
+    category: "design",
+    level: "Beginner",
+    durationHours: 10,
+    lessons: 24,
+    rating: 4.6,
+    learners: 7740,
+    progress: 45,
+    enrolled: true,
+    art: "violet",
+    icon: "bi-person-check",
+    summary:
+      "Ask better questions, run five-person interviews and turn messy notes into decisions.",
+    outcomes: [
+      "Plan a research sprint",
+      "Interview without leading",
+      "Synthesise findings into themes",
+    ],
+  },
+  {
+    id: "dashboards-with-d3",
+    title: "Data Visualisation with D3",
+    instructor: "Chinedu Eze",
+    category: "data",
+    level: "Advanced",
+    durationHours: 22,
+    lessons: 34,
+    rating: 4.7,
+    learners: 3120,
+    progress: 0,
+    enrolled: false,
+    art: "teal",
+    icon: "bi-graph-up",
+    summary:
+      "Scales, axes and interaction — building charts that stay readable at a million rows.",
+    outcomes: [
+      "Map data to scales and axes",
+      "Animate transitions honestly",
+      "Ship an interactive dashboard",
+    ],
+  },
+  {
+    id: "seo-content",
+    title: "SEO & Content Strategy",
+    instructor: "Nneka Obi",
+    category: "marketing",
+    level: "Beginner",
+    durationHours: 9,
+    lessons: 20,
+    rating: 4.5,
+    learners: 9860,
+    progress: 20,
+    enrolled: true,
+    art: "amber",
+    icon: "bi-search-heart",
+    summary:
+      "Keyword intent, technical hygiene and an editorial calendar that compounds instead of spiking.",
+    outcomes: [
+      "Map keywords to intent",
+      "Fix crawl and index basics",
+      "Plan a quarter of content",
+    ],
+  },
+  {
+    id: "paid-social",
+    title: "Paid Social that Converts",
+    instructor: "Nneka Obi",
+    category: "marketing",
+    level: "Intermediate",
+    durationHours: 11,
+    lessons: 22,
+    rating: 4.4,
+    learners: 5240,
+    progress: 0,
+    enrolled: false,
+    art: "amber",
+    icon: "bi-cursor",
+    summary:
+      "Creative that earns the click, audiences that scale, and a measurement plan you trust.",
+    outcomes: [
+      "Write and test ad creative",
+      "Structure audiences and budgets",
+      "Read attribution honestly",
+    ],
+  },
+  {
+    id: "security-fundamentals",
+    title: "Cybersecurity Fundamentals",
+    instructor: "Bola Ajayi",
+    category: "security",
+    level: "Beginner",
+    durationHours: 13,
+    lessons: 30,
+    rating: 4.8,
+    learners: 11220,
+    progress: 0,
+    enrolled: false,
+    art: "crimson",
+    icon: "bi-shield-check",
+    summary:
+      "How attacks actually start, the habits that stop most of them, and what to do on a bad day.",
+    outcomes: [
+      "Recognise common attack paths",
+      "Harden accounts and secrets",
+      "Follow an incident checklist",
+    ],
+  },
+  {
+    id: "secure-code-review",
+    title: "Secure Code Review",
+    instructor: "Bola Ajayi",
+    category: "security",
+    level: "Advanced",
+    durationHours: 15,
+    lessons: 26,
+    rating: 4.7,
+    learners: 2860,
+    progress: 0,
+    enrolled: false,
+    art: "crimson",
+    icon: "bi-bug",
+    summary:
+      "Read code like an attacker: injection, authorisation gaps and the review checklist that catches both.",
+    outcomes: [
+      "Spot injection and authz flaws",
+      "Write a review comment that lands",
+      "Automate the boring checks",
+    ],
+  },
+  {
+    id: "react-native",
+    title: "React Native: Ship to Both Stores",
+    instructor: "Daniel Mensah",
+    category: "mobile",
+    level: "Intermediate",
+    durationHours: 19,
+    lessons: 38,
+    rating: 4.6,
+    learners: 6480,
+    progress: 0,
+    enrolled: false,
+    art: "indigo",
+    icon: "bi-phone",
+    summary:
+      "One codebase, two stores: navigation, offline storage, notifications and a release that passes review.",
+    outcomes: [
+      "Build navigable multi-screen apps",
+      "Store data offline safely",
+      "Prepare a store release",
+    ],
+  },
+  {
+    id: "api-engineering",
+    title: "API Engineering with Node",
+    instructor: "Daniel Mensah",
+    category: "web",
+    level: "Advanced",
+    durationHours: 17,
+    lessons: 32,
+    rating: 4.8,
+    learners: 5120,
+    progress: 0,
+    enrolled: false,
+    art: "navy",
+    icon: "bi-hdd-network",
+    summary:
+      "Design REST resources, validate input, and ship an API that survives its first real client.",
+    outcomes: [
+      "Model REST resources cleanly",
+      "Validate input without pain",
+      "Document and version an API",
+    ],
+  },
+];
+
+export const LEARNER = {
+  name: "Adeola",
+  firstName: "Adeola",
+  fullName: "Adeola Balogun",
+  role: "Frontend learner · Cohort 12",
+  initials: "AB",
+  plan: "Career track",
+};
+
+/** Headline figures shown in the statistics row (demo data). */
+export const STATS = [
+  {
+    id: "enrolled",
+    label: "Enrolled Courses",
+    value: 6,
+    suffix: "",
+    icon: "bi-journal-bookmark",
+    tint: "blue",
+    note: "2 started this month",
+  },
+  {
+    id: "completed",
+    label: "Completed Courses",
+    value: 12,
+    suffix: "",
+    icon: "bi-patch-check",
+    tint: "teal",
+    note: "3 with distinction",
+  },
+  {
+    id: "hours",
+    label: "Learning Hours",
+    value: 48.5,
+    suffix: "h",
+    icon: "bi-clock-history",
+    tint: "violet",
+    note: "6.2h this week",
+  },
+  {
+    id: "streak",
+    label: "Current Streak",
+    value: 9,
+    suffix: " days",
+    icon: "bi-fire",
+    tint: "amber",
+    note: "Longest: 21 days",
+  },
+];
+
+export const LEVELS = ["Beginner", "Intermediate", "Advanced"];
+
+/** Courses the learner is part-way through, most recent activity first. */
+export const inProgress = COURSES.filter((course) => course.enrolled && course.progress > 0);
+
+export const enrolledCourses = COURSES.filter((course) => course.enrolled);
