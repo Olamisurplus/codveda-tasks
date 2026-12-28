@@ -23,6 +23,7 @@
    14. Footer
    15. Responsive
    16. Focus & reduced motion
+   17. Dark theme
    ========================================================================== */
 
 /* ============ 01. BRAND TOKENS + BOOTSTRAP VARIABLE OVERRIDES ============ */
@@ -46,6 +47,12 @@
   --sb-radius: 16px;
   --sb-radius-lg: 22px;
   --sb-radius-xl: 26px;
+
+  /* Theme-able surfaces and text roles (dark mode only swaps these) */
+  --sb-surface: #ffffff;
+  --sb-surface-2: #f1f3fa;
+  --sb-heading: #101b35;
+  --sb-copy: #48536b;
 
   --sb-shadow-sm: 0 1px 2px rgba(16, 27, 53, 0.05);
   --sb-shadow: 0 18px 40px -30px rgba(16, 27, 53, 0.5);
@@ -96,7 +103,7 @@ h4 {
   font-weight: 700;
   letter-spacing: -0.022em;
   line-height: 1.18;
-  color: var(--sb-navy);
+  color: var(--sb-heading);
 }
 
 p {
@@ -313,12 +320,12 @@ main {
 .sb-input {
   padding-block: 0.62rem;
   color: var(--sb-text);
-  background-color: #fff;
+  background-color: var(--sb-surface);
 }
 
 .sb-inputGroup .input-group-text {
   color: var(--sb-muted);
-  background: #fff;
+  background: var(--sb-surface);
   border-right: 0;
 }
 
@@ -373,12 +380,12 @@ main {
   font-size: 1.16rem;
   font-weight: 700;
   letter-spacing: -0.035em;
-  color: var(--sb-navy);
+  color: var(--sb-heading);
 }
 
 .sb-brand:hover,
 .sb-brand:focus {
-  color: var(--sb-navy);
+  color: var(--sb-heading);
 }
 
 .brand__mark {
@@ -404,7 +411,7 @@ main {
 .sb-toggler {
   padding: 0.35rem 0.5rem;
   font-size: 1.15rem;
-  color: var(--sb-navy);
+  color: var(--sb-heading);
   background: var(--sb-lavender);
   border: 1px solid transparent;
   border-radius: var(--sb-radius-sm);
@@ -424,7 +431,7 @@ main {
   padding: 0.5rem 0.85rem;
   font-size: 0.92rem;
   font-weight: 500;
-  color: #48536b;
+  color: var(--sb-copy);
   border-radius: var(--sb-radius-sm);
   transition: color 0.18s ease, background-color 0.18s ease;
 }
@@ -454,7 +461,7 @@ main {
   text-decoration: none;
   border: 1px solid var(--sb-line);
   border-radius: 999px;
-  background: #fff;
+  background: var(--sb-surface);
 }
 
 .sb-user__button:hover,
@@ -477,7 +484,7 @@ main {
 .sb-user__name {
   font-size: 0.86rem;
   font-weight: 600;
-  color: var(--sb-navy);
+  color: var(--sb-heading);
 }
 
 .sb-user__role {
@@ -752,8 +759,8 @@ main {
   padding: 0.32rem 0.75rem;
   font-size: 0.76rem;
   font-weight: 600;
-  color: #48536b;
-  background: #fff;
+  color: var(--sb-copy);
+  background: var(--sb-surface);
   border: 1px solid var(--sb-line);
   border-radius: 999px;
 }
@@ -800,7 +807,7 @@ main {
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1;
-  color: var(--sb-navy);
+  color: var(--sb-heading);
 }
 
 .sb-stat__suffix {
@@ -814,7 +821,7 @@ main {
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.01em;
-  color: #3d4863;
+  color: var(--sb-copy);
 }
 
 .sb-stat__note {
@@ -929,7 +936,7 @@ main {
   overflow: hidden;
   font-size: 0.83rem;
   line-height: 1.5;
-  color: #48536b;
+  color: var(--sb-copy);
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }
@@ -970,7 +977,7 @@ main {
 }
 
 .sb-course__progressRow strong {
-  color: var(--sb-navy);
+  color: var(--sb-heading);
 }
 
 .sb-course__resumeNote {
@@ -1055,7 +1062,7 @@ main {
 }
 
 .sb-enrolled__list {
-  background: #fff;
+  background: var(--sb-surface);
   border-bottom-left-radius: var(--sb-radius-lg);
   border-bottom-right-radius: var(--sb-radius-lg);
 }
@@ -1066,7 +1073,7 @@ main {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.9rem 1.1rem;
-  background: #fff;
+  background: var(--sb-surface);
   border-bottom: 1px solid var(--sb-line);
 }
 
@@ -1105,7 +1112,7 @@ main {
 .sb-enrolled__name {
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--sb-navy);
+  color: var(--sb-heading);
 }
 
 .sb-enrolled__meta {
@@ -1128,7 +1135,7 @@ main {
 .sb-enrolled__percent {
   font-size: 0.76rem;
   font-weight: 600;
-  color: #48536b;
+  color: var(--sb-copy);
 }
 
 .sb-enrolled__action {
@@ -1161,8 +1168,8 @@ main {
   padding: 0.42rem 0.8rem;
   font-size: 0.81rem;
   font-weight: 600;
-  color: #48536b;
-  background: #fff;
+  color: var(--sb-copy);
+  background: var(--sb-surface);
   border: 1px solid var(--sb-line-strong);
   border-radius: 999px;
   transition: color 0.18s ease, background-color 0.18s ease,
@@ -1185,8 +1192,8 @@ main {
   padding: 0.05rem 0.4rem;
   font-size: 0.68rem;
   font-weight: 700;
-  color: #5d6884;
-  background: #f1f3fa;
+  color: var(--sb-muted);
+  background: var(--sb-surface-2);
   border-radius: 999px;
 }
 
@@ -1274,7 +1281,7 @@ main {
 .sb-cat__count {
   font-size: 0.76rem;
   font-weight: 600;
-  color: #5d6884;
+  color: var(--sb-muted);
 }
 
 .sb-cat__link {
@@ -1346,7 +1353,7 @@ main {
 .sb-modal__summary {
   font-size: 0.92rem;
   line-height: 1.65;
-  color: #3d4863;
+  color: var(--sb-copy);
 }
 
 .sb-modal__subtitle {
@@ -1365,7 +1372,7 @@ main {
 .sb-modal__outcomes .list-group-item {
   padding: 0.55rem 0.25rem;
   font-size: 0.87rem;
-  color: #3d4863;
+  color: var(--sb-copy);
   background: transparent;
   border-color: var(--sb-line);
 }
@@ -1585,5 +1592,324 @@ button:focus-visible,
   .sb-stat:hover,
   .sb-cat:hover {
     transform: none;
+  }
+}
+
+/* ============================== 17. DARK THEME =========================== */
+/* Both attributes are set on <html>: data-bs-theme switches Bootstrap's own
+   light/dark variables, data-theme switches the brand tokens below. The toggle
+   lives in the navbar and the choice persists in localStorage. */
+
+html {
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Brand tokens */
+  --sb-bg: #0a1120;
+  --sb-surface: #131e33;
+  --sb-surface-2: #1b2740;
+  --sb-lavender: #18233a;
+  --sb-text: #e6ecfa;
+  --sb-heading: #eef2fb;
+  --sb-copy: #b9c5da;
+  --sb-muted: #94a2bd;
+  --sb-line: #22304a;
+  --sb-line-strong: #31415f;
+
+  --sb-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --sb-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.85);
+  --sb-shadow-lg: 0 30px 60px -40px rgba(0, 0, 0, 0.9);
+
+  /* Bootstrap theme variables (higher specificity than [data-bs-theme=dark]) */
+  --bs-body-bg: #0a1120;
+  --bs-body-color: #e6ecfa;
+  --bs-body-color-rgb: 230, 236, 250;
+  --bs-secondary-color: #94a2bd;
+  --bs-emphasis-color: #ffffff;
+  --bs-heading-color: #eef2fb;
+  --bs-border-color: #22304a;
+  --bs-border-color-translucent: rgba(255, 255, 255, 0.1);
+  --bs-card-bg: #131e33;
+  --bs-card-border-color: #22304a;
+  --bs-modal-bg: #131e33;
+  --bs-secondary-bg: #1b2740;
+  --bs-tertiary-bg: #18233a;
+  --bs-link-color: #9db4ff;
+  --bs-link-color-rgb: 157, 180, 255;
+  --bs-link-hover-color: #c0cdff;
+  --bs-link-hover-color-rgb: 192, 205, 255;
+}
+
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Surfaces that need more than a token swap */
+html[data-theme="dark"] .sb-navbar {
+  background: rgba(10, 17, 32, 0.9);
+  border-bottom-color: var(--sb-line);
+  box-shadow: 0 14px 30px -30px rgba(0, 0, 0, 0.95);
+}
+
+html[data-theme="dark"] .sb-toggler {
+  color: var(--sb-heading);
+  background: var(--sb-surface-2);
+}
+
+html[data-theme="dark"] .sb-nav__link {
+  color: var(--sb-copy);
+}
+
+html[data-theme="dark"] .sb-nav__link:hover,
+html[data-theme="dark"] .sb-nav__link.active {
+  color: #a8bcff;
+  background: rgba(53, 99, 233, 0.2);
+}
+
+html[data-theme="dark"] .sb-user__button {
+  background: var(--sb-surface);
+  border-color: var(--sb-line);
+}
+
+html[data-theme="dark"] .sb-user__button:hover,
+html[data-theme="dark"] .sb-user__button:focus {
+  background: var(--sb-surface-2);
+  border-color: var(--sb-line-strong);
+}
+
+html[data-theme="dark"] .sb-heading__count {
+  background: var(--sb-surface);
+  border-color: var(--sb-line);
+}
+
+html[data-theme="dark"] .sb-stat__label {
+  color: var(--sb-copy);
+}
+
+html[data-theme="dark"] .sb-chip {
+  background: var(--sb-surface);
+  border-color: var(--sb-line-strong);
+}
+
+html[data-theme="dark"] .sb-chip:hover {
+  color: #a8bcff;
+  background: rgba(53, 99, 233, 0.16);
+  border-color: #3a4d76;
+}
+
+html[data-theme="dark"] .sb-chip.active {
+  color: #fff;
+  background: var(--sb-blue);
+  border-color: var(--sb-blue);
+}
+
+html[data-theme="dark"] .sb-chip__count {
+  color: #c3cee4;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="dark"] .sb-chip.active .sb-chip__count {
+  color: var(--sb-blue-deep);
+  background: #fff;
+}
+
+html[data-theme="dark"] .sb-course__avatar {
+  color: #a8bcff;
+  background: rgba(53, 99, 233, 0.22);
+}
+
+html[data-theme="dark"] .sb-course__meta i {
+  color: #7f8dab;
+}
+
+html[data-theme="dark"] .sb-badge--level {
+  color: #101b35;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+html[data-theme="dark"] .sb-alert {
+  color: #cfdcff;
+  background: rgba(53, 99, 233, 0.16);
+  border-color: #2c3f6d;
+}
+
+html[data-theme="dark"] .sb-modal__progress {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--sb-line);
+}
+
+html[data-theme="dark"] .modal-backdrop {
+  background-color: #03070f;
+}
+
+html[data-theme="dark"] .sb-modal__content {
+  border: 1px solid var(--sb-line);
+}
+
+/* Pastel icon tiles become translucent tints so they glow on dark surfaces */
+html[data-theme="dark"] .sb-tint-blue {
+  color: #b9c9ff;
+  background: rgba(53, 99, 233, 0.2);
+}
+
+html[data-theme="dark"] .sb-tint-violet {
+  color: #d6c3ff;
+  background: rgba(107, 63, 212, 0.24);
+}
+
+html[data-theme="dark"] .sb-tint-teal {
+  color: #9be3d0;
+  background: rgba(15, 122, 88, 0.24);
+}
+
+html[data-theme="dark"] .sb-tint-amber {
+  color: #f6cd8a;
+  background: rgba(217, 139, 11, 0.22);
+}
+
+html[data-theme="dark"] .sb-tint-crimson {
+  color: #f5b3b6;
+  background: rgba(200, 53, 59, 0.22);
+}
+
+html[data-theme="dark"] .sb-tint-indigo {
+  color: #c8bfff;
+  background: rgba(75, 59, 189, 0.24);
+}
+
+html[data-theme="dark"] .sb-tint-navy {
+  color: #c6d3ee;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="dark"] .sb-badge--tint {
+  color: #9be3d0;
+  background: rgba(15, 122, 88, 0.24);
+}
+
+html[data-theme="dark"] .sb-footer {
+  background: #0b1526;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+html[data-theme="dark"] .sb-skip {
+  color: #fff;
+}
+
+/* Theme toggle in the navigation */
+.sb-theme {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.72rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--sb-copy);
+  background: var(--sb-surface);
+  border: 1px solid var(--sb-line-strong);
+  border-radius: 999px;
+  transition: color 0.18s ease, border-color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.sb-theme:hover {
+  color: var(--sb-blue);
+  border-color: var(--sb-blue);
+}
+
+.sb-theme i {
+  font-size: 0.95rem;
+  color: var(--sb-blue);
+}
+
+html[data-theme="dark"] .sb-theme {
+  color: var(--sb-copy);
+  background: var(--sb-surface);
+  border-color: var(--sb-line-strong);
+}
+
+html[data-theme="dark"] .sb-theme i {
+  color: #ffd479;
+}
+
+
+/* Contrast fixes for components Bootstrap themes in its own way */
+html[data-theme="dark"] .progress {
+  --bs-progress-bg: #24314c;
+}
+
+html[data-theme="dark"] .btn-outline-primary {
+  --bs-btn-color: #a8bcff;
+  --bs-btn-border-color: rgba(120, 150, 240, 0.55);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: var(--sb-blue);
+  --bs-btn-hover-border-color: var(--sb-blue);
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-disabled-color: #6b7a9c;
+  --bs-btn-disabled-border-color: #26334c;
+}
+
+html[data-theme="dark"] .btn-outline-secondary {
+  --bs-btn-color: var(--sb-copy);
+  --bs-btn-border-color: var(--sb-line-strong);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: var(--sb-surface-2);
+  --bs-btn-hover-border-color: #3c4f74;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: var(--sb-surface-2);
+  --bs-btn-active-border-color: #3c4f74;
+}
+
+html[data-theme="dark"] .sb-cat__link {
+  --bs-btn-color: #a8bcff;
+  --bs-btn-hover-color: #c8d6ff;
+}
+
+html[data-theme="dark"] .sb-heading__eyebrow,
+html[data-theme="dark"] .sb-modal__eyebrow {
+  color: #8fa9ff;
+}
+
+html[data-theme="dark"] .sb-badge--soft {
+  color: #b9c9ff;
+  background: rgba(53, 99, 233, 0.2);
+}
+
+html[data-theme="dark"] .sb-hero__card {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+html[data-theme="dark"] .sb-chip:disabled,
+html[data-theme="dark"] .sb-btn:disabled {
+  color: #6b7a9c;
+}
+
+html[data-theme="dark"] .sb-footer__meta {
+  color: #7f8fb2;
+}
+
+@media (min-width: 992px) {
+  .sb-navbar .navbar-collapse {
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .sb-theme {
+    flex: none;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .sb-theme {
+    margin-top: 0.75rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .sb-theme__text {
+    display: none;
   }
 }

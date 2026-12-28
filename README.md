@@ -178,13 +178,16 @@ customised to the SkillBridge brand.
 - **Categories**: six track cards that filter the catalogue and scroll to it
 - Course modal with outcomes and progress — Escape/backdrop/close, focus
   restoration and scroll lock
+- **Light and dark theme** with a navbar toggle — Bootstrap's `data-bs-theme`
+  colour modes plus brand-token overrides, remembered in `localStorage`, OS
+  preference on first visit, no flash before paint
 - Responsive grid from phone to desktop; skip link, labelled controls,
   `aria-pressed` / `aria-valuenow` / `aria-current` states and visible focus rings
 - Bootstrap is used for the grid and components; `index.css` only maps brand
   tokens onto Bootstrap CSS variables (navy `#101B35`, blue `#3563E9`, lavender
   `#EEF0FF`, `#F7F8FC` surface, Inter typography)
-- Verified with 86 headless-DOM assertions and a clean class audit;
-  `npm run build` succeeds. Sample data only — not deployed
+- Verified with 110 headless-DOM assertions (86 dashboard + 24 theming) and a
+  clean class audit; `npm run build` succeeds. Sample data only — not deployed
 
 ```bash
 cd "INTERMEDIATE LEVEL/Task 3"

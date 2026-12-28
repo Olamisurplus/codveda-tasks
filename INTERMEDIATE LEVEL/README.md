@@ -168,6 +168,9 @@ Icons**, re-skinned to the SkillBridge palette.
 - Course modal with description, outcomes, progress and a primary action —
   Escape, backdrop and close-button support, focus returned to the trigger
 - Footer with brand, link columns, socials and copyright
+- **Light and dark theme** via a navbar toggle: `data-bs-theme` for Bootstrap's
+  own colour modes, brand tokens for everything custom, `localStorage`
+  persistence, OS preference on first visit and a no-flash inline script
 
 **Bootstrap done properly** — grid, navbar collapse, cards, badges, progress
 bars, input groups, form-select, list groups, alerts, dropdown and modal all come
@@ -181,6 +184,7 @@ variables (`--bs-primary`, `--bs-body-bg`, `--bs-card-border-radius`,
 - `Task 3/src/components/` — `Navbar`, `WelcomeBanner`, `StatCard`, `CourseCard`,
   `CourseArt`, `CategoryCard`, `CategoryGrid`, `ExploreCourses`, `MyLearning`,
   `CourseModal`, `SectionHeading`, `Avatar`, `Brand`, `Footer`
+- `Task 3/src/hooks/useTheme.js` — light/dark state and persistence
 - `Task 3/src/App.jsx`, `Task 3/src/main.jsx`, `Task 3/src/index.css`
 - `Task 3/README.md` — Bootstrap implementation notes, accessibility and tests
 

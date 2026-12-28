@@ -11,7 +11,7 @@ const LINKS = [
   { id: "categories", label: "Categories", href: "#categories", icon: "bi-grid-1x2" },
 ];
 
-export default function Navbar({ active, onNavigate, enrolledCount }) {
+export default function Navbar({ active, onNavigate, enrolledCount, theme, onToggleTheme }) {
   const [open, setOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
@@ -100,6 +100,21 @@ export default function Navbar({ active, onNavigate, enrolledCount }) {
               </li>
             ))}
           </ul>
+
+          <button
+            type="button"
+            className="btn sb-theme"
+            onClick={onToggleTheme}
+            aria-pressed={theme === "dark"}
+            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+          >
+            <i
+              className={`bi ${theme === "dark" ? "bi-sun-fill" : "bi-moon-stars-fill"}`}
+              aria-hidden="true"
+            />
+            <span className="sb-theme__text">{theme === "dark" ? "Light" : "Dark"}</span>
+          </button>
 
           <div className="dropdown sb-user" ref={menuRef}>
             <button

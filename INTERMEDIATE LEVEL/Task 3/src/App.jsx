@@ -10,6 +10,7 @@ import CourseModal from "./components/CourseModal.jsx";
 import Footer from "./components/Footer.jsx";
 import SectionHeading from "./components/SectionHeading.jsx";
 import { COURSES, STATS, enrolledCourses, inProgress } from "./data/courses.js";
+import useTheme from "./hooks/useTheme.js";
 
 const SECTION_IDS = ["dashboard", "learning", "explore", "categories"];
 
@@ -21,6 +22,7 @@ function scrollToSection(id) {
 }
 
 export default function App() {
+  const { theme, toggleTheme } = useTheme();
   const [active, setActive] = useState("dashboard");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
@@ -125,7 +127,13 @@ export default function App() {
         Skip to dashboard content
       </a>
 
-      <Navbar active={active} onNavigate={navigate} enrolledCount={enrolledCourses.length} />
+      <Navbar
+        active={active}
+        onNavigate={navigate}
+        enrolledCount={enrolledCourses.length}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
 
       <main id="dashboard">
         <WelcomeBanner
