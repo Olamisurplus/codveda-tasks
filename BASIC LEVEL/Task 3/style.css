@@ -1,8 +1,9 @@
 /* ==========================================================================
-   Simple Counter
+   Simple Counter — light, premium redesign
+   Codveda Frontend Internship · Basic Level · Task 3
 
-   A single-purpose counter UI: dark navy surface, purple/cyan accents, Inter,
-   soft radii and shadows. Mobile-first and deliberately minimal.
+   A calm, minimal productivity look: soft off-white canvas, a single white
+   card, deep green accent and generous white space. Mobile-first.
 
    Contents
    01. Design tokens
@@ -19,35 +20,44 @@
 
 /* ============================ 01. DESIGN TOKENS ========================= */
 :root {
-  --bg: #0b1020;
-  --card: #151d33;
-  --card-soft: #1a2340;
+  /* Palette (from the brief) */
+  --bg: #f7f8f5;
+  --card: #ffffff;
 
-  --primary: #8b5cf6;
-  --primary-dark: #7c3aed;
-  --secondary: #38bdf8;
+  --ink: #17251f;
+  --ink-soft: #64746a;
 
-  --text: #f8fafc;
-  --muted: #94a3b8;
-  --muted-strong: #cbd5e1;
+  --accent: #167a55;
+  --accent-dark: #126a49;
+  --accent-light: #e8f2ec;
+  --accent-light-strong: #d9e9e0;
 
-  --border: rgba(148, 163, 184, 0.16);
-  --border-strong: rgba(148, 163, 184, 0.3);
+  --border: #e3e9e4;
+  --border-strong: #d2dcd5;
 
-  --btn-grad: linear-gradient(120deg, #7c3aed 0%, #4f46e5 100%);
-  --text-gradient: linear-gradient(120deg, var(--primary) 0%, var(--secondary) 100%);
+  --danger-muted: #b6c0b9;
 
-  --radius: 14px;
-  --radius-lg: 24px;
-  --radius-xl: 32px;
+  /* Shape */
+  --radius-sm: 12px;
+  --radius: 18px;
+  --radius-lg: 28px;
+  --radius-xl: 34px;
 
-  --shadow: 0 18px 40px -18px rgba(3, 7, 18, 0.9);
-  --shadow-lg: 0 40px 80px -32px rgba(3, 7, 18, 0.95);
+  /* Soft, layered shadows — light and green-tinted, never grey and heavy */
+  --shadow-card: 0 1px 2px rgba(23, 37, 31, 0.04),
+    0 18px 40px -24px rgba(23, 37, 31, 0.18),
+    0 40px 80px -60px rgba(23, 37, 31, 0.22);
+  --shadow-btn: 0 8px 18px -10px rgba(22, 122, 85, 0.65);
+  --shadow-btn-hover: 0 14px 26px -12px rgba(22, 122, 85, 0.6);
 
+  /* Type */
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
 
+  /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
   --gutter: 1.25rem;
 }
 
@@ -60,6 +70,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  color-scheme: light;
 }
 
 body {
@@ -70,18 +81,20 @@ body {
   font-family: var(--font);
   font-size: 1rem;
   line-height: 1.6;
-  color: var(--text);
+  color: var(--ink);
   background-color: var(--bg);
+  /* Very soft green light from the top corner — barely there, adds depth */
   background-image:
-    radial-gradient(820px 480px at 80% -8%, rgba(139, 92, 246, 0.2), transparent 62%),
-    radial-gradient(680px 420px at 4% 100%, rgba(56, 189, 248, 0.14), transparent 64%);
+    radial-gradient(760px 420px at 85% -10%, rgba(22, 122, 85, 0.07), transparent 62%),
+    radial-gradient(620px 380px at 5% 105%, rgba(22, 122, 85, 0.05), transparent 65%);
   background-repeat: no-repeat;
   background-attachment: fixed;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-h1, p {
+h1,
+p {
   margin: 0;
 }
 
@@ -103,15 +116,16 @@ button {
   background: none;
 }
 
+/* Visible, on-brand focus ring for keyboard users */
 :focus-visible {
-  outline: 2px solid var(--secondary);
-  outline-offset: 3px;
-  border-radius: 8px;
+  outline: 2.5px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 999px;
 }
 
 ::selection {
-  color: #fff;
-  background: rgba(139, 92, 246, 0.55);
+  color: var(--ink);
+  background: var(--accent-light-strong);
 }
 
 /* ============================= 03. UTILITIES ============================ */
@@ -133,11 +147,11 @@ button {
   left: 1rem;
   z-index: 50;
   padding: 0.7rem 1.15rem;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  color: #0b1020;
-  background: var(--secondary);
-  border-radius: 0 0 10px 10px;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
   transition: top 0.2s var(--ease);
 }
 
@@ -151,68 +165,72 @@ button {
   flex: 1;
   place-content: center;
   justify-items: center;
-  gap: 1.5rem;
+  gap: 1.75rem;
   width: 100%;
-  max-width: 640px;
+  max-width: 620px;
   margin-inline: auto;
-  padding: 2.5rem var(--gutter);
+  /* Generous breathing room, especially on taller screens */
+  padding: clamp(2rem, 8vh, 4.5rem) var(--gutter);
 }
 
 /* =========================== 05. COUNTER CARD =========================== */
 .card {
   width: 100%;
-  padding: 2rem 1.5rem 1.75rem;
+  padding: clamp(2rem, 7vw, 3rem) clamp(1.5rem, 6vw, 2.75rem);
   text-align: center;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-lg);
-  /* Subtle inner highlight so the card feels lit from above */
-  background-image: linear-gradient(180deg, rgba(139, 92, 246, 0.09), transparent 45%);
+  box-shadow: var(--shadow-card);
 }
 
 .card__title {
-  font-size: clamp(1.4rem, 5vw, 1.75rem);
-  font-weight: 800;
+  font-size: clamp(1.35rem, 4.6vw, 1.6rem);
+  font-weight: 700;
   letter-spacing: -0.025em;
+  color: var(--ink);
 }
 
 .card__subtitle {
-  margin-top: 0.35rem;
-  font-size: 0.92rem;
-  color: var(--muted);
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
 }
 
 /* ============================= 06. THE NUMBER =========================== */
 .count {
-  margin-top: 1.75rem;
-  font-size: clamp(4.5rem, 26vw, 7.5rem);
+  margin-top: clamp(1.5rem, 5vw, 2.25rem);
+  font-size: clamp(5rem, 26vw, 8rem);
   font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.055em;
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
-  background: var(--text-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
-/* Playful bump when the value changes (class toggled from script.js) */
+/* Gentle pop when the value changes (class toggled from script.js) */
 .count.is-bumping {
-  animation: bump 0.3s var(--ease);
+  animation: bump 0.32s var(--ease);
 }
 
 @keyframes bump {
-  0% { transform: scale(1); }
-  45% { transform: scale(1.14); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.075);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 .count__hint {
-  min-height: 1.2rem;
-  margin-top: 0.5rem;
-  font-size: 0.8rem;
-  color: var(--muted);
+  min-height: 1.25rem;
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-soft);
 }
 
 /* ========================= 07. BUTTONS & CONTROLS ======================= */
@@ -220,8 +238,8 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
-  margin-top: 1.75rem;
+  gap: 1.25rem;
+  margin-top: clamp(1.5rem, 5vw, 2rem);
 }
 
 .btn {
@@ -231,68 +249,79 @@ button {
   gap: 0.5rem;
   font-weight: 600;
   border: 1px solid transparent;
-  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease),
-    background-color 0.2s var(--ease), border-color 0.2s var(--ease),
-    color 0.2s var(--ease), opacity 0.2s var(--ease);
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease),
+    background-color 0.22s var(--ease), border-color 0.22s var(--ease),
+    color 0.22s var(--ease), opacity 0.22s var(--ease);
 }
 
-/* Round +/− buttons */
+/* Round + / − buttons */
 .btn--step {
-  width: 68px;
-  height: 68px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
-  color: var(--text);
-  background: var(--card-soft);
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow);
+  box-shadow: 0 6px 16px -10px rgba(23, 37, 31, 0.35);
 }
 
-.btn--step:hover:not(:disabled) {
+/* Decrement: light accent, quiet by design */
+.btn--minus {
+  color: var(--accent);
+  background: var(--accent-light);
+  border-color: var(--accent-light-strong);
+}
+
+.btn--minus:hover:not(:disabled) {
+  color: var(--accent-dark);
+  background: var(--accent-light-strong);
   transform: translateY(-3px);
-  border-color: rgba(139, 92, 246, 0.6);
-  color: #fff;
+  box-shadow: 0 12px 22px -12px rgba(23, 37, 31, 0.35);
 }
 
-.btn--step:active:not(:disabled) {
-  transform: translateY(0) scale(0.95);
-}
-
+/* Increment: the one loud element on the page */
 .btn--plus {
   color: #fff;
-  background: var(--btn-grad);
-  border-color: transparent;
-  box-shadow: 0 12px 30px -12px rgba(139, 92, 246, 0.95);
+  background: var(--accent);
+  box-shadow: var(--shadow-btn);
 }
 
 .btn--plus:hover:not(:disabled) {
-  box-shadow: 0 18px 36px -14px rgba(139, 92, 246, 1);
+  background: var(--accent-dark);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-btn-hover);
 }
 
-/* Disabled decrement at zero */
+.btn--step:active:not(:disabled) {
+  transform: translateY(-1px) scale(0.965);
+}
+
+/* Zero floor: the minus button reads as unavailable, not broken */
 .btn--step:disabled {
-  color: rgba(148, 163, 184, 0.45);
-  background: rgba(148, 163, 184, 0.06);
+  color: var(--danger-muted);
+  background: #f3f5f2;
   border-color: var(--border);
   box-shadow: none;
   cursor: not-allowed;
-  opacity: 0.7;
 }
 
-/* Reset button */
+/* Reset: secondary appearance */
 .btn--reset {
   width: 100%;
-  margin-top: 1rem;
-  padding: 0.8rem 1.4rem;
+  max-width: 20rem;
+  margin-top: 1.25rem;
+  padding: 0.85rem 1.5rem;
   font-size: 0.92rem;
-  color: var(--muted-strong);
-  background: rgba(148, 163, 184, 0.08);
+  color: var(--ink-soft);
+  background: transparent;
   border-color: var(--border-strong);
   border-radius: 999px;
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease),
+    background-color 0.22s var(--ease), border-color 0.22s var(--ease),
+    color 0.22s var(--ease);
 }
 
 .btn--reset:hover {
-  color: var(--text);
-  background: rgba(148, 163, 184, 0.16);
+  color: var(--accent);
+  background: var(--accent-light);
+  border-color: var(--accent-light-strong);
   transform: translateY(-2px);
 }
 
@@ -302,14 +331,14 @@ button {
 
 /* ========================== 08. FEEDBACK MESSAGE ======================== */
 .message {
-  min-height: 1.3rem;
+  min-height: 1.35rem;
   margin-top: 1rem;
-  font-size: 0.82rem;
+  font-size: 0.83rem;
   font-weight: 500;
-  color: var(--secondary);
+  color: var(--accent);
   opacity: 0;
   transform: translateY(-3px);
-  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
 }
 
 .message.is-visible {
@@ -318,11 +347,12 @@ button {
 }
 
 .footnote {
-  max-width: 26rem;
+  max-width: 24rem;
   font-size: 0.78rem;
-  line-height: 1.6;
+  line-height: 1.65;
   text-align: center;
-  color: var(--muted);
+  color: var(--ink-soft);
+  opacity: 0.9;
 }
 
 /* ======================= 09. RESPONSIVE BREAKPOINTS ===================== */
@@ -331,45 +361,39 @@ button {
     --gutter: 1.5rem;
   }
 
-  .card {
-    padding: 2.5rem 2rem 2rem;
-  }
-
   .btn--step {
-    width: 76px;
-    height: 76px;
+    width: 78px;
+    height: 78px;
   }
 }
 
 @media (min-width: 768px) {
   .page {
-    gap: 2rem;
-    padding-block: 2.5rem 3.5rem;
-  }
-
-  .card {
-    padding: 3rem 2.75rem 2.5rem;
+    gap: 2.25rem;
   }
 
   .controls {
-    gap: 1.5rem;
-    margin-top: 2rem;
+    gap: 1.75rem;
   }
 
   .btn--step {
     width: 84px;
     height: 84px;
   }
+
+  .btn--reset {
+    padding-block: 0.95rem;
+  }
 }
 
 @media (min-width: 1024px) {
-  .count {
-    margin-top: 2rem;
+  .card {
+    padding: 3.25rem 3rem 2.75rem;
   }
 
-  .btn--reset {
-    max-width: 20rem;
-    margin-inline: auto;
+  .btn--step {
+    width: 88px;
+    height: 88px;
   }
 }
 
