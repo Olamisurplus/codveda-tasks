@@ -36,7 +36,7 @@
   --sb-white: #ffffff;
   --sb-bg: #f7f8fc;
   --sb-text: #1c2740;
-  --sb-muted: #75819a;
+  --sb-muted: #5f6a83;
   --sb-line: #e5e8f2;
   --sb-line-strong: #ccd4e5;
   --sb-success: #0f7a58;
@@ -51,6 +51,7 @@
   /* Theme-able surfaces and text roles (dark mode only swaps these) */
   --sb-surface: #ffffff;
   --sb-surface-2: #f1f3fa;
+  --sb-band: #ffffff;
   --sb-heading: #101b35;
   --sb-copy: #48536b;
 
@@ -61,12 +62,12 @@
   /* Bootstrap theme tokens */
   --bs-primary: #3563e9;
   --bs-primary-rgb: 53, 99, 233;
-  --bs-secondary: #75819a;
-  --bs-secondary-rgb: 117, 129, 154;
+  --bs-secondary: #5f6a83;
+  --bs-secondary-rgb: 95, 106, 131;
   --bs-body-bg: #f7f8fc;
   --bs-body-color: #1c2740;
   --bs-body-color-rgb: 28, 39, 64;
-  --bs-secondary-color: #75819a;
+  --bs-secondary-color: #5f6a83;
   --bs-emphasis-color: #101b35;
   --bs-border-color: #e5e8f2;
   --bs-border-color-translucent: rgba(16, 27, 53, 0.08);
@@ -356,10 +357,30 @@ main {
 .card {
   --bs-card-border-radius: var(--sb-radius-lg);
   --bs-card-border-color: var(--sb-line);
-  --bs-card-bg: var(--sb-white);
+  --bs-card-bg: var(--sb-surface);
   --bs-card-cap-bg: transparent;
   border-width: 1px;
   box-shadow: var(--sb-shadow-sm);
+}
+
+/* Bootstrap surfaces that sit on top of cards */
+.modal-content {
+  --bs-modal-bg: var(--sb-surface);
+  --bs-modal-border-color: var(--sb-line);
+  --bs-modal-header-border-color: var(--sb-line);
+  --bs-modal-footer-border-color: var(--sb-line);
+}
+
+.dropdown-menu {
+  --bs-dropdown-bg: var(--sb-surface);
+  --bs-dropdown-border-color: var(--sb-line);
+  --bs-dropdown-link-hover-bg: var(--sb-lavender);
+  --bs-dropdown-link-active-bg: var(--sb-blue);
+}
+
+.list-group {
+  --bs-list-group-bg: transparent;
+  --bs-list-group-border-color: var(--sb-line);
 }
 
 /* ============================ 04. NAVIGATION ============================= */
@@ -710,7 +731,7 @@ main {
 }
 
 .sb-section--soft {
-  background: #fff;
+  background: var(--sb-band);
   border-block: 1px solid var(--sb-line);
 }
 
@@ -1608,10 +1629,11 @@ html[data-theme="dark"] {
   color-scheme: dark;
 
   /* Brand tokens */
-  --sb-bg: #0a1120;
-  --sb-surface: #131e33;
-  --sb-surface-2: #1b2740;
-  --sb-lavender: #18233a;
+  --sb-bg: #0b1222;
+  --sb-surface: #141f36;
+  --sb-surface-2: #1c2841;
+  --sb-band: #0e1728;
+  --sb-lavender: #1b2740;
   --sb-text: #e6ecfa;
   --sb-heading: #eef2fb;
   --sb-copy: #b9c5da;
@@ -1632,9 +1654,9 @@ html[data-theme="dark"] {
   --bs-heading-color: #eef2fb;
   --bs-border-color: #22304a;
   --bs-border-color-translucent: rgba(255, 255, 255, 0.1);
-  --bs-card-bg: #131e33;
-  --bs-card-border-color: #22304a;
-  --bs-modal-bg: #131e33;
+  --bs-card-bg: #141f36;
+  --bs-card-border-color: #26344f;
+  --bs-modal-bg: #141f36;
   --bs-secondary-bg: #1b2740;
   --bs-tertiary-bg: #18233a;
   --bs-link-color: #9db4ff;
@@ -1649,7 +1671,7 @@ body {
 
 /* Surfaces that need more than a token swap */
 html[data-theme="dark"] .sb-navbar {
-  background: rgba(10, 17, 32, 0.9);
+  background: rgba(11, 18, 34, 0.92);
   border-bottom-color: var(--sb-line);
   box-shadow: 0 14px 30px -30px rgba(0, 0, 0, 0.95);
 }
@@ -1734,6 +1756,26 @@ html[data-theme="dark"] .sb-alert {
   color: #cfdcff;
   background: rgba(53, 99, 233, 0.16);
   border-color: #2c3f6d;
+}
+
+html[data-theme="dark"] .sb-modal__outcomes i {
+  color: #5fd3ab;
+}
+
+html[data-theme="dark"] .sb-course__meta .bi-star-fill {
+  color: #f2bb5b;
+}
+
+html[data-theme="dark"] .card {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme="dark"] .sb-enrolled__row {
+  background: var(--sb-surface);
+}
+
+html[data-theme="dark"] .sb-enrolled__row:hover {
+  background: var(--sb-surface-2);
 }
 
 html[data-theme="dark"] .sb-modal__progress {
