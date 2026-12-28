@@ -191,7 +191,7 @@
     forgotBtn.addEventListener("click", function () {
       formStatus.classList.remove("is-success");
       formStatus.textContent =
-        "Password reset is not part of this demo — use the demo account above.";
+        "Password reset is unavailable here — sign in with the account shown above.";
     });
   }
 

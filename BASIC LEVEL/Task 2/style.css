@@ -509,13 +509,6 @@ button {
   color: var(--success);
 }
 
-.form__note {
-  font-size: 0.75rem;
-  line-height: 1.5;
-  text-align: center;
-  color: var(--muted);
-}
-
 /* =========================== 10. SUCCESS MODAL ========================== */
 .modal {
   position: fixed;
@@ -578,12 +571,6 @@ button {
 
 .modal__text strong {
   color: var(--text);
-}
-
-.modal__note {
-  margin-top: 0.75rem;
-  font-size: 0.75rem;
-  color: var(--muted);
 }
 
 .modal__actions {

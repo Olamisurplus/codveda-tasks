@@ -64,8 +64,7 @@ registration page — and registration links back to sign-in.
 Account creation form with real-time validation, inline error messages, valid /
 invalid field states, a password strength meter, show/hide password toggles,
 confirm-password matching, submit validation with `preventDefault()`, and a
-success modal with a reset option. Frontend demonstration only — nothing is sent
-anywhere.
+success modal with a reset option.
 
 ## Task 3 — Simple Counter
 
