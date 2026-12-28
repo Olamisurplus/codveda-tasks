@@ -1,0 +1,409 @@
+/* ==========================================================================
+   Simple Counter — light, premium redesign
+   Codveda Frontend Internship · Basic Level · Task 3
+
+   A calm, minimal productivity look: soft off-white canvas, a single white
+   card, deep green accent and generous white space. Mobile-first.
+
+   Contents
+   01. Design tokens
+   02. Reset & base
+   03. Utilities
+   04. Page layout
+   05. Counter card
+   06. The number
+   07. Buttons & controls
+   08. Feedback message
+   09. Responsive breakpoints
+   10. Reduced motion
+   ========================================================================== */
+
+/* ============================ 01. DESIGN TOKENS ========================= */
+:root {
+  /* Palette (from the brief) */
+  --bg: #f7f8f5;
+  --card: #ffffff;
+
+  --ink: #17251f;
+  --ink-soft: #64746a;
+
+  --accent: #167a55;
+  --accent-dark: #126a49;
+  --accent-light: #e8f2ec;
+  --accent-light-strong: #d9e9e0;
+
+  --border: #e3e9e4;
+  --border-strong: #d2dcd5;
+
+  --danger-muted: #b6c0b9;
+
+  /* Shape */
+  --radius-sm: 12px;
+  --radius: 18px;
+  --radius-lg: 28px;
+  --radius-xl: 34px;
+
+  /* Soft, layered shadows — light and green-tinted, never grey and heavy */
+  --shadow-card: 0 1px 2px rgba(23, 37, 31, 0.04),
+    0 18px 40px -24px rgba(23, 37, 31, 0.18),
+    0 40px 80px -60px rgba(23, 37, 31, 0.22);
+  --shadow-btn: 0 8px 18px -10px rgba(22, 122, 85, 0.65);
+  --shadow-btn-hover: 0 14px 26px -12px rgba(22, 122, 85, 0.6);
+
+  /* Type */
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
+  --gutter: 1.25rem;
+}
+
+/* =========================== 02. RESET & BASE =========================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: var(--bg);
+  /* Very soft green light from the top corner — barely there, adds depth */
+  background-image:
+    radial-gradient(760px 420px at 85% -10%, rgba(22, 122, 85, 0.07), transparent 62%),
+    radial-gradient(620px 380px at 5% 105%, rgba(22, 122, 85, 0.05), transparent 65%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+
+/* Visible, on-brand focus ring for keyboard users */
+:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+::selection {
+  color: var(--ink);
+  background: var(--accent-light-strong);
+}
+
+/* ============================= 03. UTILITIES ============================ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 50;
+  padding: 0.7rem 1.15rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  transition: top 0.2s var(--ease);
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* ============================ 04. PAGE LAYOUT =========================== */
+.page {
+  display: grid;
+  flex: 1;
+  place-content: center;
+  justify-items: center;
+  gap: 1.75rem;
+  width: 100%;
+  max-width: 620px;
+  margin-inline: auto;
+  /* Generous breathing room, especially on taller screens */
+  padding: clamp(2rem, 8vh, 4.5rem) var(--gutter);
+}
+
+/* =========================== 05. COUNTER CARD =========================== */
+.card {
+  width: 100%;
+  padding: clamp(2rem, 7vw, 3rem) clamp(1.5rem, 6vw, 2.75rem);
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+.card__title {
+  font-size: clamp(1.35rem, 4.6vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.card__subtitle {
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+/* ============================= 06. THE NUMBER =========================== */
+.count {
+  margin-top: clamp(1.5rem, 5vw, 2.25rem);
+  font-size: clamp(5rem, 26vw, 8rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Gentle pop when the value changes (class toggled from script.js) */
+.count.is-bumping {
+  animation: bump 0.32s var(--ease);
+}
+
+@keyframes bump {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.075);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.count__hint {
+  min-height: 1.25rem;
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+/* ========================= 07. BUTTONS & CONTROLS ======================= */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: clamp(1.5rem, 5vw, 2rem);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease),
+    background-color 0.22s var(--ease), border-color 0.22s var(--ease),
+    color 0.22s var(--ease), opacity 0.22s var(--ease);
+}
+
+/* Round + / − buttons */
+.btn--step {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  box-shadow: 0 6px 16px -10px rgba(23, 37, 31, 0.35);
+}
+
+/* Decrement: light accent, quiet by design */
+.btn--minus {
+  color: var(--accent);
+  background: var(--accent-light);
+  border-color: var(--accent-light-strong);
+}
+
+.btn--minus:hover:not(:disabled) {
+  color: var(--accent-dark);
+  background: var(--accent-light-strong);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 22px -12px rgba(23, 37, 31, 0.35);
+}
+
+/* Increment: the one loud element on the page */
+.btn--plus {
+  color: #fff;
+  background: var(--accent);
+  box-shadow: var(--shadow-btn);
+}
+
+.btn--plus:hover:not(:disabled) {
+  background: var(--accent-dark);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-btn-hover);
+}
+
+.btn--step:active:not(:disabled) {
+  transform: translateY(-1px) scale(0.965);
+}
+
+/* Zero floor: the minus button reads as unavailable, not broken */
+.btn--step:disabled {
+  color: var(--danger-muted);
+  background: #f3f5f2;
+  border-color: var(--border);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Reset: secondary appearance */
+.btn--reset {
+  width: 100%;
+  max-width: 20rem;
+  margin-top: 1.25rem;
+  padding: 0.85rem 1.5rem;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  background: transparent;
+  border-color: var(--border-strong);
+  border-radius: 999px;
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease),
+    background-color 0.22s var(--ease), border-color 0.22s var(--ease),
+    color 0.22s var(--ease);
+}
+
+.btn--reset:hover {
+  color: var(--accent);
+  background: var(--accent-light);
+  border-color: var(--accent-light-strong);
+  transform: translateY(-2px);
+}
+
+.btn--reset:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* ========================== 08. FEEDBACK MESSAGE ======================== */
+.message {
+  min-height: 1.35rem;
+  margin-top: 1rem;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
+}
+
+.message.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.footnote {
+  max-width: 24rem;
+  font-size: 0.78rem;
+  line-height: 1.65;
+  text-align: center;
+  color: var(--ink-soft);
+  opacity: 0.9;
+}
+
+/* ======================= 09. RESPONSIVE BREAKPOINTS ===================== */
+@media (min-width: 480px) {
+  :root {
+    --gutter: 1.5rem;
+  }
+
+  .btn--step {
+    width: 78px;
+    height: 78px;
+  }
+}
+
+@media (min-width: 768px) {
+  .page {
+    gap: 2.25rem;
+  }
+
+  .controls {
+    gap: 1.75rem;
+  }
+
+  .btn--step {
+    width: 84px;
+    height: 84px;
+  }
+
+  .btn--reset {
+    padding-block: 0.95rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .card {
+    padding: 3.25rem 3rem 2.75rem;
+  }
+
+  .btn--step {
+    width: 88px;
+    height: 88px;
+  }
+}
+
+/* ========================= 10. REDUCED MOTION =========================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>TaskFlow — Get More Done. Stress Less.</title>
+  <meta name="description" content="TaskFlow is a productivity platform for students, freelancers and professionals. Organise daily tasks, manage deadlines, track progress and stay productive." />
+  <meta name="theme-color" content="#0B1020" id="themeColorMeta" />
+  <meta name="author" content="TaskFlow" />
+
+  <!-- Social sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TaskFlow — Get More Done. Stress Less." />
+  <meta property="og:description" content="Organise your tasks, manage deadlines and finally track the progress you actually make." />
+
+  <!-- Theme bootstrap: runs before the stylesheet loads so the page never
+       flashes the wrong colour scheme. The toggle itself lives in script.js. -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("taskflow-theme");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: light)").matches
+          ? "light"
+          : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (error) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+
+  <!-- Inline SVG favicon keeps the project dependency-free -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%238B5CF6'/%3E%3Cpath d='M9 16.5l4.8 4.8L23 11' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Typography: Inter with a system-font fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Accessibility: skip straight to the content -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ================= 1. NAVIGATION BAR ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header__inner">
+      <a class="logo" href="#home" aria-label="TaskFlow — home">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="30" height="30" focusable="false">
+            <rect width="32" height="32" rx="9" fill="url(#tf-gradient)" />
+            <path d="M9 16.5l4.8 4.8L23 11" fill="none" stroke="#fff" stroke-width="3.4"
+                  stroke-linecap="round" stroke-linejoin="round" />
+            <defs>
+              <linearGradient id="tf-gradient" x1="0" y1="0" x2="32" y2="32">
+                <stop offset="0%" stop-color="#8B5CF6" />
+                <stop offset="100%" stop-color="#38BDF8" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="logo__text">Task<span class="logo__accent">Flow</span></span>
+      </a>
+
+      <div class="header__actions">
+        <!-- Light / dark mode switch -->
+        <button class="theme-toggle" id="themeToggle" type="button"
+                aria-pressed="false" aria-label="Switch to light mode"
+                title="Switch to light mode">
+          <!-- Sun: shown in dark mode -->
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24"
+               aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"
+                  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <!-- Moon: shown in light mode -->
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24"
+               aria-hidden="true" focusable="false">
+            <path d="M20 14.2A8.2 8.2 0 019.8 4a8.4 8.4 0 100 16 8.4 8.4 0 0010.2-5.8z"
+                  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <button class="nav-toggle" id="navToggle" type="button"
+                aria-expanded="false" aria-controls="navMenu" aria-label="Open navigation menu">
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <nav class="nav" id="navMenu" aria-label="Primary navigation">
+        <ul class="nav__list">
+          <li><a class="nav__link is-active" href="#home">Home</a></li>
+          <li><a class="nav__link" href="#features">Features</a></li>
+          <li><a class="nav__link" href="#how-it-works">How It Works</a></li>
+          <li><a class="nav__link" href="#about">About</a></li>
+        </ul>
+        <a class="btn btn--primary nav__cta" href="../Task 2/login.html">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= 2. HERO ================= -->
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <div class="hero__glow" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="badge">
+            <span class="badge__dot" aria-hidden="true"></span>
+            TaskFlow 2.0 is live
+          </p>
+
+          <h1 class="hero__title" id="heroTitle">
+            Get More Done.<br />
+            <span class="text-gradient">Stress Less.</span>
+          </h1>
+
+          <p class="hero__text">
+            TaskFlow brings your tasks, deadlines and progress into one calm workspace.
+            Plan your day in minutes, never miss a due date, and see exactly how far
+            you've come — whether you're studying, freelancing or running a team.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="../Task 2/login.html">Get Started Free</a>
+            <a class="btn btn--ghost btn--lg" href="#features">Explore Features</a>
+          </div>
+
+          <div class="hero__proof">
+            <div class="avatars" aria-hidden="true">
+              <span class="avatars__item">AO</span>
+              <span class="avatars__item">KM</span>
+              <span class="avatars__item">TJ</span>
+              <span class="avatars__item">+9k</span>
+            </div>
+            <div>
+              <p class="hero__rating">
+                <span class="stars" aria-hidden="true">★★★★★</span>
+                <span class="hero__rating-text">4.9/5 average</span>
+              </p>
+              <p class="hero__proof-text">Trusted by 12,000+ students &amp; professionals</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard preview (decorative, with a text alternative) -->
+        <figure class="hero__visual">
+          <div class="dash" aria-hidden="true">
+            <div class="dash__bar">
+              <span class="dash__dots"><i></i><i></i><i></i></span>
+              <span class="dash__title">TaskFlow · Today</span>
+              <span class="dash__avatar">AO</span>
+            </div>
+
+            <div class="dash__body">
+              <!-- Stat tiles -->
+              <div class="dash__stats">
+                <div class="mini">
+                  <p class="mini__label">Tasks done</p>
+                  <p class="mini__value">24</p>
+                  <p class="mini__delta mini__delta--up">+12% this week</p>
+                </div>
+                <div class="mini">
+                  <p class="mini__label">Focus time</p>
+                  <p class="mini__value">4h 20m</p>
+                  <p class="mini__delta mini__delta--up">+8% this week</p>
+                </div>
+                <div class="mini">
+                  <p class="mini__label">Streak</p>
+                  <p class="mini__value">12 days</p>
+                  <p class="mini__delta">best: 18 days</p>
+                </div>
+              </div>
+
+              <div class="dash__panel">
+                <!-- Task list -->
+                <div class="panel">
+                  <div class="panel__head">
+                    <h2 class="panel__title">Today's tasks</h2>
+                    <span class="panel__hint">3 of 5</span>
+                  </div>
+                  <ul class="tasks">
+                    <li class="task task--done">
+                      <span class="task__box"></span>
+                      <span class="task__name">Finalise client proposal</span>
+                      <span class="pill pill--high">High</span>
+                    </li>
+                    <li class="task task--done">
+                      <span class="task__box"></span>
+                      <span class="task__name">Study session · Statistics</span>
+                      <span class="pill pill--med">Study</span>
+                    </li>
+                    <li class="task task--done">
+                      <span class="task__box"></span>
+                      <span class="task__name">Team sync notes</span>
+                      <span class="pill pill--low">Team</span>
+                    </li>
+                    <li class="task">
+                      <span class="task__box"></span>
+                      <span class="task__name">Ship landing page</span>
+                      <span class="pill pill--high">High</span>
+                    </li>
+                    <li class="task">
+                      <span class="task__box"></span>
+                      <span class="task__name">Review week's goals</span>
+                      <span class="pill pill--med">Personal</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Progress + chart -->
+                <div class="panel panel--aside">
+                  <p class="panel__title">Weekly progress</p>
+
+                  <div class="ring">
+                    <svg viewBox="0 0 96 96" width="96" height="96" focusable="false">
+                      <circle class="ring__track" cx="48" cy="48" r="34" />
+                      <circle class="ring__value" cx="48" cy="48" r="34" />
+                    </svg>
+                    <p class="ring__label"><strong>78%</strong><span>complete</span></p>
+                  </div>
+
+                  <div class="chart">
+                    <div class="chart__col"><span class="chart__bar" style="--h: 46%"></span><span class="chart__day">M</span></div>
+                    <div class="chart__col"><span class="chart__bar" style="--h: 68%"></span><span class="chart__day">T</span></div>
+                    <div class="chart__col"><span class="chart__bar" style="--h: 38%"></span><span class="chart__day">W</span></div>
+                    <div class="chart__col"><span class="chart__bar" style="--h: 84%"></span><span class="chart__day">T</span></div>
+                    <div class="chart__col"><span class="chart__bar chart__bar--today" style="--h: 62%"></span><span class="chart__day">F</span></div>
+                    <div class="chart__col"><span class="chart__bar" style="--h: 24%"></span><span class="chart__day">S</span></div>
+                    <div class="chart__col"><span class="chart__bar" style="--h: 16%"></span><span class="chart__day">S</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <figcaption class="sr-only">
+            Preview of the TaskFlow dashboard: three summary tiles (24 tasks done,
+            4 hours 20 minutes of focus time and a 12-day streak), a list of today's
+            tasks with priority labels, a 78% weekly completion ring and a bar chart
+            of progress across the week.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= 3. FEATURES ================= -->
+    <section class="section" id="features" aria-labelledby="featuresTitle">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Features</p>
+          <h2 class="section__title" id="featuresTitle">Everything you need to stay on top of your day</h2>
+          <p class="section__text">
+            Four focused tools that replace scattered notes, missed deadlines and
+            that nagging feeling you forgot something.
+          </p>
+        </header>
+
+        <ul class="features">
+          <li class="card reveal">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" focusable="false">
+                <rect x="3.5" y="4.5" width="17" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8" />
+                <path d="M7.5 9.5h9M7.5 13.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M8.5 3v3M15.5 3v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </span>
+            <h3 class="card__title">Smart Task Management</h3>
+            <p class="card__text">
+              Capture tasks in seconds, group them into projects and let TaskFlow
+              suggest what to tackle first based on priority and effort.
+            </p>
+          </li>
+
+          <li class="card reveal">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" focusable="false">
+                <circle cx="12" cy="12.5" r="8" fill="none" stroke="currentColor" stroke-width="1.8" />
+                <path d="M12 8.5v4.4l3 1.8" fill="none" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M9 2.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </span>
+            <h3 class="card__title">Deadline Tracking</h3>
+            <p class="card__text">
+              Gentle reminders that arrive before things are overdue — not after.
+              See every due date across all your projects in one timeline.
+            </p>
+          </li>
+
+          <li class="card reveal">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" focusable="false">
+                <path d="M4 18.5V13m5.2 5.5V8.5m5.2 10V11m5.2 7.5V5" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path d="M3 21h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </span>
+            <h3 class="card__title">Progress Monitoring</h3>
+            <p class="card__text">
+              Visual progress bars and completion rings show how close each project
+              is to done, so momentum never quietly stalls.
+            </p>
+          </li>
+
+          <li class="card reveal">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" focusable="false">
+                <path d="M12 3.5l2.4 5.1 5.6.7-4.1 3.9 1.1 5.5L12 16l-5 2.7 1.1-5.5L4 9.3l5.6-.7L12 3.5z"
+                      fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h3 class="card__title">Productivity Insights</h3>
+            <p class="card__text">
+              Weekly reports reveal your most productive hours and busiest days,
+              so you can plan around your real energy instead of guessing.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= 4. HOW IT WORKS ================= -->
+    <section class="section section--alt" id="how-it-works" aria-labelledby="howTitle">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">How It Works</p>
+          <h2 class="section__title" id="howTitle">Three steps to a calmer week</h2>
+          <p class="section__text">
+            No setup calls, no complicated templates. Open TaskFlow and you're
+            planning within a minute.
+          </p>
+        </header>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__number" aria-hidden="true">01</span>
+            <h3 class="step__title">Create your tasks</h3>
+            <p class="step__text">
+              Add everything on your mind — assignments, client work, personal goals.
+              Break big items into smaller, doable steps.
+            </p>
+          </li>
+
+          <li class="step reveal">
+            <span class="step__number" aria-hidden="true">02</span>
+            <h3 class="step__title">Organise your schedule</h3>
+            <p class="step__text">
+              Drag tasks into today, this week or later. Set due dates and
+              priorities so the important work gets the good hours.
+            </p>
+          </li>
+
+          <li class="step reveal">
+            <span class="step__number" aria-hidden="true">03</span>
+            <h3 class="step__title">Track your progress</h3>
+            <p class="step__text">
+              Tick things off and watch your progress build. Weekly insights show
+              what's working and what needs a better plan.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= 5. ABOUT ================= -->
+    <section class="section" id="about" aria-labelledby="aboutTitle">
+      <div class="container about">
+        <div class="about__copy reveal">
+          <p class="eyebrow">About TaskFlow</p>
+          <h2 class="section__title" id="aboutTitle">Productivity should feel simple</h2>
+          <p class="about__text">
+            TaskFlow started with a simple observation: most productivity tools are
+            built for teams with a project manager, not for the student balancing
+            coursework and a side hustle, or the freelancer juggling five clients.
+          </p>
+          <p class="about__text">
+            Our mission is to make productivity simple and accessible — a workspace
+            that takes a minute to understand and stays out of your way while you
+            do the actual work.
+          </p>
+          <a class="btn btn--ghost" href="#get-started">Join TaskFlow today</a>
+        </div>
+
+        <div class="about__stats reveal">
+          <div class="about__stat">
+            <p class="about__value text-gradient">12k+</p>
+            <p class="about__label">Active users worldwide</p>
+          </div>
+          <div class="about__stat">
+            <p class="about__value text-gradient">1.4M</p>
+            <p class="about__label">Tasks completed</p>
+          </div>
+          <div class="about__stat">
+            <p class="about__value text-gradient">4.9/5</p>
+            <p class="about__label">Average user rating</p>
+          </div>
+          <div class="about__stat">
+            <p class="about__value text-gradient">99.9%</p>
+            <p class="about__label">Uptime, all year</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. FAQ (accordion) ================= -->
+    <section class="section section--alt" id="faq" aria-labelledby="faqTitle">
+      <div class="container faq">
+        <header class="section__head reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2 class="section__title" id="faqTitle">Quick answers</h2>
+          <p class="section__text">The things people ask before they sign up.</p>
+        </header>
+
+        <div class="accordion reveal">
+          <div class="accordion__item">
+            <h3 class="accordion__heading">
+              <button class="accordion__trigger" type="button"
+                      aria-expanded="true" aria-controls="faq-panel-1" id="faq-trigger-1">
+                Is TaskFlow really free to start?
+                <span class="accordion__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion__panel" id="faq-panel-1" role="region" aria-labelledby="faq-trigger-1">
+              <p>
+                Yes. The free plan covers unlimited personal tasks, deadline
+                reminders and weekly insights. Paid plans only add collaboration
+                features, so you can build the habit before you spend anything.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <h3 class="accordion__heading">
+              <button class="accordion__trigger" type="button"
+                      aria-expanded="false" aria-controls="faq-panel-2" id="faq-trigger-2">
+                Does it work on my phone?
+                <span class="accordion__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion__panel" id="faq-panel-2" role="region" aria-labelledby="faq-trigger-2">
+              <p>
+                TaskFlow is designed mobile-first. The web app works in any modern
+                browser from 320px upwards, and everything you add offline syncs
+                as soon as you reconnect.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <h3 class="accordion__heading">
+              <button class="accordion__trigger" type="button"
+                      aria-expanded="false" aria-controls="faq-panel-3" id="faq-trigger-3">
+                Can I import tasks from another tool?
+                <span class="accordion__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion__panel" id="faq-panel-3" role="region" aria-labelledby="faq-trigger-3">
+              <p>
+                Yes — paste a list, upload a CSV, or connect your calendar. Your
+                existing structure is preserved, and you can undo an import within
+                30 days.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <h3 class="accordion__heading">
+              <button class="accordion__trigger" type="button"
+                      aria-expanded="false" aria-controls="faq-panel-4" id="faq-trigger-4">
+                Who owns the data I put in?
+                <span class="accordion__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion__panel" id="faq-panel-4" role="region" aria-labelledby="faq-trigger-4">
+              <p>
+                You do. Your data is encrypted in transit and at rest, never sold,
+                and exportable in one click whenever you want it.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. CALL TO ACTION ================= -->
+    <section class="cta" id="get-started" aria-labelledby="ctaTitle">
+      <div class="container cta__inner reveal">
+        <h2 class="cta__title" id="ctaTitle">Your Goals Deserve More Than Good Intentions.</h2>
+        <p class="cta__text">
+          Start free today and give your plans a place to live. No credit card,
+          no setup call — just a clearer week.
+        </p>
+        <a class="btn btn--primary btn--lg" href="../Task 2/login.html">Start Your Journey</a>
+        <p class="cta__note">Free forever plan · Cancel anytime · 12,000+ users</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= 8. FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="logo" href="#home" aria-label="TaskFlow — home">
+          <span class="logo__mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28" focusable="false">
+              <rect width="32" height="32" rx="9" fill="url(#tf-gradient-footer)" />
+              <path d="M9 16.5l4.8 4.8L23 11" fill="none" stroke="#fff" stroke-width="3.4"
+                    stroke-linecap="round" stroke-linejoin="round" />
+              <defs>
+                <linearGradient id="tf-gradient-footer" x1="0" y1="0" x2="32" y2="32">
+                  <stop offset="0%" stop-color="#8B5CF6" />
+                  <stop offset="100%" stop-color="#38BDF8" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="logo__text">Task<span class="logo__accent">Flow</span></span>
+        </a>
+
+        <p class="footer__text">
+          A calm productivity workspace for students, freelancers and professionals
+          who want to get more done with less stress.
+        </p>
+
+        <ul class="socials" aria-label="TaskFlow on social media">
+          <li>
+            <a class="social" href="#home" aria-label="TaskFlow on X">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                <path d="M4 4l7 8.5L4.5 20h2.4l5.2-6.1L16.8 20H20l-7.3-8.9L19.4 4H17l-4.8 5.6L8.2 4H4z"
+                      fill="currentColor" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="social" href="#home" aria-label="TaskFlow on LinkedIn">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                <path d="M6.5 8.8H3.7V20h2.8V8.8zM5.1 3.6a1.7 1.7 0 100 3.4 1.7 1.7 0 000-3.4zM20.3 13.6c0-3-1.6-4.4-3.8-4.4-1.7 0-2.5.9-2.9 1.6V8.8h-2.8V20h2.8v-6c0-1.4.7-2.2 1.8-2.2s1.9.8 1.9 2.2v6h2.9v-6.4z"
+                      fill="currentColor" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="social" href="#home" aria-label="TaskFlow on Instagram">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                <rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="16.6" cy="7.4" r="1.1" fill="currentColor" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="social" href="#home" aria-label="TaskFlow on GitHub">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                <path d="M12 3a9 9 0 00-2.8 17.5c.4.1.6-.2.6-.5v-1.9c-2.5.5-3-1.2-3-1.2-.4-1-1-1.3-1-1.3-.8-.6.1-.6.1-.6.9.1 1.4.9 1.4.9.8 1.4 2.1 1 2.6.8.1-.6.3-1 .6-1.3-2-.2-4.1-1-4.1-4.5 0-1 .3-1.8.9-2.4-.1-.2-.4-1.1.1-2.3 0 0 .8-.3 2.5.9a8.6 8.6 0 014.6 0c1.7-1.2 2.5-.9 2.5-.9.5 1.2.2 2.1.1 2.3.6.6.9 1.4.9 2.4 0 3.5-2.1 4.3-4.1 4.5.3.3.6.9.6 1.8v2.6c0 .3.2.6.6.5A9 9 0 0012 3z"
+                      fill="currentColor" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="Product">
+        <h2 class="footer__heading">Product</h2>
+        <ul class="footer__list">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#get-started">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Company">
+        <h2 class="footer__heading">Company</h2>
+        <ul class="footer__list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#home">Careers</a></li>
+          <li><a href="#home">Blog</a></li>
+          <li><a href="#home">Contact</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Resources">
+        <h2 class="footer__heading">Resources</h2>
+        <ul class="footer__list">
+          <li><a href="#home">Help centre</a></li>
+          <li><a href="#home">Guides</a></li>
+          <li><a href="#home">Privacy policy</a></li>
+          <li><a href="#home">Terms of service</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>&copy; <span id="year">2025</span> TaskFlow. All rights reserved.</p>
+      <p class="footer__built">Built with HTML, CSS &amp; vanilla JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Create your account — TaskFlow</title>
+  <meta name="description" content="Create your free TaskFlow account and start organising your tasks, deadlines and progress in one calm workspace." />
+  <meta name="theme-color" content="#0B1020" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%238B5CF6'/%3E%3Cpath d='M9 16.5l4.8 4.8L23 11' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#signupForm">Skip to the form</a>
+
+  <main class="page">
+    <!-- ===================== BRAND / MARKETING PANEL ===================== -->
+    <section class="promo" aria-labelledby="promoTitle">
+      <a class="logo" href="../Task 1/index.html" aria-label="TaskFlow — back to the landing page">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32" focusable="false">
+            <rect width="32" height="32" rx="9" fill="url(#tfGrad)" />
+            <path d="M9 16.5l4.8 4.8L23 11" fill="none" stroke="#fff" stroke-width="3.4"
+                  stroke-linecap="round" stroke-linejoin="round" />
+            <defs>
+              <linearGradient id="tfGrad" x1="0" y1="0" x2="32" y2="32">
+                <stop offset="0%" stop-color="#8B5CF6" />
+                <stop offset="100%" stop-color="#38BDF8" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="logo__text">Task<span class="logo__accent">Flow</span></span>
+      </a>
+
+      <h1 class="promo__title" id="promoTitle">
+        Your calmest,<br />
+        <span class="text-gradient">most productive</span> week starts here.
+      </h1>
+
+      <p class="promo__text">
+        Join 12,000+ students, freelancers and professionals who plan their day in
+        TaskFlow and actually finish it.
+      </p>
+
+      <ul class="promo__list">
+        <li>
+          <span class="promo__check" aria-hidden="true"></span>
+          Unlimited tasks, projects and deadlines
+        </li>
+        <li>
+          <span class="promo__check" aria-hidden="true"></span>
+          Weekly progress and productivity insights
+        </li>
+        <li>
+          <span class="promo__check" aria-hidden="true"></span>
+          Free forever plan — no card required
+        </li>
+      </ul>
+
+      <a class="promo__back" href="../Task 1/index.html">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        Back to the TaskFlow home page
+      </a>
+    </section>
+
+    <!-- ========================= REGISTRATION CARD ======================== -->
+    <section class="card" aria-labelledby="formTitle">
+      <header class="card__head">
+        <h2 class="card__title" id="formTitle">Create your account</h2>
+        <p class="card__subtitle">
+          Already have an account?
+          <a class="card__switch" href="login.html">Sign in</a>
+        </p>
+      </header>
+
+      <form class="form" id="signupForm" novalidate>
+        <!-- Full name -->
+        <div class="field" data-field="fullName">
+          <label class="field__label" for="fullName">Full name</label>
+          <div class="field__control">
+            <input class="field__input" id="fullName" name="fullName" type="text"
+                   placeholder="Ada Obi" autocomplete="name" required
+                   aria-describedby="fullNameError" />
+          </div>
+          <p class="field__error" id="fullNameError" role="alert"></p>
+        </div>
+
+        <!-- Email + phone -->
+        <div class="form__row">
+          <div class="field" data-field="email">
+            <label class="field__label" for="email">Email address</label>
+            <div class="field__control">
+              <input class="field__input" id="email" name="email" type="email"
+                     placeholder="you@example.com" autocomplete="email" required
+                     aria-describedby="emailError" />
+            </div>
+            <p class="field__error" id="emailError" role="alert"></p>
+          </div>
+
+          <div class="field" data-field="phone">
+            <label class="field__label" for="phone">Phone number</label>
+            <div class="field__control">
+              <input class="field__input" id="phone" name="phone" type="tel"
+                     placeholder="+234 801 234 5678" autocomplete="tel" required
+                     aria-describedby="phoneError" />
+            </div>
+            <p class="field__error" id="phoneError" role="alert"></p>
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="field" data-field="password">
+          <label class="field__label" for="password">Password</label>
+          <div class="field__control">
+            <input class="field__input" id="password" name="password" type="password"
+                   placeholder="At least 8 characters" autocomplete="new-password" required
+                   aria-describedby="passwordError passwordStrength" />
+            <button class="field__toggle" type="button" data-toggle-password="password"
+                    aria-pressed="false" aria-label="Show password">
+              <svg class="icon-eye" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                <path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z"
+                      fill="none" stroke="currentColor" stroke-width="1.7" />
+                <circle cx="12" cy="12" r="2.7" fill="none" stroke="currentColor" stroke-width="1.7" />
+              </svg>
+              <svg class="icon-eye-off" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                <path d="M4 4l16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                <path d="M9.9 6.9A9.6 9.6 0 0112 6.5c6 0 9.5 5.5 9.5 5.5a17 17 0 01-3.3 3.6M6.4 8.2A16.6 16.6 0 002.5 12S6 17.5 12 17.5c1.2 0 2.3-.2 3.3-.6"
+                      fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+          <p class="field__error" id="passwordError" role="alert"></p>
+
+          <!-- Password strength meter -->
+          <div class="strength" id="passwordStrength">
+            <div class="strength__bars" aria-hidden="true">
+              <span class="strength__bar"></span>
+              <span class="strength__bar"></span>
+              <span class="strength__bar"></span>
+              <span class="strength__bar"></span>
+            </div>
+            <p class="strength__label" id="strengthLabel" aria-live="polite">
+              Use 8+ characters with uppercase, lowercase and a number.
+            </p>
+          </div>
+        </div>
+
+        <!-- Confirm password -->
+        <div class="field" data-field="confirmPassword">
+          <label class="field__label" for="confirmPassword">Confirm password</label>
+          <div class="field__control">
+            <input class="field__input" id="confirmPassword" name="confirmPassword" type="password"
+                   placeholder="Repeat your password" autocomplete="new-password" required
+                   aria-describedby="confirmPasswordError" />
+            <button class="field__toggle" type="button" data-toggle-password="confirmPassword"
+                    aria-pressed="false" aria-label="Show password confirmation">
+              <svg class="icon-eye" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                <path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z"
+                      fill="none" stroke="currentColor" stroke-width="1.7" />
+                <circle cx="12" cy="12" r="2.7" fill="none" stroke="currentColor" stroke-width="1.7" />
+              </svg>
+              <svg class="icon-eye-off" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                <path d="M4 4l16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                <path d="M9.9 6.9A9.6 9.6 0 0112 6.5c6 0 9.5 5.5 9.5 5.5a17 17 0 01-3.3 3.6M6.4 8.2A16.6 16.6 0 002.5 12S6 17.5 12 17.5c1.2 0 2.3-.2 3.3-.6"
+                      fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+          <p class="field__error" id="confirmPasswordError" role="alert"></p>
+        </div>
+
+        <button class="btn btn--primary btn--block" id="submitBtn" type="submit">
+          Create Account
+        </button>
+
+        <!-- Form-level status (announced to screen readers) -->
+        <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+
+      </form>
+    </section>
+  </main>
+
+  <!-- ============================ SUCCESS MODAL =========================== -->
+  <div class="modal" id="successModal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+
+    <div class="modal__dialog" role="dialog" aria-modal="true"
+         aria-labelledby="modalTitle" aria-describedby="modalText">
+      <span class="modal__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" focusable="false">
+          <path d="M5 12.8l4.6 4.6L19 6.6" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+
+      <h2 class="modal__title" id="modalTitle">Welcome aboard!</h2>
+      <p class="modal__text" id="modalText">
+        Your TaskFlow account is ready, <strong id="modalName">friend</strong>.
+        We sent a confirmation link to <strong id="modalEmail">your email</strong>.
+      </p>
+
+      <div class="modal__actions">
+        <button class="btn btn--primary" id="modalReset" type="button">Create another account</button>
+        <a class="btn btn--ghost" href="../Task 1/index.html" id="modalHome">Back to home page</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
