@@ -1,7 +1,7 @@
 {
   "name": "devnest-ui",
   "version": "0.1.0",
-  "description": "DevNest UI \u2014 a reusable, themeable React component library for developer community products.",
+  "description": "DevNest UI — a reusable, themeable React component library for developer community products.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Olamisurplus/codveda-tasks.git",
