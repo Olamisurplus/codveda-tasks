@@ -145,8 +145,9 @@ npm run dev      # http://localhost:5174
 npm run build    # production build in dist/
 ```
 
-**Reviewing it from Task 1:** Task 1's Home page has a bridge band with an
-**Open Task 2** button (the footer links it too). It resolves to
+**Reviewing it from Task 1:** Task 1's Home page has a designed project-showcase
+band — Explore Developers copy, a mock preview of the Task 2 screen and an
+**Open the project** button (the footer links it too). It resolves to
 `http://localhost:5174` when Task 1 runs on `:5173`, or to `VITE_TASK2_URL` if
 that environment variable is set. Run both projects to click through:
 

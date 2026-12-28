@@ -158,7 +158,7 @@ Task 1/
     ├── components/
     │   ├── NavBar.jsx          # sticky nav, drawer, theme toggle, saved counter
     │   ├── Footer.jsx          # link columns, socials, Task 2 link
-    │   ├── TaskBridge.jsx      # hand-off band: “Open Task 2”
+    │   ├── ProjectShowcase.jsx # Task 2 showcase: copy + preview + link out
     │   ├── Brand.jsx           # bridge mark, dark + light tones
     │   ├── CourseCard.jsx      # artwork, meta, price, save toggle
     │   ├── CategoryCard.jsx
@@ -173,16 +173,31 @@ Task 1/
 ```
 ---
 
-## Hand-off to Task 2 (the “Open Task 2” button)
+## Hand-off to Task 2 (the “Open the project” card)
 
 Intermediate **Task 2 — Explore Developers** is a separate React app with its
-own dev server, so Task 1 links to it instead of importing it:
+own dev server, so Task 1 links to it instead of importing it.
 
-- A slim **bridge band** sits directly under the hero on the Home page —
-  “Intermediate level · Task 2 — Explore Developers” with an **Open Task 2**
-  button that opens the app in a new tab (so this site stays open while you
-  review it).
-- The footer also carries a **Task 2 — Explore Developers** link on every page.
+On the Home page, after the learner stories and before the closing call to
+action, there is a **project showcase band**:
+
+- Two-column white card on the page surface — copy on the left, a decorative
+  preview of the Task 2 interface on the right
+- Left: eyebrow “Built inside SkillBridge”, the title **Explore Developers** with
+  a `Task 2` badge, a paragraph about live GitHub data, three ticked feature
+  points, and the primary **Open the project** button (new tab, so this site
+  stays open while you review it) with a small note about its dev server
+- Right: a navy mock of the Task 2 screen — window dots, the brand mark, a
+  search field showing a query with a blinking caret, two profile rows, a
+  shimmering skeleton row and a green “Live results from api.github.com”
+  footnote. Purely decorative (`aria-hidden`), so it stays honest: no fake
+  developer data is announced to a screen reader
+- Responsive: the preview stacks under the copy below 900px, and the button goes
+  full width below 480px
+- Fits the SkillBridge story — “every course ends in something you can show” —
+  rather than sitting in the middle of the hero
+
+The footer also carries a **Task 2 — Explore Developers** link on every page.
 
 ### How the URL is resolved
 
