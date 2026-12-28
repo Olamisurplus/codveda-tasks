@@ -59,7 +59,6 @@ export default function Avatar({
         "dn-avatar",
         `dn-avatar--${size}`,
         `dn-avatar--${shape}`,
-        status && "dn-avatar--hasStatus",
         className
       )}
       {...rest}

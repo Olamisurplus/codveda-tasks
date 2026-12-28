@@ -111,6 +111,18 @@
   box-shadow: var(--dn-shadow-focus);
 }
 
+.dn-navbar--open .dn-navbar__toggle {
+  color: var(--dn-blue);
+  background: var(--dn-blue-soft);
+  border-color: var(--dn-blue-soft-border);
+}
+
+.dn-navbar--dark.dn-navbar--open .dn-navbar__toggle {
+  color: var(--dn-text-on-brand);
+  background: rgba(98, 135, 245, 0.28);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
 .dn-navbar__actions {
   display: flex;
   align-items: center;
@@ -173,7 +185,19 @@
     padding: 0 var(--dn-space-3);
   }
 
-  .dn-navbar__actions {
+  .dn-navbar--open .dn-navbar__toggle {
+  color: var(--dn-blue);
+  background: var(--dn-blue-soft);
+  border-color: var(--dn-blue-soft-border);
+}
+
+.dn-navbar--dark.dn-navbar--open .dn-navbar__toggle {
+  color: var(--dn-text-on-brand);
+  background: rgba(98, 135, 245, 0.28);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.dn-navbar__actions {
     flex-wrap: wrap;
     padding-bottom: var(--dn-space-2);
   }

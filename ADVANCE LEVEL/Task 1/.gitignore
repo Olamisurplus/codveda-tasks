@@ -11,3 +11,6 @@ storybook-static/
 
 # Storybook dev lock
 .storybook/storybook.lock
+
+# Packed tarballs
+*.tgz
