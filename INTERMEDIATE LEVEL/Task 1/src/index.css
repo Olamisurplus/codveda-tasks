@@ -25,6 +25,8 @@
    18. Footer
    19. Responsive
    20. Reduced motion
+   21. Theming
+   22. Task bridge (hand-off to Intermediate Task 2)
    ========================================================================== */
 
 /* ================================ 01. TOKENS ============================ */
@@ -2254,4 +2256,110 @@ html[data-theme="dark"] .nav__panel {
   .themeToggle__text {
     display: none;
   }
+}
+
+/* ====================== 22. TASK BRIDGE (TASK 2 HAND-OFF) =============== */
+/* A slim band under the hero that opens the Intermediate Task 2 app
+   (SkillBridge — Explore Developers). It is a separate project, so this is a
+   plain link that leaves the SPA instead of a router navigation. */
+
+.bridge {
+  padding-block: clamp(1.4rem, 3.5vw, 2rem) 0;
+}
+
+.bridge__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.1rem 2rem;
+  padding: clamp(1.05rem, 2.6vw, 1.5rem) clamp(1.1rem, 2.6vw, 1.7rem);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-1);
+  transition: box-shadow 0.24s var(--ease), border-color 0.24s var(--ease);
+}
+
+.bridge__inner:hover {
+  box-shadow: var(--sh-2);
+}
+
+.bridge__copy {
+  flex: 1 1 22rem;
+  min-width: 0;
+}
+
+.bridge__eyebrow {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.bridge__title {
+  margin-top: 0.3rem;
+  font-size: clamp(1.15rem, 2.6vw, 1.4rem);
+  letter-spacing: -0.03em;
+}
+
+.bridge__text {
+  max-width: 42rem;
+  margin-top: 0.4rem;
+  font-size: 0.87rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.bridge__actions {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.bridge__hint {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.foot__taskLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 600;
+  color: #c9d5ef;
+  transition: color 0.2s var(--ease);
+}
+
+.foot__taskLink:hover {
+  color: #fff;
+}
+
+@media (max-width: 719px) {
+  .bridge__actions {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .bridge__actions .btn {
+    width: 100%;
+  }
+
+  .bridge__hint {
+    text-align: center;
+  }
+}
+
+html[data-theme="dark"] .bridge__inner {
+  background: var(--white);
+  border-color: var(--line);
+  border-left-color: var(--blue);
+}
+
+html[data-theme="dark"] .bridge__title {
+  color: var(--ink);
 }

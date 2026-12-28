@@ -142,32 +142,79 @@ Front-end only: no backend, no network request, no fake sign-up.
 
 ```
 Task 1/
-├── index.html                  # Vite entry: meta, fonts, favicon
+├── index.html                  # Vite entry: meta, fonts, favicon, no-flash theme script
 ├── package.json
-├── vite.config.js              # dev server, host/port, build output
+├── vite.config.js              # dev server 5173, preview 4173, build output
 ├── vercel.json                 # SPA rewrite for Vercel
 ├── public/_redirects           # SPA fallback for Netlify
+├── .env.example                # optional VITE_TASK2_URL for the Task 2 button
 └── src/
-    ├── main.jsx                # createRoot → BrowserRouter → PlatformProvider → App
+    ├── main.jsx                # createRoot → BrowserRouter → SessionProvider → App
     ├── App.jsx                 # shell, skip link, route table, transitions
-    ├── index.css               # tokens + all styles (19 sections)
-    ├── context/PlatformContext.jsx
+    ├── index.css               # tokens + all styles (22 sections, incl. theming)
+    ├── context/SessionContext.jsx  # name, saved courses, theme (localStorage)
     ├── data/catalog.js         # categories, courses, metrics, copy
+    ├── lib/taskTwo.js          # resolves the Intermediate Task 2 URL
     ├── components/
-    │   ├── SiteHeader.jsx      # sticky header, drawer, saved counter, greeting
-    │   ├── SiteFooter.jsx
+    │   ├── NavBar.jsx          # sticky nav, drawer, theme toggle, saved counter
+    │   ├── Footer.jsx          # link columns, socials, Task 2 link
+    │   ├── TaskBridge.jsx      # hand-off band: “Open Task 2”
     │   ├── Brand.jsx           # bridge mark, dark + light tones
     │   ├── CourseCard.jsx      # artwork, meta, price, save toggle
-    │   ├── CategoryTile.jsx
-    │   ├── SectionIntro.jsx
+    │   ├── CategoryCard.jsx
+    │   ├── Heading.jsx
     │   ├── ScrollToTop.jsx
-    │   └── Icons.jsx           # inline SVG icon set
+    │   └── Icons.jsx           # inline SVG icon set (incl. Sun/Moon)
     └── pages/
         ├── Home.jsx
         ├── About.jsx
         ├── Contact.jsx
         └── NotFound.jsx
 ```
+---
+
+## Hand-off to Task 2 (the “Open Task 2” button)
+
+Intermediate **Task 2 — Explore Developers** is a separate React app with its
+own dev server, so Task 1 links to it instead of importing it:
+
+- A slim **bridge band** sits directly under the hero on the Home page —
+  “Intermediate level · Task 2 — Explore Developers” with an **Open Task 2**
+  button that opens the app in a new tab (so this site stays open while you
+  review it).
+- The footer also carries a **Task 2 — Explore Developers** link on every page.
+
+### How the URL is resolved
+
+`src/lib/taskTwo.js` picks the target at runtime:
+
+| Situation | Where the button goes |
+| --- | --- |
+| `VITE_TASK2_URL` is set | that URL, exactly |
+| Local dev (this app on `:5173`) | `http://localhost:5174/` — Task 2's dev server |
+| Local preview (`npm run preview`, `:4173`) | `http://localhost:4174/` |
+| Hosted preview that puts the port in the hostname (`5173-xxx.host`) | the `5174-xxx.host` sibling |
+| Anything else | `../Task%202/` (the sibling task folder) |
+
+To review Task 2 locally, run **both** projects:
+
+```bash
+# terminal 1 — this app
+cd "INTERMEDIATE LEVEL/Task 1" && npm run dev     # http://localhost:5173
+
+# terminal 2 — Task 2
+cd "INTERMEDIATE LEVEL/Task 2" && npm run dev     # http://localhost:5174
+```
+
+Then open <http://localhost:5173> and click **Open Task 2**.
+
+For a deployment, set the environment variable before building:
+
+```bash
+VITE_TASK2_URL=https://your-task2-url.example.com npm run build
+```
+
+(see `.env.example`). Without it, the link falls back to the sibling folder.
 
 ---
 

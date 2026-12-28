@@ -145,6 +145,18 @@ npm run dev      # http://localhost:5174
 npm run build    # production build in dist/
 ```
 
+**Reviewing it from Task 1:** Task 1's Home page has a bridge band with an
+**Open Task 2** button (the footer links it too). It resolves to
+`http://localhost:5174` when Task 1 runs on `:5173`, or to `VITE_TASK2_URL` if
+that environment variable is set. Run both projects to click through:
+
+```bash
+# terminal 1
+cd "INTERMEDIATE LEVEL/Task 1" && npm run dev    # :5173
+# terminal 2
+cd "INTERMEDIATE LEVEL/Task 2" && npm run dev    # :5174
+```
+
 Full documentation: `INTERMEDIATE LEVEL/Task 2/README.md`.
 
 Task 3 of the Intermediate Level has not been built yet.
