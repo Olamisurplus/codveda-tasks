@@ -38,8 +38,10 @@ courses that end in a project you can show.
 - **Context API shared state:** saving a course on Home updates the header
   counter immediately and is listed on the About page (where it can also be
   removed, updating the counter); the learner's display name flows into the
-  header greeting, the About shelf headline and the contact receipt. Both
-  persist to `localStorage`
+  header greeting, the About shelf headline and the contact receipt; the theme
+  (dark/light) is shared too. All persist to `localStorage`
+- **Light and dark mode** with a navigation toggle, OS preference on first visit
+  and a no-flash inline script
 - Client-side navigation only — no full page reloads — plus a custom 404 and
   scroll restoration on route change
 - Poster / paper-band design language — Outfit + Inter Tight — responsive

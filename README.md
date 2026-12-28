@@ -90,9 +90,11 @@ with fanned course cards) entirely separate from the TaskFlow designs in
 - Contact: contact details plus a validated name/email/message form that shows an
   in-page receipt, with no reload
 - **Context API shared state:** saving a course updates the header counter and
-  the About shelf instantly (removing it on About updates the counter); the
-  learner display name drives the header greeting and contact receipt. Both
-  persist to `localStorage`
+  the About list instantly (removing it on About updates the counter); the
+  learner display name drives the header greeting and contact receipt; the theme
+  is shared across routes. All persist to `localStorage`
+- **Dark and light mode** — toggle in the navigation, respects OS preference,
+  applied before first paint so there is no flash
 - Responsive mobile → desktop, subtle hovers, page transitions and a
   `prefers-reduced-motion` fallback
 - Deployment ready: `public/_redirects` for Netlify, `vercel.json` for Vercel

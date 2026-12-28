@@ -220,6 +220,19 @@ export const GitHub = (props) => (
   </Icon>
 );
 
+export const Sun = (props) => (
+  <Icon {...props}>
+    <circle cx="12" cy="12" r="4.1" />
+    <path d="M12 3.2v2M12 18.8v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M3.2 12h2M18.8 12h2M4.6 19.4L6 18M18 6l1.4-1.4" />
+  </Icon>
+);
+
+export const Moon = (props) => (
+  <Icon {...props}>
+    <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.6 8.6 0 1 0 10.4 10.4z" />
+  </Icon>
+);
+
 export const ICON_MAP = {
   design: Design,
   code: Code,

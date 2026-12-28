@@ -2111,3 +2111,147 @@ a.info__value:hover {
     transform: none;
   }
 }
+
+/* ============================== 21. THEMING ============================= */
+/* Light is the default. <html data-theme="dark"> swaps the surface tokens and
+   patches the handful of rules that use literal colours. */
+
+html {
+  color-scheme: light;
+}
+
+body {
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.themeToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--white);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--pill);
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+
+.themeToggle:hover {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+.themeToggle svg {
+  color: var(--blue);
+}
+
+.themeToggle__text {
+  line-height: 1;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #0a1120;
+  --white: #131e33;
+  --lavender: #18233a;
+  --blue-soft: #1d2a4a;
+
+  --ink: #eef2fb;
+  --ink-2: #c3cee4;
+  --muted: #8f9dba;
+  --line: #223049;
+  --line-strong: #2f405f;
+
+  --sh-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --sh-2: 0 18px 40px -26px rgba(0, 0, 0, 0.75);
+  --sh-3: 0 44px 80px -46px rgba(0, 0, 0, 0.85);
+}
+
+html[data-theme="dark"] .nav {
+  background: rgba(10, 17, 32, 0.86);
+}
+
+html[data-theme="dark"] .nav--scrolled {
+  box-shadow: 0 14px 30px -26px rgba(0, 0, 0, 0.95);
+}
+
+html[data-theme="dark"] .hero {
+  background: linear-gradient(180deg, #16213a 0%, #111b30 44%, var(--paper) 100%);
+}
+
+html[data-theme="dark"] .hero::before {
+  background: radial-gradient(circle, rgba(53, 99, 233, 0.3), transparent 62%);
+}
+
+html[data-theme="dark"] .tag {
+  color: #a8bcff;
+  background: var(--white);
+  border-color: var(--line-strong);
+}
+
+html[data-theme="dark"] .metrics,
+html[data-theme="dark"] .band--paper {
+  background: #0f1a2d;
+}
+
+html[data-theme="dark"] .foot {
+  background: #080f1d;
+  border-top: 1px solid var(--line);
+}
+
+html[data-theme="dark"] .info,
+html[data-theme="dark"] .duo__card--navy,
+html[data-theme="dark"] .cta {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="dark"] .duo__card--lavender {
+  border-color: #26334f;
+}
+
+html[data-theme="dark"] .group__input--bad,
+html[data-theme="dark"] .field__input--bad {
+  background: #2a1620;
+}
+
+html[data-theme="dark"] .success__icon {
+  color: #57d6a1;
+  background: #102e28;
+}
+
+html[data-theme="dark"] .missing {
+  background: linear-gradient(180deg, #16213a, var(--paper));
+}
+
+html[data-theme="dark"] .missing__code {
+  color: #2c3c5a;
+}
+
+html[data-theme="dark"] .card__preview {
+  background: rgba(6, 12, 24, 0.6);
+}
+
+html[data-theme="dark"] .stack__card,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .cat,
+html[data-theme="dark"] .why__card,
+html[data-theme="dark"] .voice,
+html[data-theme="dark"] .closer,
+html[data-theme="dark"] .formCard,
+html[data-theme="dark"] .faqCard,
+html[data-theme="dark"] .ticks__item,
+html[data-theme="dark"] .shelf__box,
+html[data-theme="dark"] .nav__panel {
+  border-color: var(--line);
+}
+
+/* Small screens: the toggle is icon-only so the bar stays tidy */
+@media (max-width: 559px) {
+  .themeToggle__text {
+    display: none;
+  }
+}

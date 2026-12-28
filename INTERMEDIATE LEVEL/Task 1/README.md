@@ -77,10 +77,24 @@ Two slices live in Context and are available on every route:
    `Hi, {name}`, the hero opens with the learner's name, the About heading uses
    it, and the contact receipt signs off with it.
 
-Both slices are written to `localStorage` (`skillbridge:learner`,
-`skillbridge:saved`) through guarded helpers, so state survives a refresh as well
-as a route change. The context value is memoised and `usePlatform()` throws a
-clear error outside the provider.
+3. **Theme.** `"light"` or `"dark"`, written to `<html data-theme>` so the
+   stylesheet swaps its surface tokens. The choice follows the OS preference on
+   first visit, persists to `localStorage`, and stays applied across routes.
+
+All slices are written to `localStorage` (`skillbridge:learner`,
+`skillbridge:saved`, `skillbridge:theme`) through guarded helpers, so state
+survives a refresh as well as a route change. The context value is memoised and
+`useSession()` throws a clear error outside the provider.
+
+### Dark / light mode
+
+The toggle in the navigation switches theme instantly and is exposed as a real
+button (`aria-pressed`, descriptive `aria-label`). An inline script in
+`index.html` resolves the theme before first paint, so there is no flash of the
+wrong palette. Dark mode redefines the surface tokens (`--paper`, `--white`,
+`--lavender`, `--ink`, `--line`, shadows) and patches the few rules that use
+literal colours — nav glass, hero wash, tags, code panels, the 404 wash and the
+receipt tick.
 
 ---
 
