@@ -73,25 +73,25 @@ HTML5 · CSS3 (Flexbox & Grid, mobile-first media queries) · Vanilla JavaScript
 
 ### Task 1 — SkillBridge, a single page application (React)
 
-A career-first online-learning SPA built with **React 18, Vite, React Router DOM
-and the Context API**. SkillBridge helps learners find the skill that changes
-their work — it has an editorial edtech identity of its own (Fraunces + Inter,
-hairline rules, navy/blue/lavender) entirely separate from the TaskFlow designs in
+A modern online-learning SPA built with **React 18, Vite, React Router DOM and
+the Context API**. SkillBridge helps people discover skills and grow their
+careers, with its own identity (Space Grotesk + DM Sans over a dark navy hero and
+paper-light catalogue) entirely separate from the TaskFlow designs in
 `BASIC LEVEL/`.
 
 - Routes: `/` Home, `/about` About, `/contact` Contact, plus a custom 404 —
   all via `NavLink`, so navigation never reloads the page and the active link is
   highlighted automatically
 - Home: hero (“Build Skills. Unlock Your Potential.”) with **Get Started** and
-  **Explore Courses**, a four-stage route card, stats band, six category tracks,
-  six course cards, why SkillBridge, testimonials and a closing call to action
+  **Explore Courses**, a working course-preview card, partner strip, six category
+  tiles, six course cards, why SkillBridge, stats, testimonials and a CTA
 - About: introduction, mission and vision, why the platform exists, learning
-  benefits and a live “your shelf” panel of your saved courses
+  benefits and a live shelf of your saved courses
 - Contact: contact details plus a validated name/email/message form that shows an
   in-page receipt, with no reload
-- **Context API shared state:** saving a course updates the masthead badge and
-  the About shelf instantly (and removing it on About updates the badge); the
-  learner display name drives the masthead greeting and contact receipt. Both
+- **Context API shared state:** saving a course updates the header counter and
+  the About shelf instantly (removing it on About updates the counter); the
+  learner display name drives the header greeting and contact receipt. Both
   persist to `localStorage`
 - Responsive mobile → desktop, subtle hovers, page transitions and a
   `prefers-reduced-motion` fallback

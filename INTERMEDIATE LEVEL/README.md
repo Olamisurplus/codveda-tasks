@@ -14,8 +14,8 @@ are assigned.
 
 ## Task 1 — SkillBridge (Single Page Application)
 
-A complete React SPA for **SkillBridge**, a career-first learning platform:
-short, mentor-led courses that end in a project you can show.
+A complete React SPA for **SkillBridge**, a modern learning platform: mentor-led
+courses that end in a project you can show.
 
 **Stack:** React 18 · Vite 6 · React Router DOM 6 · Context API · JSX · CSS3
 (no UI framework, no icon library — the icons are hand-written SVG components)
@@ -24,26 +24,27 @@ short, mentor-led courses that end in a project you can show.
 
 **Highlights**
 
-- Hero headline “Build Skills. Unlock Your Potential.” with **Get Started** and
-  **Explore Courses** actions, plus a four-stage “route” card (Explore → Learn →
-  Build → Get hired)
-- Stats band, six featured category tracks and six course cards (the first is a
-  wide feature card) with rating, level, hours, learners and price
-- “Why SkillBridge” reasons, learner testimonials and a closing call to action
+- Dark hero with the exact headline “Build Skills. Unlock Your Potential.”,
+  **Get Started** and **Explore Courses**, plus a working “continue learning”
+  preview card and floating status chips
+- Partner strip, six category tiles in a bento grid, six course cards with
+  artwork, rating, level, hours, learners and price
+- “Why SkillBridge” reasons, a stats band, learner testimonials and a call to
+  action banner
 - About page covering the introduction, mission, vision, why the platform exists
-  and the benefits of learning with SkillBridge, plus a live “your shelf” panel
-- Contact page with contact details and a validated name/email/message form that
-  shows a success message without reloading
-- **Context API shared state:** saving a course on Home updates the masthead
-  badge immediately and is listed on the About page (where it can also be
-  removed, updating the badge); the learner's display name flows into the
-  masthead greeting, the About copy and the contact receipt. Both persist to
-  `localStorage`
+  and the benefits of learning with SkillBridge, plus a live saved-course shelf
+- Contact page with contact details, quick answers and a validated
+  name/email/message form that shows a success receipt without reloading
+- **Context API shared state:** saving a course on Home updates the header
+  counter immediately and is listed on the About page (where it can also be
+  removed, updating the counter); the learner's display name flows into the
+  header greeting, the About shelf headline and the contact receipt. Both
+  persist to `localStorage`
 - Client-side navigation only — no full page reloads — plus a custom 404 and
   scroll restoration on route change
-- Editorial design language — Fraunces + Inter, hairline rules, numbered
-  sections — responsive from phone to desktop, with smooth hovers, page
-  transitions and a `prefers-reduced-motion` fallback
+- Dark-stage / paper-band design language — Space Grotesk + DM Sans — responsive
+  from phone to desktop, with smooth hovers, page transitions and a
+  `prefers-reduced-motion` fallback
 
 **Files**
 
@@ -52,10 +53,10 @@ short, mentor-led courses that end in a project you can show.
 - `Task 1/src/main.jsx` — React root, `BrowserRouter`, `UserProvider`
 - `Task 1/src/App.jsx` — layout shell, route table, page transitions
 - `Task 1/src/pages/` — `Home.jsx`, `About.jsx`, `Contact.jsx`, `NotFound.jsx`
-- `Task 1/src/components/` — `Navbar`, `Footer`, `Logo`, `CourseCard`,
-  `CategoryCard`, `SectionHead`, `ScrollToTop`, `Icons`
-- `Task 1/src/context/LearnerContext.jsx` — shared name + saved courses
-- `Task 1/src/data/catalog.js` — categories, courses, stats, copy
+- `Task 1/src/components/` — `SiteHeader`, `SiteFooter`, `Brand`, `CourseCard`,
+  `CategoryTile`, `SectionIntro`, `ScrollToTop`, `Icons`
+- `Task 1/src/context/PlatformContext.jsx` — shared name + saved courses
+- `Task 1/src/data/content.js` — categories, courses, stats, copy
 - `Task 1/src/index.css` — design tokens and all styles
 - `Task 1/public/_redirects`, `Task 1/vercel.json` — SPA redirects for Netlify / Vercel
 - `Task 1/README.md` — full project documentation
