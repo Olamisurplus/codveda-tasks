@@ -1,0 +1,244 @@
+{
+  "project": "/home/user/codveda-tasks/ADVANCE LEVEL/Task 1",
+  "generatedAt": "2026-12-28T20:45:03.447Z",
+  "source": {
+    "files": 148,
+    "sourceBytes": 336682,
+    "sourceLines": 11332,
+    "byExtension": {
+      "(none)": {
+        "files": 1,
+        "bytes": 136,
+        "lines": 0
+      },
+      ".js": {
+        "files": 35,
+        "bytes": 13777,
+        "lines": 407
+      },
+      ".css": {
+        "files": 34,
+        "bytes": 92772,
+        "lines": 4409
+      },
+      ".lock": {
+        "files": 1,
+        "bytes": 544,
+        "lines": 0
+      },
+      ".md": {
+        "files": 1,
+        "bytes": 13622,
+        "lines": 0
+      },
+      ".html": {
+        "files": 1,
+        "bytes": 1106,
+        "lines": 0
+      },
+      ".json": {
+        "files": 2,
+        "bytes": 153152,
+        "lines": 0
+      },
+      ".svg": {
+        "files": 9,
+        "bytes": 9904,
+        "lines": 0
+      },
+      ".mjs": {
+        "files": 1,
+        "bytes": 595,
+        "lines": 14
+      },
+      ".jsx": {
+        "files": 62,
+        "bytes": 223009,
+        "lines": 6352
+      },
+      ".mdx": {
+        "files": 1,
+        "bytes": 6529,
+        "lines": 150
+      }
+    },
+    "byFolder": {
+      "(root)": {
+        "files": 7,
+        "bytes": 169316
+      },
+      ".storybook": {
+        "files": 4,
+        "bytes": 2068
+      },
+      "public": {
+        "files": 9,
+        "bytes": 9904
+      },
+      "scripts": {
+        "files": 1,
+        "bytes": 595
+      },
+      "src": {
+        "files": 127,
+        "bytes": 333263
+      }
+    }
+  },
+  "package": {
+    "name": "surplus-gd-ui",
+    "version": "0.1.0",
+    "dependencies": {},
+    "peerDependencies": {
+      "react": "^18.0.0 || ^19.0.0",
+      "react-dom": "^18.0.0 || ^19.0.0"
+    },
+    "devDependencies": {
+      "@storybook/addon-essentials": "8.6.20",
+      "@storybook/react-vite": "8.6.20",
+      "@vitejs/plugin-react": "^4.3.4",
+      "react": "^18.3.1",
+      "react-dom": "^18.3.1",
+      "storybook": "8.6.20",
+      "vite": "^6.0.5"
+    },
+    "scripts": {
+      "dev": "vite",
+      "build": "vite build",
+      "build:lib": "vite build --config vite.lib.config.js && node scripts/copy-tokens.mjs",
+      "preview": "vite preview",
+      "storybook": "storybook dev -p 6007 --host 0.0.0.0 --no-open",
+      "build-storybook": "storybook build",
+      "prepublishOnly": "npm run build:lib"
+    }
+  },
+  "builds": {
+    "demo": {
+      "index-CH-rhwjk.css": {
+        "bytes": 74143,
+        "gzip": 11345
+      },
+      "index-DiDxriTu.js": {
+        "bytes": 219661,
+        "gzip": 67423
+      }
+    },
+    "demoIndex": {
+      "bytes": 1204,
+      "gzip": 698
+    },
+    "library": {
+      "surplus-gd-ui.css": {
+        "bytes": 52477,
+        "gzip": 8399
+      },
+      "surplus-gd-ui.js": {
+        "bytes": 58154,
+        "gzip": 13270
+      },
+      "surplus-gd-ui.umd.cjs": {
+        "bytes": 37747,
+        "gzip": 11390
+      },
+      "tokens.css": {
+        "bytes": 5045,
+        "gzip": 1812
+      }
+    }
+  },
+  "images": {
+    "count": 9,
+    "totalBytes": 9904,
+    "files": [
+      {
+        "file": "public/products/phone-front.svg",
+        "bytes": 1494,
+        "gzip": 510,
+        "format": "svg",
+        "intrinsic": "viewBox 0 0 400 400",
+        "referencedBy": 2
+      },
+      {
+        "file": "public/products/phone-back.svg",
+        "bytes": 1189,
+        "gzip": 491,
+        "format": "svg",
+        "intrinsic": "viewBox 0 0 400 400",
+        "referencedBy": 1
+      },
+      {
+        "file": "public/products/powerbank.svg",
+        "bytes": 1141,
+        "gzip": 544,
+        "format": "svg",
+        "intrinsic": "viewBox 0 0 400 400",
+        "referencedBy": 2
+      },
+      {
+        "file": "public/products/watch.svg",
+        "bytes": 1137,
+        "gzip": 513,
+        "format": "svg",
+        "intrinsic": "viewBox 0 0 400 400",
+        "referencedBy": 2
+      },
+      {
+        "file": "public/products/laptop.svg",
+        "bytes": 1108,
+        "gzip": 467,
+        "format": "svg",
+        "intrinsic": "viewBox 0 0 400 400",
+        "referencedBy": 2
+      },
+      {
+        "file": "public/products/controller.svg",
+        "bytes": 1005,
+        "gzip": 517,
+        "format": "svg",
+        "intrinsic": "viewBox 0 0 400 400",
+        "referencedBy": 2
+      },
+      {
+        "file": "public/products/headphones.svg",
+        "bytes": 997,
+        "gzip": 440,
+        "format": "svg",
+        "intrinsic": "viewBox 0 0 400 400",
+        "referencedBy": 2
+      },
+      {
+        "file": "public/products/phone-angle.svg",
+        "bytes": 919,
+        "gzip": 432,
+        "format": "svg",
+        "intrinsic": "viewBox 0 0 400 400",
+        "referencedBy": 3
+      },
+      {
+        "file": "public/products/earbuds.svg",
+        "bytes": 914,
+        "gzip": 466,
+        "format": "svg",
+        "intrinsic": "viewBox 0 0 400 400",
+        "referencedBy": 2
+      }
+    ]
+  },
+  "delivery": {
+    "imgTagsInSource": 6,
+    "withLoadingLazy": 4,
+    "withLoadingEager": 0,
+    "withWidthHeight": 0,
+    "withDecodingAsync": 0,
+    "withFetchPriority": 0,
+    "withSrcSet": 0,
+    "dynamicImports": 0,
+    "reactLazy": 0,
+    "useMemoOrCallback": 6,
+    "reactMemo": 0,
+    "intersectionObservers": 1
+  },
+  "deployment": {
+    "configsFound": []
+  }
+}
