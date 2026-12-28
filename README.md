@@ -10,7 +10,8 @@ BASIC LEVEL/
 ├── Task 1/           # TaskFlow — responsive SaaS landing page
 ├── Task 2/           # TaskFlow — registration form + sign-in
 └── Task 3/           # TaskFlow — basic DOM manipulation (counter)
-INTERMEDIATE LEVEL/   # (coming next)
+INTERMEDIATE LEVEL/
+└── Task 1/           # TaskFlow SPA (React + Vite + React Router)
 ADVANCE LEVEL/        # (coming next)
 ```
 
@@ -65,3 +66,26 @@ python3 -m http.server 8000
 ## Tech
 
 HTML5 · CSS3 (Flexbox & Grid, mobile-first media queries) · Vanilla JavaScript
+
+## INTERMEDIATE LEVEL
+
+### Task 1 — Single Page Application (React)
+
+A polished TaskFlow SPA built with **React 18, Vite, React Router DOM and the
+Context API**.
+
+- Routes: `/` Home, `/about`, `/contact`, plus a custom 404
+- Client-side navigation with `NavLink` (active states, no page reloads)
+- Shared profile state in Context, persisted to `localStorage`, demonstrated by
+  editing your display name on the About page and seeing the navbar and Home
+  update
+- Validated contact form with inline errors and an in-page success message
+- Mobile-first responsive design in the TaskFlow palette with page transitions
+- Deployment ready: `public/_redirects` for Netlify, `vercel.json` for Vercel
+
+```bash
+cd "INTERMEDIATE LEVEL/Task 1"
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build
+```
