@@ -1,18 +1,35 @@
 import { useEffect, useState } from "react";
-import { CheckCircle2, Github, Instagram, Linkedin, Mail, MapPin, Twitter } from "lucide-react";
-
+import {
+  CheckIcon,
+  MailIcon,
+  MapPinIcon,
+  PhoneIcon,
+} from "../components/Icons.jsx";
 import { useUser } from "../context/UserContext.jsx";
 
-const EMPTY_FORM = { name: "", email: "", message: "" };
+const EMPTY = { name: "", email: "", message: "" };
 
-const SOCIALS = [
-  { label: "TaskFlow on X", href: "https://x.com", Icon: Twitter },
-  { label: "TaskFlow on LinkedIn", href: "https://linkedin.com", Icon: Linkedin },
-  { label: "TaskFlow on Instagram", href: "https://instagram.com", Icon: Instagram },
-  { label: "TaskFlow on GitHub", href: "https://github.com", Icon: Github },
+const DETAILS = [
+  {
+    Icon: MailIcon,
+    label: "Email",
+    value: "hello@skillbridge.app",
+    href: "mailto:hello@skillbridge.app",
+  },
+  {
+    Icon: PhoneIcon,
+    label: "Phone",
+    value: "+234 801 234 5678",
+    href: "tel:+2348012345678",
+  },
+  {
+    Icon: MapPinIcon,
+    label: "Office",
+    value: "12 Adeola Odeku Street, Victoria Island, Lagos",
+  },
 ];
 
-/** Pure validation helpers — easy to read and easy to test. */
+/** Pure validation so the rules are easy to read and reuse. */
 function validate(values) {
   const errors = {};
 
@@ -29,7 +46,7 @@ function validate(values) {
   }
 
   if (!values.message.trim()) {
-    errors.message = "Please write a short message.";
+    errors.message = "Please tell us how we can help.";
   } else if (values.message.trim().length < 10) {
     errors.message = "Your message must be at least 10 characters.";
   }
@@ -40,24 +57,20 @@ function validate(values) {
 export default function Contact() {
   const { name } = useUser();
 
-  const [values, setValues] = useState(EMPTY_FORM);
+  const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
   const [submitted, setSubmitted] = useState(false);
 
-  /* Pre-fill the name from the shared Context state (only once) */
+  /* Pre-fill the name from shared state (once) */
   useEffect(() => {
-    setValues((current) =>
-      current.name ? current : { ...current, name }
-    );
+    setValues((current) => (current.name ? current : { ...current, name }));
   }, [name]);
 
   function handleChange(event) {
     const { name: field, value } = event.target;
-
     setValues((current) => ({ ...current, [field]: value }));
 
-    /* Re-validate live, but only after the field has been used */
     if (touched[field]) {
       setErrors(validate({ ...values, [field]: value }));
     }
@@ -77,112 +90,108 @@ export default function Contact() {
     setTouched({ name: true, email: true, message: true });
 
     if (Object.keys(nextErrors).length > 0) {
-      /* Focus the first invalid field for keyboard users */
-      const firstField = Object.keys(nextErrors)[0];
-      document.getElementById(firstField)?.focus();
+      document.getElementById(Object.keys(nextErrors)[0])?.focus();
       return;
     }
 
-    /* Frontend only: show a confirmation without reloading the page */
+    /* Frontend only: confirm without reloading the page */
     setSubmitted(true);
-    setValues({ ...EMPTY_FORM, name });
+    setValues({ ...EMPTY, name });
     setTouched({});
   }
 
-  const fieldError = (field) => (touched[field] ? errors[field] : "");
+  const errorFor = (field) => (touched[field] ? errors[field] : "");
 
   return (
     <>
-      <section className="section section--top">
-        <div className="container about-intro">
+      <section className="page-head">
+        <div className="container">
           <p className="eyebrow">Contact</p>
           <h1 className="page-title">
-            Let's talk about <span className="text-gradient">your workflow</span>
+            Talk to a real human at <span className="hero__title-accent">SkillBridge</span>
           </h1>
           <p className="page-lede">
-            Questions about TaskFlow, feedback on the product or a partnership
-            idea? Send a message and we will get back to you within two working
-            days.
+            Questions about a course, a learning path or a team plan? Send us a
+            message and we will reply within two working days.
           </p>
         </div>
       </section>
 
-      <section className="section section--alt section--flush-top">
+      <section className="section section--tint">
         <div className="container contact">
-          {/* ---------------------------- FORM --------------------------- */}
+          {/* ------------------------------ FORM ----------------------------- */}
           <div className="contact__card">
-            <h2 className="section__title section__title--left">
-              Send us a message
-            </h2>
-            <p className="body-text body-text--tight">
-              Fields marked with * are required.
+            <h2 className="contact__card-title">Send us a message</h2>
+            <p className="contact__card-text">
+              Signed in as <strong>{name}</strong> — the name field is pre-filled
+              from shared state.
             </p>
 
             <form className="form" onSubmit={handleSubmit} noValidate>
               <div className="field">
-                <label className="field-label" htmlFor="name">
-                  Full name *
+                <label className="field__label" htmlFor="name">
+                  Your name *
                 </label>
                 <input
                   id="name"
                   name="name"
-                  className={`input${fieldError("name") ? " input--invalid" : ""}`}
                   type="text"
+                  className={`input${errorFor("name") ? " input--invalid" : ""}`}
                   value={values.name}
                   onChange={handleChange}
                   onBlur={handleBlur}
-                  placeholder="Ada Obi"
+                  placeholder="Amara Okoye"
                   autoComplete="name"
-                  aria-invalid={fieldError("name") ? "true" : "false"}
+                  aria-invalid={errorFor("name") ? "true" : "false"}
                   aria-describedby="name-error"
                 />
-                <p className="field-error" id="name-error" role="alert">
-                  {fieldError("name")}
+                <p className="field__error" id="name-error" role="alert">
+                  {errorFor("name")}
                 </p>
               </div>
 
               <div className="field">
-                <label className="field-label" htmlFor="email">
+                <label className="field__label" htmlFor="email">
                   Email address *
                 </label>
                 <input
                   id="email"
                   name="email"
-                  className={`input${fieldError("email") ? " input--invalid" : ""}`}
                   type="email"
+                  className={`input${errorFor("email") ? " input--invalid" : ""}`}
                   value={values.email}
                   onChange={handleChange}
                   onBlur={handleBlur}
                   placeholder="you@example.com"
                   autoComplete="email"
-                  aria-invalid={fieldError("email") ? "true" : "false"}
+                  aria-invalid={errorFor("email") ? "true" : "false"}
                   aria-describedby="email-error"
                 />
-                <p className="field-error" id="email-error" role="alert">
-                  {fieldError("email")}
+                <p className="field__error" id="email-error" role="alert">
+                  {errorFor("email")}
                 </p>
               </div>
 
               <div className="field">
-                <label className="field-label" htmlFor="message">
+                <label className="field__label" htmlFor="message">
                   Message *
                 </label>
                 <textarea
                   id="message"
                   name="message"
-                  className={`input input--textarea${
-                    fieldError("message") ? " input--invalid" : ""
-                  }`}
                   rows={5}
+                  className={`input input--textarea${
+                    errorFor("message") ? " input--invalid" : ""
+                  }`}
                   value={values.message}
                   onChange={handleChange}
                   onBlur={handleBlur}
-                  placeholder="Tell us what you're working on…"
-                  aria-invalid={fieldError("message") ? "true" : "false"}
+                  placeholder="Tell us what you'd like to learn…"
+                  aria-invalid={errorFor("message") ? "true" : "false"}
                   aria-describedby="message-error"
                 />
-                <p className="field-error" id="message-error" role="alert">
-                  {fieldError("message")}
+                <p className="field__error" id="message-error" role="alert">
+                  {errorFor("message")}
                 </p>
               </div>
 
@@ -190,12 +199,13 @@ export default function Contact() {
                 Send message
               </button>
 
-              {/* Success confirmation, announced politely */}
               <p className="form__status" role="status" aria-live="polite">
                 {submitted ? (
                   <>
-                    <CheckCircle2 size={18} aria-hidden="true" />
-                    Thanks {name.split(" ")[0]} — your message has been sent. We
+                    <span className="form__status-icon" aria-hidden="true">
+                      <CheckIcon size={14} />
+                    </span>
+                    Thanks {name.split(" ")[0]} — your message is on its way. We
                     will reply within two working days.
                   </>
                 ) : (
@@ -205,53 +215,38 @@ export default function Contact() {
             </form>
           </div>
 
-          {/* ------------------------- CONTACT INFO ---------------------- */}
+          {/* --------------------------- DETAILS ---------------------------- */}
           <aside className="contact__aside">
-            <h2 className="contact__aside-title">Other ways to reach us</h2>
+            <h2 className="contact__card-title">Contact details</h2>
+            <p className="contact__card-text">
+              Support hours are Monday to Friday, 9am – 5pm (WAT).
+            </p>
 
             <ul className="contact__list">
-              <li>
-                <span className="contact__icon" aria-hidden="true">
-                  <Mail size={18} />
-                </span>
-                <div>
-                  <p className="contact__label">Email</p>
-                  <a href="mailto:hello@taskflow.app">hello@taskflow.app</a>
-                </div>
-              </li>
-              <li>
-                <span className="contact__icon" aria-hidden="true">
-                  <MapPin size={18} />
-                </span>
-                <div>
-                  <p className="contact__label">Office</p>
-                  <p>14 Marina Road, Lagos, Nigeria</p>
-                </div>
-              </li>
+              {DETAILS.map(({ Icon, label, value, href }) => (
+                <li key={label}>
+                  <span className="contact__icon" aria-hidden="true">
+                    <Icon size={18} />
+                  </span>
+                  <div>
+                    <p className="contact__label">{label}</p>
+                    {href ? <a href={href}>{value}</a> : <p>{value}</p>}
+                  </div>
+                </li>
+              ))}
             </ul>
 
-            <div className="contact__socials">
-              <p className="contact__label">Follow along</p>
-              <ul className="socials">
-                {SOCIALS.map(({ label, href, Icon }) => (
-                  <li key={label}>
-                    <a
-                      className="social"
-                      href={href}
-                      aria-label={label}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <Icon size={17} aria-hidden="true" />
-                    </a>
-                  </li>
-                ))}
+            <div className="contact__faq">
+              <p className="contact__label">Common questions</p>
+              <ul>
+                <li>Can I preview a course before paying?</li>
+                <li>Do you offer team or student discounts?</li>
+                <li>How long do I keep access?</li>
               </ul>
+              <p className="contact__hint">
+                Ask any of these in the form and we will answer directly.
+              </p>
             </div>
-
-            <p className="contact__note">
-              Support hours: Monday to Friday, 9am – 5pm (WAT).
-            </p>
           </aside>
         </div>
       </section>

@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
 
 import Logo from "./Logo.jsx";
+import { BookmarkIcon, CloseIcon, MenuIcon } from "./Icons.jsx";
 import { useUser } from "../context/UserContext.jsx";
 
 const LINKS = [
@@ -11,32 +11,27 @@ const LINKS = [
   { to: "/contact", label: "Contact" },
 ];
 
-/**
- * Sticky navigation bar.
- * - NavLink gives us the `.is-active` class for the current route
- * - The mobile menu closes on navigation, on Escape and when resized to desktop
- * - Greeting reads the shared name from UserContext
- */
+/** Sticky navigation, shared by every route. */
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
-  const { firstName } = useUser();
+  const { savedCount, firstName } = useUser();
 
-  /* Close the mobile menu whenever the route changes */
+  /* Close the mobile panel whenever the route changes */
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
-  /* Add a shadow once the page is scrolled */
+  /* Shadow once the page moves */
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 6);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  /* Escape closes the menu; returning to desktop width resets it too */
+  /* Escape closes the menu; desktop width resets it */
   useEffect(() => {
     const onKeyDown = (event) => {
       if (event.key === "Escape") setOpen(false);
@@ -58,10 +53,10 @@ export default function Navbar() {
   return (
     <header className={`navbar${scrolled ? " navbar--scrolled" : ""}`}>
       <div className="container navbar__inner">
-        <Link to="/" className="brand" aria-label="TaskFlow — home">
+        <Link to="/" className="brand" aria-label="SkillBridge — home">
           <Logo />
-          <span className="brand__name">
-            Task<span className="brand__accent">Flow</span>
+          <span className="brand__text">
+            Skill<span className="brand__accent">Bridge</span>
           </span>
         </Link>
 
@@ -70,14 +65,14 @@ export default function Navbar() {
           className="nav-toggle"
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
-          aria-controls="primary-navigation"
+          aria-controls="site-navigation"
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
         >
-          {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          {open ? <CloseIcon size={20} /> : <MenuIcon size={20} />}
         </button>
 
         <nav
-          id="primary-navigation"
+          id="site-navigation"
           className={`nav${open ? " nav--open" : ""}`}
           aria-label="Primary navigation"
         >
@@ -97,10 +92,19 @@ export default function Navbar() {
             ))}
           </ul>
 
-          <div className="nav__actions">
-            <span className="nav__greeting" title="Shared state from React Context">
-              Hi, {firstName}
+          <div className="nav__aside">
+            {/* Shared state: saved courses come from Context */}
+            <span
+              className="nav__saved"
+              title={`${savedCount} saved course${savedCount === 1 ? "" : "s"}`}
+            >
+              <BookmarkIcon size={16} filled={savedCount > 0} />
+              <span className="nav__saved-count">{savedCount}</span>
+              <span className="sr-only">saved courses</span>
             </span>
+
+            <span className="nav__greeting">Hi, {firstName}</span>
+
             <Link to="/contact" className="btn btn--primary nav__cta">
               Get Started
             </Link>

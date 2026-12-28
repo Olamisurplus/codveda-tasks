@@ -1,61 +1,82 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 /**
- * UserContext — the app's shared state.
+ * UserContext — SkillBridge's shared application state.
  *
- * It stores the visitor's display name. Every page and component can read it
- * with useUser(), and updating it (e.g. from the About page) instantly updates
- * the navbar and the home page too — which demonstrates that Context state
- * survives route changes.
+ * Holds two meaningful pieces of state:
+ *   1. the learner's display name
+ *   2. the courses they have bookmarked
  *
- * The name is mirrored into localStorage so it survives a page refresh.
+ * Both survive route changes because the provider sits above the router, and
+ * both are mirrored into localStorage so a refresh keeps them.
  */
 
-const STORAGE_KEY = "taskflow:user-name";
-const DEFAULT_NAME = "Ada";
+const NAME_KEY = "skillbridge:learner-name";
+const SAVED_KEY = "skillbridge:saved-courses";
+const DEFAULT_NAME = "Amara";
 
 const UserContext = createContext(null);
 
+/** Safe localStorage read (private mode can throw). */
+function readStored(key, fallback) {
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (raw === null) return fallback;
+    return key === SAVED_KEY ? JSON.parse(raw) : raw;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeStored(key, value) {
+  try {
+    window.localStorage.setItem(
+      key,
+      key === SAVED_KEY ? JSON.stringify(value) : value
+    );
+  } catch {
+    /* Storage unavailable — the app keeps working in memory */
+  }
+}
+
 export function UserProvider({ children }) {
-  const [name, setName] = useState(() => {
-    try {
-      return window.localStorage.getItem(STORAGE_KEY) || DEFAULT_NAME;
-    } catch {
-      return DEFAULT_NAME;
-    }
+  const [name, setName] = useState(() => readStored(NAME_KEY, DEFAULT_NAME));
+  const [savedCourses, setSavedCourses] = useState(() => {
+    const stored = readStored(SAVED_KEY, []);
+    return Array.isArray(stored) ? stored : [];
   });
 
-  /* Keep localStorage in sync whenever the name changes */
   useEffect(() => {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, name);
-    } catch {
-      /* Private mode or storage disabled — the app still works in memory */
-    }
+    writeStored(NAME_KEY, name);
   }, [name]);
 
-  /* useMemo stops consumers re-rendering unless something actually changed */
+  useEffect(() => {
+    writeStored(SAVED_KEY, savedCourses);
+  }, [savedCourses]);
+
   const value = useMemo(
     () => ({
       name,
       setName,
-      /* Convenience values used by several components */
       firstName: name.trim().split(" ")[0] || "friend",
-      initials: name
-        .trim()
-        .split(" ")
-        .filter(Boolean)
-        .slice(0, 2)
-        .map((word) => word[0].toUpperCase())
-        .join(""),
+      firstNameOrNull: name.trim() ? name.trim().split(" ")[0] : null,
+      savedCourses,
+      savedCount: savedCourses.length,
+      isSaved: (id) => savedCourses.includes(id),
+      toggleSaved: (id) =>
+        setSavedCourses((current) =>
+          current.includes(id)
+            ? current.filter((courseId) => courseId !== id)
+            : [...current, id]
+        ),
     }),
-    [name]
+    [name, savedCourses]
   );
 
   return <UserContext.Provider value={value}>{children}</UserContext.Provider>;
 }
 
-/** Small custom hook so components don't import the context object directly. */
+/** Custom hook so components do not import the context object directly. */
 export function useUser() {
   const context = useContext(UserContext);
 

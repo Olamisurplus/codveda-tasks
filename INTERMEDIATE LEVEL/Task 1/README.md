@@ -1,54 +1,115 @@
-# TaskFlow SPA — Intermediate Level, Task 1
+# SkillBridge — Intermediate Task 1
 
-A polished single-page application for **TaskFlow**, a productivity platform for
-students, freelancers and professionals.
+A modern online-learning single page application built for the **Codveda
+Technologies Frontend Internship — Intermediate Level, Task 1**.
 
-Built with **React 18 + Vite + React Router DOM + Context API**.
-Codveda Frontend Internship · Intermediate Level.
+SkillBridge helps people discover new skills, explore learning opportunities and
+grow their careers. This project turns that idea into a fully functional React
+SPA: real routing, real shared state, a validated form and a responsive,
+custom-designed interface.
+
+> **Deployed?** No. The app has not been published anywhere. The deployment
+> configs are included so it can be deployed in one step (see *Deployment*).
 
 ---
 
-## Run it
+## Stack
+
+| Concern | Choice |
+| --- | --- |
+| UI library | React 18 |
+| Build tool | Vite 6 |
+| Routing | React Router DOM 6 (`BrowserRouter`, `Routes`, `NavLink`) |
+| Shared state | React Context API (+ `localStorage` persistence) |
+| Language | JavaScript (JSX) |
+| Styling | Hand-written CSS3 — one stylesheet, token-driven |
+| Icons | Hand-written inline SVG components (no icon dependency) |
+
+Only three runtime dependencies: `react`, `react-dom`, `react-router-dom`.
+
+---
+
+## Run it locally
 
 ```bash
-cd "Task 1"
+cd "INTERMEDIATE LEVEL/Task 1"
 npm install
-npm run dev        # → http://localhost:5173
+npm run dev        # http://localhost:5173
 ```
 
-Production build:
+Other scripts:
 
 ```bash
-npm run build      # outputs to dist/
-npm run preview    # serves the built app on http://localhost:4173
+npm run build      # production build → dist/
+npm run preview    # serve the production build → http://localhost:4173
 ```
 
 ---
 
-## Structure
+## Routes
+
+| Path | Page | What it contains |
+| --- | --- | --- |
+| `/` | Home | Hero (“Build Skills. Unlock Your Potential.”), featured categories, popular courses, Why SkillBridge + stats, closing CTA |
+| `/about` | About | Introduction, mission & vision, why SkillBridge exists, learner benefits, saved-course summary |
+| `/contact` | Contact | Contact details, name/email/message form with validation, in-page success message |
+| `*` | NotFound | Custom 404 — “This lesson isn't on the curriculum” |
+
+Navigation uses `NavLink`, so moving between pages never triggers a browser
+reload, the active link is highlighted automatically, and the navbar stays
+visible on every route. `public/_redirects` (Netlify) and `vercel.json` (Vercel)
+make a direct refresh on `/about` or `/contact` work in production too.
+
+A `ScrollToTop` component resets the scroll position on route change, and each
+page is keyed by pathname so a short fade/rise transition plays on navigation.
+
+---
+
+## Shared state (Context API)
+
+`src/context/UserContext.jsx` holds the state that must survive navigation:
+
+- **Display name** — default `"Amara"`. The navbar greets `Hi, {name}` and the
+  hero + contact success message reuse it.
+- **Saved courses** — an array of course IDs. Any course card has a save button
+  that writes to Context; the navbar badge and the About page card both read the
+  same state, so a click on Home is instantly visible on About.
+
+Both values are persisted to `localStorage`
+(`skillbridge:learner-name`, `skillbridge:saved-courses`) inside `try/catch`
+helpers, so the state survives a refresh as well as a route change. The context
+value is memoised and `useUser()` throws a clear error if used outside the
+provider.
+
+---
+
+## Project structure
 
 ```
 Task 1/
-├── index.html               # Vite entry HTML
+├── index.html                  # Vite entry, fonts, favicon, meta
 ├── package.json
-├── vite.config.js
-├── vercel.json              # SPA rewrite for Vercel
+├── vite.config.js              # dev server, host/port, build output
+├── vercel.json                 # SPA rewrite for Vercel
 ├── public/
-│   └── _redirects           # SPA fallback for Netlify
+│   └── _redirects              # SPA fallback for Netlify
 └── src/
-    ├── main.jsx             # React root + BrowserRouter + UserProvider
-    ├── App.jsx              # routes, layout shell, page transitions
-    ├── index.css            # design tokens + all component styles
+    ├── main.jsx                # createRoot → BrowserRouter → UserProvider → App
+    ├── App.jsx                 # shell, skip link, routes, transitions, footer
+    ├── index.css               # design tokens + all styles (17 sections)
     ├── context/
-    │   └── UserContext.jsx  # shared profile state (+ localStorage)
-    ├── components/
-    │   ├── Navbar.jsx       # sticky nav, NavLink active states, mobile menu
+    │   └── UserContext.jsx     # shared name + saved courses
+    ├── data/
+    │   └── courses.js          # categories, courses, stats
+    ├── components/             # reusable pieces
+    │   ├── Navbar.jsx          # sticky nav, mobile drawer, saved badge
     │   ├── Footer.jsx
-    │   ├── Logo.jsx
-    │   ├── FeatureCard.jsx
+    │   ├── Logo.jsx            # bridge-arch mark, light/flat variants
+    │   ├── CourseCard.jsx      # colour-block thumb, rating, price, save toggle
+    │   ├── CategoryCard.jsx
     │   ├── SectionHeading.jsx
-    │   ├── DashboardPreview.jsx
-    │   └── ScrollToTop.jsx
+    │   ├── ScrollToTop.jsx
+    │   └── Icons.jsx           # inline SVG icon set
     └── pages/
         ├── Home.jsx
         ├── About.jsx
@@ -58,95 +119,68 @@ Task 1/
 
 ---
 
-## Pages
+## Design system
 
-### Home
-Hero with the headline **"Take Control of Your Time. Own Your Productivity."**,
-supporting copy that greets the user by name, *Get Started* (→ Contact) and
-*Learn More* (→ About) buttons, a decorative dashboard preview (stat tiles, task
-list, progress ring, weekly chart), four feature cards, a statistics band and a
-call-to-action panel.
+SkillBridge has its own identity — deliberately nothing like the TaskFlow
+projects in `BASIC LEVEL/` (which stay dark and green-free of this palette).
 
-### About
-Mission statement, a "Since launch" metric card, three audience cards
-(students, freelancers, small teams), a benefits checklist, and a **live
-shared-state demo**: type a display name, save it, and watch the navbar and Home
-page update.
+| Token | Value | Use |
+| --- | --- | --- |
+| `--navy` | `#101B35` | Headlines, navbar, dark panels |
+| `--blue` | `#3563E9` | Primary actions, accents, active links |
+| `--lavender` | `#EEF0FF` | Soft section tints, icon tiles |
+| `--white` | `#FFFFFF` | Cards, surfaces |
+| `--bg` | `#F7F8FC` | Page background |
 
-### Contact
-Validated form (name, email, message) with inline errors, focus/blur validation,
-`preventDefault()` submission, and a success confirmation without a reload. The
-name field is pre-filled from Context. Includes contact details and social links.
+Type is **Plus Jakarta Sans** for headings and **Inter** for body copy. Spacing,
+radii and shadows all come from CSS custom properties.
 
-### 404
-Custom Not Found page with recovery links, matched by a `path="*"` route.
+Responsiveness: breakpoints at 480 / 640 / 900 / 1200 px. The navbar collapses
+to a hamburger drawer (closes on route change, on `Escape` and when the viewport
+grows back to desktop), and every grid degrades to a single column on phones.
+All motion is wrapped in a `prefers-reduced-motion` block that disables it.
 
 ---
 
-## Routing
+## Contact form behaviour
 
-- `BrowserRouter` + `Routes` / `Route`
-- Navigation uses `NavLink`, so the current page gets an `.is-active` style and
-  `aria-current`
-- Every navigation is client-side — **no full page reloads**
-- `ScrollToTop` resets scroll on route change
-- Page transitions: the routed content is keyed by `location.pathname`, so a
-  short fade/slide replays on each change (disabled under `prefers-reduced-motion`)
-- Deep links work on refresh in dev and preview. For production, `public/_redirects`
-  (Netlify) and `vercel.json` (Vercel) rewrite all paths to `index.html`.
+Frontend-only, no backend and no fake submission network call.
 
----
-
-## State management
-
-`src/context/UserContext.jsx` exposes:
-
-| Value | Meaning |
-|---|---|
-| `name` | full display name |
-| `firstName` | first word, used in greetings |
-| `initials` | up to two initials |
-| `setName` | updater used by the About page |
-
-The provider lives above the router in `main.jsx`, so the value **survives route
-changes**. It is mirrored to `localStorage` (`taskflow:user-name`) so a refresh
-keeps the name. `useUser()` is a small custom hook that throws a clear error if a
-component is used outside the provider.
+- **Validation:** name ≥ 2 characters, valid email pattern, message ≥ 10
+  characters. Errors appear on blur and are re-checked live as you type; the
+  first invalid field is focused on submit.
+- **Success:** submitting a valid form calls `preventDefault()`, shows a
+  `role="status"` success message (“Thanks {name} — your message is on its
+  way...”), and clears the form — with no page reload.
+- The name field is prefilled from the Context display name.
 
 ---
 
-## Design
+## Verification
 
-| Token | Value |
-|---|---|
-| Background | `#0B1020` |
-| Card | `#151D33` |
-| Primary accent | `#8B5CF6` |
-| Secondary accent | `#38BDF8` |
-| Text | `#F8FAFC` |
-| Muted text | `#94A3B8` |
+Checked in a headless DOM (jsdom) run against the real component tree:
+**39 assertions passing, 0 console errors.**
 
-Inter typography, soft gradients, rounded cards, subtle shadows, hover and focus
-states, and a responsive layout (mobile-first breakpoints at 480 / 640 / 900 /
-1200px). No horizontal overflow; the dashboard preview scales instead of
-overflowing.
+Covered: exact hero headline, both CTAs, 6 categories, 6 course cards, stats,
+footer; save-a-course → navbar badge → navigation → About saved state; client
+side route changes with correct active link and no reload; About sections;
+contact prefill, three validation messages, `preventDefault`, success and form
+reset; 404 route; no React warnings/errors.
+
+`npm run build` also completes with no errors or warnings
+(≈ 197 kB JS / 22.7 kB CSS before gzip).
 
 ---
-
-## Testing performed
-
-- `npm install` and `npm run build` complete successfully
-- Headless-DOM test run: **33 assertions passed**, covering all routes,
-  client-side navigation, active nav state, Context updates surviving
-  navigation, contact-form validation and success, the 404 route, and zero React
-  console errors
-- Manual checks in the browser at mobile, tablet and desktop widths
 
 ## Deployment
 
-Not deployed. To publish:
+Configs are already in place, but **the site has not been deployed**:
 
-- **Netlify:** build command `npm run build`, publish directory `dist`
-  (`public/_redirects` is already included)
-- **Vercel:** framework preset Vite (build `npm run build`, output `dist`);
-  `vercel.json` provides the SPA rewrite so `/about` works on refresh
+- **Netlify** — `public/_redirects` contains `/* /index.html 200`.
+  Build command `npm run build`, publish directory `dist`.
+- **Vercel** — `vercel.json` rewrites every path to `/index.html`;
+  framework preset *Vite*.
+- **GitHub Pages / other** — needs an equivalent SPA fallback to `index.html`.
+
+To deploy on Netlify: drag the `dist/` folder onto the Netlify dashboard, or run
+`npx netlify deploy --prod --dir dist` and select the project.

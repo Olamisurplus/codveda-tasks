@@ -2,11 +2,11 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 /**
- * Vite configuration for the TaskFlow SPA.
+ * SkillBridge — Vite configuration.
  *
- * `allowedHosts: true` lets the dev/preview server answer requests coming
- * through a proxy hostname (useful for online sandboxes). Remove it if you
- * only ever open the app on localhost.
+ * `allowedHosts: true` lets the dev/preview server answer requests that arrive
+ * through a proxy hostname (online sandboxes, tunnels). Remove it if you only
+ * open the app on localhost.
  */
 export default defineConfig({
   plugins: [react()],
@@ -24,6 +24,5 @@ export default defineConfig({
   },
   build: {
     outDir: "dist",
-    sourcemap: false,
   },
 });

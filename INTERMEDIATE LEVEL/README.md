@@ -3,29 +3,58 @@
 Codveda Frontend Internship — Intermediate Level tasks.
 
 ```
-Intermediate Level/
-└── Task 1/          # TaskFlow SPA (React + Vite + React Router + Context)
+INTERMEDIATE LEVEL/
+├── Task 1/          # SkillBridge — online learning SPA (React + Vite + Router + Context)
+├── Task 2/          # not built yet
+└── Task 3/          # not built yet
 ```
 
-## Task 1 — Single Page Application
+Only Task 1 is built. Task 2 and Task 3 are intentionally left empty until they
+are assigned.
 
-A React single-page application for TaskFlow with three routed pages (Home,
-About, Contact), a custom 404, shared state via the Context API, and a validated
-contact form.
+## Task 1 — SkillBridge (Single Page Application)
 
-**Stack:** React 18 · Vite · React Router DOM · Context API · Lucide icons · CSS3
+A complete React SPA for **SkillBridge**, an online-learning platform for people
+who want to pick up new skills and move their careers forward.
+
+**Stack:** React 18 · Vite 6 · React Router DOM 6 · Context API · JSX · CSS3
+(no UI framework, no icon library — the icons are hand-written SVG components)
+
+**Routes:** `/` Home · `/about` About · `/contact` Contact · `*` custom 404
+
+**Highlights**
+
+- Hero headline “Build Skills. Unlock Your Potential.” with **Get Started** and
+  **Explore Courses** actions
+- Featured learning categories and colourful popular-course cards with ratings,
+  duration, level and price
+- “Why SkillBridge” section with platform stats, and a closing call to action
+- About page covering the introduction, mission, vision, why the platform exists
+  and the benefits of learning with SkillBridge
+- Contact page with contact details and a validated name/email/message form that
+  shows a success message without reloading
+- **Context API shared state:** saving a course on Home updates the navbar badge
+  immediately and is summarised on the About page; the learner's display name
+  flows into the navbar greeting, hero and contact success message. Both are
+  persisted to `localStorage`
+- Client-side navigation only — no full page reloads — plus a custom 404 and
+  scroll restoration on route change
+- Responsive from phone to desktop, with smooth hovers, page transitions and a
+  `prefers-reduced-motion` fallback
 
 **Files**
 
-- `Task 1/index.html` — Vite entry HTML
+- `Task 1/index.html` — Vite entry (title, meta, fonts, favicon)
 - `Task 1/package.json`, `Task 1/vite.config.js`
-- `Task 1/src/main.jsx` — React root, BrowserRouter, UserProvider
-- `Task 1/src/App.jsx` — route table, layout shell, page transitions
-- `Task 1/src/pages/` — Home, About, Contact, NotFound
-- `Task 1/src/components/` — Navbar, Footer, Logo, FeatureCard, SectionHeading,
-  DashboardPreview, ScrollToTop
-- `Task 1/src/context/UserContext.jsx` — shared profile state
+- `Task 1/src/main.jsx` — React root, `BrowserRouter`, `UserProvider`
+- `Task 1/src/App.jsx` — layout shell, route table, page transitions
+- `Task 1/src/pages/` — `Home.jsx`, `About.jsx`, `Contact.jsx`, `NotFound.jsx`
+- `Task 1/src/components/` — `Navbar`, `Footer`, `Logo`, `CourseCard`,
+  `CategoryCard`, `SectionHeading`, `ScrollToTop`, `Icons`
+- `Task 1/src/context/UserContext.jsx` — shared name + saved courses
+- `Task 1/src/data/courses.js` — categories, courses, stats
 - `Task 1/src/index.css` — design tokens and all styles
+- `Task 1/public/_redirects`, `Task 1/vercel.json` — SPA redirects for Netlify / Vercel
 - `Task 1/README.md` — full project documentation
 
 **Run it**
@@ -39,4 +68,5 @@ npm run preview    # serve the build on http://localhost:4173
 ```
 
 **Deployment:** `public/_redirects` (Netlify) and `vercel.json` (Vercel) are
-included so client-side routes survive a refresh. The app has not been deployed.
+included so client-side routes survive a refresh. `npm run build` succeeds.
+The app has **not** been deployed.

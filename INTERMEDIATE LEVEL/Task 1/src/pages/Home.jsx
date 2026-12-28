@@ -1,45 +1,25 @@
 import { Link } from "react-router-dom";
-import {
-  ArrowRight,
-  CalendarClock,
-  LineChart,
-  ListChecks,
-  Timer,
-} from "lucide-react";
 
-import DashboardPreview from "../components/DashboardPreview.jsx";
-import FeatureCard from "../components/FeatureCard.jsx";
 import SectionHeading from "../components/SectionHeading.jsx";
+import CategoryCard from "../components/CategoryCard.jsx";
+import CourseCard from "../components/CourseCard.jsx";
+import { CheckIcon, StarIcon } from "../components/Icons.jsx";
+import { categories, courses, stats } from "../data/courses.js";
 import { useUser } from "../context/UserContext.jsx";
 
-const FEATURES = [
+const REASONS = [
   {
-    icon: <ListChecks size={22} />,
-    title: "Smart task management",
-    text: "Capture tasks in seconds and let TaskFlow suggest what to tackle first based on priority and effort.",
+    title: "Learn by building",
+    text: "Every module ends with a real project, so your portfolio grows while you study.",
   },
   {
-    icon: <CalendarClock size={22} />,
-    title: "Deadline tracking",
-    text: "Gentle reminders that arrive before things are overdue — with every due date in one timeline.",
+    title: "Mentors who reply",
+    text: "Ask questions in the lesson thread and get an answer from a working professional.",
   },
   {
-    icon: <LineChart size={22} />,
-    title: "Progress insights",
-    text: "Weekly reports show how much you actually shipped, and where your hours went.",
+    title: "Learn at your pace",
+    text: "Lifetime access, downloadable notes and offline-friendly lessons that fit around work.",
   },
-  {
-    icon: <Timer size={22} />,
-    title: "Focus sessions",
-    text: "Start a distraction-free block with one click and protect the hours that matter most.",
-  },
-];
-
-const STATS = [
-  { value: "12k+", label: "Active users" },
-  { value: "1.4M", label: "Tasks completed" },
-  { value: "4.9/5", label: "Average rating" },
-  { value: "99.9%", label: "Uptime" },
 ];
 
 export default function Home() {
@@ -49,96 +29,193 @@ export default function Home() {
     <>
       {/* ============================== HERO ============================== */}
       <section className="hero">
-        <div className="hero__glow" aria-hidden="true" />
-
         <div className="container hero__inner">
           <div className="hero__copy">
-            <p className="badge">
-              <span className="badge__dot" aria-hidden="true" />
-              TaskFlow 2.0 is here
-            </p>
+            <p className="eyebrow">Online learning, built for real life</p>
 
             <h1 className="hero__title">
-              Take Control of Your Time.{" "}
-              <span className="text-gradient">Own Your Productivity.</span>
+              Build Skills. <span className="hero__title-accent">Unlock Your Potential.</span>
             </h1>
 
             <p className="hero__text">
-              Welcome back, {firstName}. TaskFlow brings your tasks, deadlines and
-              progress into one calm workspace — so you can plan a realistic week
-              in minutes and actually finish it.
+              {firstName}, SkillBridge helps you discover the skills that matter,
+              learn from working professionals and grow your career — without
+              quitting your job or your studies.
             </p>
 
             <div className="hero__actions">
               <Link to="/contact" className="btn btn--primary btn--lg">
                 Get Started
-                <ArrowRight size={18} aria-hidden="true" />
               </Link>
-              <Link to="/about" className="btn btn--ghost btn--lg">
-                Learn More
-              </Link>
+              <a href="#courses" className="btn btn--ghost btn--lg">
+                Explore Courses
+              </a>
             </div>
 
-            <ul className="hero__proof">
-              <li>Free to start</li>
-              <li>No credit card</li>
-              <li>Works on every device</li>
-            </ul>
+            <div className="hero__proof">
+              <ul className="hero__avatars" aria-hidden="true">
+                <li>AK</li>
+                <li>NJ</li>
+                <li>TO</li>
+                <li>+</li>
+              </ul>
+              <p>
+                <strong>48,000+</strong> learners already building with SkillBridge
+                <span className="hero__stars" aria-hidden="true">
+                  <StarIcon size={14} />
+                  <StarIcon size={14} />
+                  <StarIcon size={14} />
+                  <StarIcon size={14} />
+                  <StarIcon size={14} />
+                </span>
+              </p>
+            </div>
           </div>
 
-          <div className="hero__visual">
-            <DashboardPreview />
+          {/* Decorative learning-path preview */}
+          <div className="hero__visual" aria-hidden="true">
+            <div className="learn-card">
+              <div className="learn-card__top">
+                <span className="learn-card__badge">In progress</span>
+                <span className="learn-card__time">Week 4 of 8</span>
+              </div>
+
+              <h2 className="learn-card__title">UI/UX Design Foundations</h2>
+
+              <div className="learn-card__mentor">
+                <span className="learn-card__avatar">AO</span>
+                <div>
+                  <p className="learn-card__mentor-name">Ada Obi</p>
+                  <p className="learn-card__mentor-role">Senior Product Designer</p>
+                </div>
+              </div>
+
+              <div className="learn-card__progress">
+                <div className="learn-card__bar">
+                  <span style={{ width: "64%" }} />
+                </div>
+                <p className="learn-card__caption">64% complete · 12 lessons left</p>
+              </div>
+
+              <ul className="learn-card__next">
+                <li>
+                  <span className="learn-card__dot learn-card__dot--done">
+                    <CheckIcon size={12} />
+                  </span>
+                  Design research basics
+                </li>
+                <li>
+                  <span className="learn-card__dot" />
+                  Wireframes &amp; user flows
+                </li>
+              </ul>
+            </div>
+
+            <div className="float-chip float-chip--top">
+              <StarIcon size={15} />
+              Certificate included
+            </div>
+
+            <div className="float-chip float-chip--bottom">
+              <span className="float-chip__value">+38%</span>
+              salary growth reported
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ============================ FEATURES ============================ */}
-      <section className="section" id="features">
+      {/* =========================== CATEGORIES =========================== */}
+      <section className="section">
         <div className="container">
           <SectionHeading
-            eyebrow="Features"
-            title="Everything you need to stay on top of your day"
-            text="Four focused tools that replace scattered notes, missed deadlines and that nagging feeling you forgot something."
+            eyebrow="Featured categories"
+            title="Find the skill you actually need"
+            text="Six focused learning tracks, each with a clear path from first lesson to job-ready project."
           />
 
-          <ul className="features">
-            {FEATURES.map((feature) => (
-              <FeatureCard
-                key={feature.title}
-                icon={feature.icon}
-                title={feature.title}
-                text={feature.text}
-              />
+          <ul className="categories">
+            {categories.map((category) => (
+              <CategoryCard key={category.id} category={category} />
             ))}
           </ul>
         </div>
       </section>
 
-      {/* ============================= STATS ============================== */}
-      <section className="stats" aria-label="TaskFlow by the numbers">
-        <div className="container stats__grid">
-          {STATS.map((stat) => (
-            <div className="stat" key={stat.label}>
-              <p className="stat__value">{stat.value}</p>
-              <p className="stat__label">{stat.label}</p>
-            </div>
-          ))}
+      {/* ============================ COURSES ============================= */}
+      <section className="section section--tint" id="courses">
+        <div className="container">
+          <SectionHeading
+            eyebrow="Popular courses"
+            title="Courses learners keep finishing"
+            text="Practical, project-based and taught by people who do the work every day."
+          />
+
+          <ul className="courses">
+            {courses.map((course) => (
+              <CourseCard key={course.id} course={course} />
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* =========================== WHY CHOOSE =========================== */}
+      <section className="section">
+        <div className="container why">
+          <div className="why__copy">
+            <SectionHeading
+              eyebrow="Why SkillBridge"
+              title="A bridge between where you are and where you're going"
+              text="No subscriptions to nowhere, no 40-hour videos you never finish. Just structured paths, honest feedback and proof of what you can do."
+              align="left"
+            />
+
+            <ul className="why__list">
+              {REASONS.map((reason) => (
+                <li key={reason.title}>
+                  <span className="why__icon" aria-hidden="true">
+                    <CheckIcon size={16} />
+                  </span>
+                  <div>
+                    <h3 className="why__title">{reason.title}</h3>
+                    <p className="why__text">{reason.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="why__stats" aria-label="SkillBridge by the numbers">
+            {stats.map((stat) => (
+              <div className="stat-card" key={stat.label}>
+                <p className="stat-card__value">{stat.value}</p>
+                <p className="stat-card__label">{stat.label}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* ============================== CTA =============================== */}
-      <section className="section section--cta">
-        <div className="container cta">
-          <h2 className="cta__title">
-            Your goals deserve more than good intentions.
-          </h2>
-          <p className="cta__text">
-            Create your workspace in under a minute and give your plans a place to
-            live.
-          </p>
-          <Link to="/contact" className="btn btn--primary btn--lg">
-            Start your journey
-          </Link>
+      <section className="section">
+        <div className="container">
+          <div className="cta">
+            <div>
+              <h2 className="cta__title">Your next skill is one decision away.</h2>
+              <p className="cta__text">
+                Create a free account, save the courses you like and start your
+                first lesson today.
+              </p>
+            </div>
+
+            <div className="cta__actions">
+              <Link to="/contact" className="btn btn--light btn--lg">
+                Get Started
+              </Link>
+              <Link to="/about" className="btn btn--outline-light btn--lg">
+                Learn about us
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
     </>

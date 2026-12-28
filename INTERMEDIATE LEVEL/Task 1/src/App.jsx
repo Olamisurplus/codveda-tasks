@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
@@ -10,10 +10,10 @@ import Contact from "./pages/Contact.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
 /**
- * App shell: a persistent navbar and footer wrap the routed page content.
+ * App shell.
  *
- * The page wrapper is keyed by the current pathname, so React remounts it on
- * every navigation — that is what triggers the small fade/slide transition
+ * The routed content is keyed by the current pathname, so React remounts it on
+ * every navigation — that is what replays the small fade/slide transition
  * defined in index.css (`.page` animation).
  */
 export default function App() {
@@ -28,7 +28,7 @@ export default function App() {
       <ScrollToTop />
       <Navbar />
 
-      <main className="main" id="main">
+      <main id="main" className="main">
         <div className="page" key={location.pathname}>
           <Routes location={location}>
             <Route path="/" element={<Home />} />

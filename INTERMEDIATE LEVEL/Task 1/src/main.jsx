@@ -7,10 +7,10 @@ import { UserProvider } from "./context/UserContext.jsx";
 import "./index.css";
 
 /**
- * Application entry point.
+ * SkillBridge entry point.
  *
- * BrowserRouter  → enables client-side routing (no full page reloads)
- * UserProvider   → makes shared profile state available to every page
+ * BrowserRouter → client-side routing (no full page reloads)
+ * UserProvider  → shared learner state for every route
  */
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

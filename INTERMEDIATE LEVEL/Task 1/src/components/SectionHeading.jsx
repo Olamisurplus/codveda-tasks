@@ -1,13 +1,13 @@
 /**
- * Shared section heading: small eyebrow, title and optional description.
- * Keeps typography consistent across the Home and About pages.
+ * Shared section heading (eyebrow + title + optional description).
+ * `align` accepts "center" (default) or "left".
  */
 export default function SectionHeading({ eyebrow, title, text, align = "center" }) {
   return (
-    <header className={`section__head section__head--${align}`}>
+    <header className={`section-head section-head--${align}`}>
       {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
-      <h2 className="section__title">{title}</h2>
-      {text ? <p className="section__text">{text}</p> : null}
+      <h2 className="section-title">{title}</h2>
+      {text ? <p className="section-text">{text}</p> : null}
     </header>
   );
 }
