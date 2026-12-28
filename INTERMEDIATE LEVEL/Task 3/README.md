@@ -96,7 +96,31 @@ Then component-level variables do the rest:
 Type is **Inter** (Google Fonts, with a system fallback stack), eight-weight
 scale capped at 700/800 for headings.
 
-## 4. Feature checklist
+## 4. Light and dark theme
+
+The dashboard ships with both themes and a toggle in the navigation.
+
+- **Bootstrap 5.3 colour modes** — the toggle sets `data-bs-theme="light|dark"`
+  on `<html>`, so Bootstrap's own components (form-select arrow, close buttons,
+  dropdowns, modal, list group) switch correctly with no per-component patching
+- **Brand tokens** — `src/index.css` §17 overrides the SkillBridge variables for
+  dark mode (`--sb-bg`, `--sb-surface`, `--sb-heading`, `--sb-copy`, `--sb-muted`,
+  `--sb-line`, shadows) plus ~25 targeted rules for surfaces Bootstrap themes on
+  its own (navbar glass, chips, tinted icon tiles, outline buttons, progress
+  track, alerts, backdrop, footer). Components only ever reference tokens, so
+  there is no "dark mode missed a card" bug
+- **Persistence** — the choice is stored in `localStorage` under
+  `skillbridge:theme` (the same key Task 1 uses, so the SkillBridge theme follows
+  you between the projects)
+- **First visit** — `prefers-color-scheme` is respected, and an inline script in
+  `index.html` applies the theme **before first paint**, so there is no flash of
+  the wrong theme
+- **Toggle** — a real `<button>` in the navbar with `aria-pressed`,
+  a screen-reader label ("Switch to dark theme" / "Switch to light theme"), a sun
+  or moon icon, and an icon-only mode below 576px. Focus ring comes from the
+  global `:focus-visible` rule
+
+## 5. Feature checklist
 
 - **Welcome section** — “Welcome back, Learner!”, motivational copy, a weekly-goal
   panel with a Bootstrap progress bar, and two buttons (Explore courses /
@@ -118,12 +142,14 @@ scale capped at 700/800 for headings.
   action; closes on Escape, backdrop click or the close button, and returns focus
   to the button that opened it
 - **Footer** — brand block, three link columns, social icons, copyright
+- **Light and dark theme** — toggle in the navbar, remembered between visits
+  (details in §5)
 
 All content comes from `src/data/courses.js` (13 courses, 6 categories). It is
 **sample data for a front-end demo**, which is why the UI labels the statistics
 as such.
 
-## 5. Structure
+## 6. Structure
 
 ```
 Task 3/
@@ -133,8 +159,10 @@ Task 3/
 └── src/
     ├── main.jsx             Bootstrap CSS → icons → brand CSS → App
     ├── App.jsx              page composition, filters, modal state, notices
-    ├── index.css            brand tokens + Bootstrap overrides (16 sections)
+    ├── index.css            brand tokens + Bootstrap overrides (17 sections,
+    │                        incl. §17 dark theme)
     ├── data/courses.js      courses, categories, learner, statistics
+    ├── hooks/useTheme.js    light/dark state, localStorage, prefers-color-scheme
     └── components/
         ├── Navbar.jsx       brand, links, collapse, avatar dropdown
         ├── WelcomeBanner.jsx
@@ -152,7 +180,7 @@ Task 3/
         └── Footer.jsx
 ```
 
-## 6. Responsive behaviour
+## 7. Responsive behaviour
 
 | Width | What changes |
 | --- | --- |
@@ -162,7 +190,7 @@ Task 3/
 | < 768px | course actions stretch, enrolled rows stack their progress bar, hero buttons go full width |
 | < 576px | stats 2-up with smaller figures, category grid 1-up, shorter artwork, 2-column hero figures |
 
-## 7. Accessibility
+## 8. Accessibility
 
 - Landmarks: `nav`, `main`, `footer`, plus a “Skip to dashboard content” link
 - Every input has a real `<label>` (`course-search`, `level-filter`) and search
@@ -173,17 +201,21 @@ Task 3/
   course-specific label
 - The modal uses `role="dialog"`, `aria-modal`, `aria-labelledby`, closes on
   Escape, locks background scroll and restores focus to its trigger
+- The theme toggle exposes `aria-pressed`, an accessible label and a `title`, and
+  both themes keep the same contrast ratios (dark surfaces `#0A1120` / `#131E33`
+  with `#E6ECFA` text)
 - Notices use `role="status"`; decorative icons are `aria-hidden`, while artwork
   and avatars are labelled with `role="img"` + `aria-label` (there are no raster
   images to break, so no missing `alt` attributes)
 - Visible focus ring on every interactive element (`:focus-visible`), contrast
   checked against the palette, and a `prefers-reduced-motion` block
 
-## 8. Verification
+## 9. Verification
 
 - `npm run build` — succeeds (178 kB JS / 335 kB CSS, ~50 kB gzip CSS including
   Bootstrap and the icon font)
-- **86 assertions** in a headless DOM (jsdom): navbar collapse and active states,
+- **110 assertions** in a headless DOM (jsdom) — **86** for the dashboard and
+  **24** for theming: navbar collapse and active states,
   avatar dropdown, exact greeting, four statistic cards, six progress cards with
   matching `aria-valuenow` values, enrolled list, search (including
   case-insensitive and instructor matches), category + level + search
@@ -195,12 +227,13 @@ Task 3/
 - Dev server on `:5175` serves the app, Bootstrap CSS, Bootstrap Icons and the
   modules without transform errors
 
-## 9. Notes and limits
+## 10. Notes and limits
 
 - Sample content only — no authentication, no persistence, no API. Progress and
   statistics are illustrative figures, labelled as demo data in the UI.
 - Buttons that would open a player or a settings screen are intentionally inert
   (profile menu items are disabled) rather than pretending to work.
+- The theme is a client-side preference only; there is no server-side theming.
 - SkillBridge shares the identity of Tasks 1 and 2 (same palette, Inter Tight /
   Outfit typography family in spirit, bridge mark) but this project is
   self-contained: it imports nothing from the other tasks.

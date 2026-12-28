@@ -8,7 +8,8 @@
       name="description"
       content="SkillBridge Learning Dashboard: track your progress, continue enrolled courses and explore new skills in web development, design, data, marketing, security and mobile."
     />
-    <meta name="theme-color" content="#101B35" />
+    <meta name="theme-color" content="#101B35" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0A1120" media="(prefers-color-scheme: dark)" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%233563E9'/%3E%3Cpath d='M6 21h20M9 21v-5a7 7 0 0 1 14 0v5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E"
@@ -21,6 +22,22 @@
     />
   </head>
   <body>
+    <script>
+      /* Apply the saved theme before first paint so there is no flash. */
+      (function () {
+        try {
+          var stored = localStorage.getItem("skillbridge:theme");
+          var dark = stored
+            ? stored === "dark"
+            : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme = dark ? "dark" : "light";
+          document.documentElement.setAttribute("data-bs-theme", theme);
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (error) {
+          /* storage unavailable — the React effect sets the attribute instead */
+        }
+      })();
+    </script>
     <div id="root"></div>
     <noscript>
       <p style="font-family: system-ui; padding: 2rem; text-align: center">
