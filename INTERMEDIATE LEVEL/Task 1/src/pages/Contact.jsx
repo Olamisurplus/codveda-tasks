@@ -1,286 +1,271 @@
 import { useRef, useState } from "react";
 
-import {
-  ArrowRightIcon,
-  CheckIcon,
-  ClockIcon,
-  MailIcon,
-  PhoneIcon,
-  PinIcon,
-} from "../components/Icons.jsx";
-import { faqs } from "../data/content.js";
-import { usePlatform } from "../context/PlatformContext.jsx";
+import { Arrow, Clock, Mail, Phone, Pin, Tick } from "../components/Icons.jsx";
+import { questions } from "../data/catalog.js";
+import { useSession } from "../context/SessionContext.jsx";
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
 
-const COPY = {
-  name: {
-    empty: "Please enter your name.",
-    short: "Your name needs at least two characters.",
-  },
-  email: {
-    empty: "Please enter your email address.",
-    bad: "Enter a valid email address, like you@example.com.",
-  },
-  message: {
-    empty: "Please tell us how we can help.",
-    short: "A little more detail helps — ten characters or more.",
-  },
+const ERROR = {
+  nameEmpty: "Please enter your name.",
+  nameShort: "Your name must be at least 2 characters.",
+  emailEmpty: "Please enter your email address.",
+  emailBad: "Enter a valid email address, like you@example.com.",
+  messageEmpty: "Please tell us how we can help.",
+  messageShort: "Your message must be at least 10 characters.",
 };
 
-function validate(values) {
+function check(values) {
   const errors = {};
   const name = values.name.trim();
   const email = values.email.trim();
   const message = values.message.trim();
 
-  if (!name) errors.name = COPY.name.empty;
-  else if (name.length < 2) errors.name = COPY.name.short;
+  if (!name) errors.name = ERROR.nameEmpty;
+  else if (name.length < 2) errors.name = ERROR.nameShort;
 
-  if (!email) errors.email = COPY.email.empty;
-  else if (!EMAIL_RE.test(email)) errors.email = COPY.email.bad;
+  if (!email) errors.email = ERROR.emailEmpty;
+  else if (!EMAIL.test(email)) errors.email = ERROR.emailBad;
 
-  if (!message) errors.message = COPY.message.empty;
-  else if (message.length < 10) errors.message = COPY.message.short;
+  if (!message) errors.message = ERROR.messageEmpty;
+  else if (message.length < 10) errors.message = ERROR.messageShort;
 
   return errors;
 }
 
 export default function Contact() {
-  const { firstName, learner } = usePlatform();
-  const refs = { name: useRef(null), email: useRef(null), message: useRef(null) };
+  const { firstName, learner } = useSession();
+  const field = { name: useRef(null), email: useRef(null), message: useRef(null) };
 
   const [values, setValues] = useState({ name: learner || "", email: "", message: "" });
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
-  const [sent, setSent] = useState(false);
+  const [done, setDone] = useState(false);
 
-  const handleChange = (field) => (event) => {
-    const next = { ...values, [field]: event.target.value };
+  const change = (key) => (event) => {
+    const next = { ...values, [key]: event.target.value };
     setValues(next);
-    if (touched[field]) {
-      const nextErrors = validate(next);
-      setErrors((current) => ({ ...current, [field]: nextErrors[field] }));
+    if (touched[key]) {
+      const nextErrors = check(next);
+      setErrors((current) => ({ ...current, [key]: nextErrors[key] }));
     }
   };
 
-  const handleBlur = (field) => () => {
-    setTouched((current) => ({ ...current, [field]: true }));
-    const nextErrors = validate(values);
-    setErrors((current) => ({ ...current, [field]: nextErrors[field] }));
+  const blur = (key) => () => {
+    setTouched((current) => ({ ...current, [key]: true }));
+    const nextErrors = check(values);
+    setErrors((current) => ({ ...current, [key]: nextErrors[key] }));
   };
 
-  const handleSubmit = (event) => {
+  const submit = (event) => {
     event.preventDefault();
-    const nextErrors = validate(values);
-
+    const nextErrors = check(values);
     setErrors(nextErrors);
     setTouched({ name: true, email: true, message: true });
 
-    const invalid = ["name", "email", "message"].find((field) => nextErrors[field]);
-    if (invalid) {
-      refs[invalid].current?.focus();
+    const first = ["name", "email", "message"].find((key) => nextErrors[key]);
+    if (first) {
+      field[first].current?.focus();
       return;
     }
 
-    setSent(true);
+    setDone(true);
   };
 
-  const reset = () => {
+  const restart = () => {
     setValues({ name: "", email: "", message: "" });
     setErrors({});
     setTouched({});
-    setSent(false);
+    setDone(false);
   };
 
   return (
     <>
-      <section className="page-head">
-        <div className="wrap page-head__inner">
-          <p className="pill">Contact</p>
-          <h1 className="page-head__title">
-            Tell us where you want to be <span className="accent">in a year.</span>
+      <section className="pageIntro">
+        <div className="shell pageIntro__inner">
+          <p className="tag">Contact</p>
+          <h1 className="pageIntro__title">
+            Tell us where you want to be{" "}
+            <span className="pageIntro__accent">in a year.</span>
           </h1>
-          <p className="page-head__text">
-            A real advisor reads every message, usually within two working days.
-            Ask about the right track, cohort dates, team invoicing — anything.
+          <p className="pageIntro__text">
+            An advisor reads every message — usually within two working days. Ask
+            about the right track, cohort dates, employer invoicing, anything.
           </p>
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap contact">
-          {/* --------------------------------------------------- form */}
-          <div className="panel">
-            {sent ? (
-              <div className="receipt" role="status">
-                <span className="receipt__icon" aria-hidden="true">
-                  <CheckIcon size={24} />
+      <section className="band">
+        <div className="shell contact">
+          {/* ---------------------------------------------------- form */}
+          <div className="formCard">
+            {done ? (
+              <div className="success" role="status">
+                <span className="success__icon" aria-hidden="true">
+                  <Tick size={24} />
                 </span>
-                <h2 className="receipt__title">Thanks {firstName} — message sent.</h2>
-                <p className="receipt__text">
-                  Your message is on its way to an advisor. You will hear back
-                  within two working days, and your saved courses are still
-                  waiting on the home page.
+                <h2 className="success__title">Thanks {firstName} — your message is in.</h2>
+                <p className="success__text">
+                  We will reply within two working days. Your saved courses are
+                  still on the home page whenever you want to pick one up.
                 </p>
-                <button type="button" className="button button--outline-dark" onClick={reset}>
+                <button type="button" className="btn btn--outline" onClick={restart}>
                   Send another message
                 </button>
               </div>
             ) : (
-              <form className="form" onSubmit={handleSubmit} noValidate>
-                <h2 className="form__title">Send a message</h2>
-                <p className="form__text">
-                  All three fields are required. This demo does not send data
-                  anywhere — validation happens in the browser.
+              <form className="form" onSubmit={submit} noValidate>
+                <h2 className="form__title">Send us a message</h2>
+                <p className="form__note">
+                  All fields required. This is a front-end demo — nothing is sent
+                  or stored anywhere.
                 </p>
 
-                <div className="field">
-                  <label className="field__label" htmlFor="name">
+                <div className="group">
+                  <label className="group__label" htmlFor="name">
                     Name
                   </label>
                   <input
                     id="name"
                     name="name"
-                    ref={refs.name}
+                    ref={field.name}
                     type="text"
                     autoComplete="name"
-                    className={`field__control${errors.name ? " field__control--bad" : ""}`}
+                    className={`group__input${errors.name ? " group__input--bad" : ""}`}
                     value={values.name}
-                    onChange={handleChange("name")}
-                    onBlur={handleBlur("name")}
+                    onChange={change("name")}
+                    onBlur={blur("name")}
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? "name-error" : undefined}
                     placeholder="Amara Okonkwo"
                   />
                   {errors.name ? (
-                    <p className="field__error" id="name-error">
+                    <p className="group__error" id="name-error">
                       {errors.name}
                     </p>
                   ) : null}
                 </div>
 
-                <div className="field">
-                  <label className="field__label" htmlFor="email">
+                <div className="group">
+                  <label className="group__label" htmlFor="email">
                     Email
                   </label>
                   <input
                     id="email"
                     name="email"
-                    ref={refs.email}
+                    ref={field.email}
                     type="email"
                     autoComplete="email"
-                    className={`field__control${errors.email ? " field__control--bad" : ""}`}
+                    className={`group__input${errors.email ? " group__input--bad" : ""}`}
                     value={values.email}
-                    onChange={handleChange("email")}
-                    onBlur={handleBlur("email")}
+                    onChange={change("email")}
+                    onBlur={blur("email")}
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? "email-error" : undefined}
                     placeholder="you@example.com"
                   />
                   {errors.email ? (
-                    <p className="field__error" id="email-error">
+                    <p className="group__error" id="email-error">
                       {errors.email}
                     </p>
                   ) : null}
                 </div>
 
-                <div className="field">
-                  <label className="field__label" htmlFor="message">
+                <div className="group">
+                  <label className="group__label" htmlFor="message">
                     Message
                   </label>
                   <textarea
                     id="message"
                     name="message"
-                    ref={refs.message}
+                    ref={field.message}
                     rows={5}
-                    className={`field__control field__control--area${
-                      errors.message ? " field__control--bad" : ""
+                    className={`group__input group__input--area${
+                      errors.message ? " group__input--bad" : ""
                     }`}
                     value={values.message}
-                    onChange={handleChange("message")}
-                    onBlur={handleBlur("message")}
+                    onChange={change("message")}
+                    onBlur={blur("message")}
                     aria-invalid={Boolean(errors.message)}
                     aria-describedby={errors.message ? "message-error" : undefined}
                     placeholder="I am a project coordinator who wants to move into product design…"
                   />
                   {errors.message ? (
-                    <p className="field__error" id="message-error">
+                    <p className="group__error" id="message-error">
                       {errors.message}
                     </p>
                   ) : null}
                 </div>
 
-                <button className="button button--primary button--wide" type="submit">
+                <button className="btn btn--primary btn--block" type="submit">
                   Send message
-                  <ArrowRightIcon size={17} />
+                  <Arrow size={17} />
                 </button>
               </form>
             )}
           </div>
 
-          {/* -------------------------------------------------- aside */}
-          <aside className="contact__side">
-            <section className="contact-card">
-              <h2 className="contact-card__title">Talk to us directly</h2>
-
-              <ul className="contact-list">
+          {/* --------------------------------------------------- aside */}
+          <aside className="contact__aside">
+            <div className="info">
+              <h2 className="info__title">Reach us directly</h2>
+              <ul className="info__list">
                 <li>
-                  <span className="contact-list__icon" aria-hidden="true">
-                    <MailIcon size={17} />
+                  <span className="info__icon" aria-hidden="true">
+                    <Mail size={17} />
                   </span>
                   <span>
-                    <span className="contact-list__label">Email</span>
-                    <a className="contact-list__value" href="mailto:hello@skillbridge.app">
+                    <span className="info__label">Email</span>
+                    <a className="info__value" href="mailto:hello@skillbridge.app">
                       hello@skillbridge.app
                     </a>
                   </span>
                 </li>
                 <li>
-                  <span className="contact-list__icon" aria-hidden="true">
-                    <PhoneIcon size={17} />
+                  <span className="info__icon" aria-hidden="true">
+                    <Phone size={17} />
                   </span>
                   <span>
-                    <span className="contact-list__label">Phone</span>
-                    <a className="contact-list__value" href="tel:+2348000000000">
+                    <span className="info__label">Phone</span>
+                    <a className="info__value" href="tel:+2348000000000">
                       +234 800 000 0000
                     </a>
                   </span>
                 </li>
                 <li>
-                  <span className="contact-list__icon" aria-hidden="true">
-                    <PinIcon size={17} />
+                  <span className="info__icon" aria-hidden="true">
+                    <Pin size={17} />
                   </span>
                   <span>
-                    <span className="contact-list__label">Studio</span>
-                    <span className="contact-list__value">
+                    <span className="info__label">Studio</span>
+                    <span className="info__value">
                       14 Adeola Odeku St, Victoria Island, Lagos
                     </span>
                   </span>
                 </li>
                 <li>
-                  <span className="contact-list__icon" aria-hidden="true">
-                    <ClockIcon size={17} />
+                  <span className="info__icon" aria-hidden="true">
+                    <Clock size={17} />
                   </span>
                   <span>
-                    <span className="contact-list__label">Hours</span>
-                    <span className="contact-list__value">Mon–Fri · 09:00–17:00 WAT</span>
+                    <span className="info__label">Hours</span>
+                    <span className="info__value">Mon–Fri · 09:00–17:00 WAT</span>
                   </span>
                 </li>
               </ul>
-            </section>
+            </div>
 
-            <section className="panel panel--flat">
-              <h2 className="side-title">Quick answers</h2>
-              <dl className="faq">
-                {faqs.map((item) => (
-                  <div className="faq__item" key={item.q}>
-                    <dt className="faq__q">{item.q}</dt>
-                    <dd className="faq__a">{item.a}</dd>
+            <div className="faqCard">
+              <h2 className="faqCard__title">Quick answers</h2>
+              <dl className="qa">
+                {questions.map((item) => (
+                  <div className="qa__item" key={item.q}>
+                    <dt className="qa__q">{item.q}</dt>
+                    <dd className="qa__a">{item.a}</dd>
                   </div>
                 ))}
               </dl>
-            </section>
+            </div>
           </aside>
         </div>
       </section>

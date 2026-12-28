@@ -3,15 +3,15 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 
 import App from "./App.jsx";
-import { PlatformProvider } from "./context/PlatformContext.jsx";
+import { SessionProvider } from "./context/SessionContext.jsx";
 import "./index.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter>
-      <PlatformProvider>
+      <SessionProvider>
         <App />
-      </PlatformProvider>
+      </SessionProvider>
     </BrowserRouter>
   </React.StrictMode>
 );
