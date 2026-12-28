@@ -6,25 +6,20 @@ const preview = {
   parameters: {
     controls: {
       expanded: true,
-      matchers: {
-        color: /(background|color)$/i,
-        date: /Date$/i,
-      },
+      matchers: { color: /(background|color)$/i, date: /Date$/i },
     },
     backgrounds: {
-      default: "app",
+      default: "storefront",
       values: [
-        { name: "app", value: "#F7F8FC" },
+        { name: "storefront", value: "#F8FAFC" },
         { name: "white", value: "#FFFFFF" },
-        { name: "navy", value: "#101B35" },
+        { name: "navy", value: "#172554" },
       ],
     },
-    docs: {
-      toc: true,
-    },
+    docs: { toc: true },
     options: {
       storySort: {
-        order: ["Introduction", "Design tokens", "Components"],
+        order: ["Introduction", "Design tokens", "Components", ["Navigation", "Product", "Shopping", "Forms & feedback"]],
       },
     },
   },

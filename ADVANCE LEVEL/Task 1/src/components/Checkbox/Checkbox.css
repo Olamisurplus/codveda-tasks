@@ -1,4 +1,5 @@
-.dn-checkbox .dn-checkbox__label {
+/* Checkbox base styles live in src/styles/forms.css. */
+.sg-checkbox__label {
   display: inline-block;
   line-height: 1.4;
 }

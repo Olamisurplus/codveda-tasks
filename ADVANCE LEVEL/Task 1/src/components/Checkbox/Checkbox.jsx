@@ -8,8 +8,9 @@ import "./Checkbox.css";
 
 /**
  * Checkbox built on a real <input type="checkbox"> (visually hidden, with a
- * styled proxy) so keyboard and screen-reader behaviour is native.
- * `indeterminate` mirrors the DOM property React cannot set through props.
+ * styled proxy) so Space toggles it and the label is clickable.
+ * `indeterminate` mirrors the DOM property React cannot set through props —
+ * use it for "some but not all" selections such as a filter group.
  */
 const Checkbox = forwardRef(function Checkbox(
   {
@@ -24,7 +25,7 @@ const Checkbox = forwardRef(function Checkbox(
   forwardedRef
 ) {
   const autoId = useId();
-  const inputId = id || `dn-checkbox-${autoId}`;
+  const inputId = id || `sg-checkbox-${autoId}`;
   const descId = `${inputId}-desc`;
   const innerRef = useRef(null);
 
@@ -39,28 +40,28 @@ const Checkbox = forwardRef(function Checkbox(
   };
 
   return (
-    <div className={cx("dn-checkbox", disabled && "dn-checkbox--disabled", className)}>
+    <div className={cx("sg-checkbox", disabled && "sg-checkbox--disabled", className)}>
       <input
         ref={setRefs}
         id={inputId}
         type="checkbox"
-        className="dn-checkbox__input"
+        className="sg-checkbox__input"
         disabled={disabled}
         aria-describedby={description ? descId : undefined}
         {...rest}
       />
-      <span className="dn-checkbox__box" aria-hidden="true">
+      <span className="sg-checkbox__box" aria-hidden="true">
         <Check size={13} strokeWidth={3} />
       </span>
       {label || description ? (
         <span>
           {label ? (
-            <label className="dn-checkbox__label" htmlFor={inputId}>
+            <label className="sg-checkbox__label" htmlFor={inputId}>
               {label}
             </label>
           ) : null}
           {description ? (
-            <p className="dn-checkbox__description" id={descId}>
+            <p className="sg-checkbox__description" id={descId}>
               {description}
             </p>
           ) : null}

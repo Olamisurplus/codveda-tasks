@@ -1,0 +1,149 @@
+import { Meta } from "@storybook/blocks";
+
+<Meta title="Introduction" />
+
+# surplus Gd UI
+
+A React component library for **surplus Gd**, a premium gadget retailer — phones, laptops, audio, smartwatches, gaming gear and accessories. It covers the whole storefront journey: discovery, product detail, cart, checkout, account and order tracking.
+
+- **Framework-agnostic styling.** Plain CSS custom properties and BEM-style class names, no CSS-in-JS runtime and no Tailwind dependency.
+- **Accessible by default.** Semantic elements first, ARIA only where HTML has no equivalent, visible focus rings, keyboard paths for every interaction, and colour ratios checked against WCAG 2.2 AA.
+- **npm-ready.** Named exports, an ESM + CJS build with `react` / `react-dom` as peer dependencies, and CSS shipped as separate entry points so a host app can load only the tokens.
+
+---
+
+## Install
+
+```bash
+npm install surplus-gd-ui
+```
+
+The package is prepared for npm but **not published** — this repository is the deliverable.
+
+For a local checkout of this folder:
+
+```bash
+npm install
+npm run build:lib   # writes dist/ (ESM + CJS + css + tokens.css)
+```
+
+## Set up
+
+Import the stylesheet once at your app entry, then use components anywhere.
+
+```jsx
+import "surplus-gd-ui/styles.css";
+import { ToastProvider, Navbar, ProductCard, CartSummary } from "surplus-gd-ui";
+
+export default function App() {
+  return (
+    <ToastProvider>
+      <Navbar brand="surplus Gd" links={[{ label: "Phones", href: "/phones" }]} actions={<a href="/cart">Cart (2)</a>} />
+      <ProductCard
+        image="/products/phone-front.svg"
+        imageAlt="Nova X9 Pro, front view"
+        brand="Nova"
+        title="Nova X9 Pro 512GB"
+        price={1199}
+        compareAtPrice={1349}
+        rating={4.8}
+        reviewCount={1284}
+        stock="low-stock"
+        stockQuantity={3}
+        onAddToCart={() => {}}
+      />
+    </ToastProvider>
+  );
+}
+```
+
+Every component also ships its own CSS. If you compile from source with a bundler that handles CSS imports, nothing else is required; the library entry re-exports the design tokens and base form styles.
+
+### Theming
+
+All visual decisions live in `tokens.css` as `--sg-*` custom properties. Override them on `:root` (or on any subtree) to re-skin the library — no component edits, no prop threading.
+
+```css
+:root {
+  --sg-primary: #172554;
+  --sg-secondary: #2563eb;
+  --sg-accent: #f59e0b;
+  --sg-radius-card: 18px;
+  --sg-font-display: "Manrope", system-ui, sans-serif;
+}
+```
+
+Import the tokens alone when you only need the design language:
+
+```js
+import "surplus-gd-ui/tokens.css";
+```
+
+---
+
+## Palette
+
+| Role | Token | Hex |
+| --- | --- | --- |
+| Primary | `--sg-primary` | `#172554` |
+| Secondary | `--sg-secondary` | `#2563EB` |
+| Accent | `--sg-accent` | `#F59E0B` |
+| Background | `--sg-bg` | `#F8FAFC` |
+| Surface | `--sg-white` | `#FFFFFF` |
+| Text | `--sg-text` | `#0F172A` |
+| Muted | `--sg-muted` | `#64748B` |
+| Success | `--sg-success` | `#16A34A` |
+| Danger | `--sg-danger` | `#DC2626` |
+
+Two supporting values exist because the brand hues cannot carry white text at AA: `--sg-success-strong` (`#15803D`, 4.9:1 on white) for filled success buttons, and `--sg-danger-strong` (`#B91C1C`, 5.9:1) for filled danger buttons. Small muted copy uses `--sg-muted-strong` (`#475569`, 7.0:1) rather than `--sg-muted` (4.76:1 on white, 4.4:1 on the page background). Form controls draw their boundary with `--sg-border-control` (`#8494A8`, 3.1:1) so field edges meet WCAG 1.4.11; `--sg-line-strong` stays for decorative dividers only.
+
+## Components
+
+| Group | Components |
+| --- | --- |
+| Navigation | `Navbar` · `SearchBar` · `Breadcrumbs` · `Pagination` |
+| Product | `ProductCard` · `ProductImageGallery` · `ProductPrice` · `DiscountBadge` · `ProductRating` · `StockStatus` · `AddToCartButton` · `QuantitySelector` |
+| Shopping | `CartItem` · `CartSummary` · `WishlistButton` · `CheckoutButton` · `OrderStatusBadge` |
+| Forms & feedback | `InputField` · `SelectField` · `Checkbox` · `FormButton` · `Alert` · `Toast` · `Modal` · `Tooltip` · `LoadingSpinner` · `ProgressBar` |
+
+Helpers exported alongside: `cx` (class name joiner), `formatPrice`, `formatNumber`, `formatCount`, `discountPercent`, `useToast`, `version`.
+
+## Accessibility notes
+
+- **Focus is always visible.** Every interactive element uses a two-layer focus ring (`--sg-shadow-focus`), never `outline: none` alone.
+- **Modals** trap focus, lock background scroll, close on `Escape`, restore focus to the opener, and are labelled with `aria-labelledby` / `aria-describedby`.
+- **Live regions** are permanent: `ToastProvider` mounts its `aria-live` region up front so announcements are reliable; `Alert` picks `role="status"` or `role="alert"` by tone.
+- **State is never colour-only.** Ratings carry a text label, stock and order states pair a dot or icon with words, and the active pagination page uses `aria-current="page"`.
+- **Motion** is limited to `prefers-reduced-motion: no-preference` — spinners, transitions and the indeterminate bar all stop for reduced-motion users.
+- **Images** require descriptive `alt` text through props; decorative imagery is marked `alt=""` and hidden from the tab order.
+
+## Project structure
+
+```
+ADVANCE LEVEL/Task 1/
+├── .storybook/          # Storybook 8 config (react-vite)
+├── public/products/     # inline SVG product illustrations
+├── scripts/copy-tokens.mjs
+├── src/
+│   ├── components/<Name>/   # <Name>.jsx · <Name>.css · index.js · <Name>.stories.jsx
+│   ├── data/products.js     # demo catalogue: 8 products, cart seed, orders
+│   ├── lib/                 # cx, formatters, icons, button + input bases
+│   ├── stories/             # Introduction.mdx · design tokens
+│   ├── styles/              # tokens.css · forms.css · demo.css (demo-only)
+│   ├── App.jsx              # showcase page
+│   └── index.js             # public API
+├── package.json
+├── vite.config.js           # demo / preview
+├── vite.lib.config.js       # library build
+└── README.md
+```
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Showcase page on http://localhost:5177 |
+| `npm run storybook` | Storybook on http://localhost:6007 |
+| `npm run build` | Production build of the showcase (`dist-demo/`) |
+| `npm run build:lib` | Library bundle (`dist/`) + copies `tokens.css` |
+| `npm run build-storybook` | Static Storybook (`storybook-static/`) |

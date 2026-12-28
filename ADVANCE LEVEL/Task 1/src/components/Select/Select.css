@@ -1,8 +1,0 @@
-.dn-select::-ms-expand {
-  display: none;
-}
-
-.dn-select option {
-  color: var(--dn-text);
-  background: var(--dn-white);
-}

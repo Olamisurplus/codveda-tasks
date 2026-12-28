@@ -1,54 +1,79 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import {
+  AddToCartButton,
   Alert,
-  Avatar,
-  Badge,
-  Button,
-  Card,
+  Breadcrumbs,
+  CartItem,
+  CartSummary,
   Checkbox,
-  EmailInput,
+  CheckoutButton,
+  DiscountBadge,
+  FormButton,
+  InputField,
+  LoadingSpinner,
   Modal,
   Navbar,
+  OrderStatusBadge,
   Pagination,
-  PasswordInput,
+  ProductCard,
+  ProductImageGallery,
+  ProductPrice,
+  ProductRating,
   ProgressBar,
-  Select,
-  Spinner,
-  Textarea,
-  TextInput,
+  QuantitySelector,
+  SearchBar,
+  SelectField,
+  StockStatus,
+  Toast,
+  ToastProvider,
   Tooltip,
+  WishlistButton,
   cx,
+  formatPrice,
+  useToast,
 } from "./index.js";
-import { ArrowRight, CheckCircle, Close, Info } from "./lib/icons.jsx";
+import {
+  CATEGORIES,
+  FEATURED,
+  HEADPHONES,
+  LAPTOP,
+  PRODUCTS,
+  RECENT_ORDERS,
+  SEARCH_SUGGESTIONS,
+  WATCH,
+} from "./data/products.js";
+import { CheckCircle, ChevronRight, Package, Shield, Truck } from "./lib/icons.jsx";
 import "./styles/demo.css";
 
 const SECTIONS = [
   { id: "overview", label: "Overview" },
-  { id: "buttons", label: "Buttons" },
-  { id: "forms", label: "Form controls" },
-  { id: "cards", label: "Cards & badges" },
-  { id: "feedback", label: "Alerts & modals" },
-  { id: "people", label: "Avatars & tooltips" },
-  { id: "progress", label: "Progress & paging" },
+  { id: "navigation", label: "Navigation" },
+  { id: "product-cards", label: "Product cards" },
+  { id: "product-detail", label: "Product detail" },
+  { id: "cart-checkout", label: "Cart & checkout" },
+  { id: "forms", label: "Forms & input" },
+  { id: "feedback", label: "Feedback & overlays" },
   { id: "tokens", label: "Design tokens" },
 ];
 
 const BRAND = (
   <>
-    <span className="demo-brand__mark" aria-hidden="true">
-      D
+    <span className="demo-logo" aria-hidden="true">
+      <span className="demo-logo__dot" />
     </span>
-    DevNest<span className="demo-brand__suffix">UI</span>
+    <span className="demo-logo__text">
+      surplus <span className="demo-logo__gd">Gd</span>
+    </span>
   </>
 );
 
-function SectionHeading({ eyebrow, title, description, children }) {
+function SectionHeading({ id, eyebrow, title, description, children }) {
   return (
     <div className="demo-heading">
       <div>
         <p className="demo-heading__eyebrow">{eyebrow}</p>
-        <h2 className="demo-heading__title" id={`${eyebrow}-heading`}>
+        <h2 className="demo-heading__title" id={`${id}-heading`}>
           {title}
         </h2>
         {description ? <p className="demo-heading__desc">{description}</p> : null}
@@ -70,60 +95,101 @@ function Panel({ title, note, children, className }) {
   );
 }
 
-export default function App() {
-  const [activeSection, setActiveSection] = useState("overview");
-  const [menuOpen, setMenuOpen] = useState(false);
+function Showcase() {
+  const toast = useToast();
 
-  /* --- forms demo ------------------------------------------------------- */
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    password: "",
-    role: "",
-    plan: "team",
-    notes: "",
-    terms: false,
-    updates: true,
-  });
+  /* ---------------- storefront state ---------------- */
+  const [cart, setCart] = useState([{ id: FEATURED.id, quantity: 1 }, { id: HEADPHONES.id, quantity: 1 }]);
+  const [wishlist, setWishlist] = useState([WATCH.id]);
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(2);
+  const [galleryIndex, setGalleryIndex] = useState(0);
+  const [detailQty, setDetailQty] = useState(1);
+  const [modal, setModal] = useState(null);
+  const [quickView, setQuickView] = useState(null);
+  const [checkoutLoading, setCheckoutLoading] = useState(false);
+
+  /* ---------------- form state ---------------- */
+  const [form, setForm] = useState({ email: "", name: "", address: "", city: "", delivery: "express", updates: true, terms: false });
   const [errors, setErrors] = useState({});
-  const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
 
-  const update = (key) => (event) => {
-    const value = event.target.type === "checkbox" ? event.target.checked : event.target.value;
-    setForm((prev) => ({ ...prev, [key]: value }));
-    setErrors((prev) => ({ ...prev, [key]: undefined }));
+  const cartLines = useMemo(
+    () =>
+      cart
+        .map((line) => ({ ...PRODUCTS.find((product) => product.id === line.id), quantity: line.quantity }))
+        .filter((line) => line.id),
+    [cart]
+  );
+
+  const subtotal = cartLines.reduce((sum, line) => sum + line.price * line.quantity, 0);
+  const itemCount = cartLines.reduce((sum, line) => sum + line.quantity, 0);
+  const shipping = subtotal > 500 || subtotal === 0 ? 0 : 19;
+  const discount = subtotal > 1000 ? 60 : 0;
+  const tax = Number((subtotal * 0.075).toFixed(2));
+
+  const addToCart = (product, quantity = 1) => {
+    setCart((current) => {
+      const existing = current.find((line) => line.id === product.id);
+      if (existing) {
+        return current.map((line) =>
+          line.id === product.id ? { ...line, quantity: Math.min(line.quantity + quantity, 10) } : line
+        );
+      }
+      return [...current, { id: product.id, quantity }];
+    });
+    toast.success("Added to cart", `${product.title} · ${quantity} × ${formatPrice(product.price)}`);
   };
 
-  const handleSubmit = (event) => {
+  const removeFromCart = (product) => {
+    setCart((current) => current.filter((line) => line.id !== product.id));
+    toast.info("Removed from cart", product.title);
+  };
+
+  const toggleWishlist = (product) => {
+    setWishlist((current) => {
+      const has = current.includes(product.id);
+      toast[has ? "info" : "success"](
+        has ? "Removed from wishlist" : "Saved to wishlist",
+        product.title
+      );
+      return has ? current.filter((id) => id !== product.id) : [...current, product.id];
+    });
+  };
+
+  const handleCheckout = () => {
+    setCheckoutLoading(true);
+    setTimeout(() => {
+      setCheckoutLoading(false);
+      setModal("order-placed");
+      toast.success("Order confirmed", "A receipt is on its way to your inbox.");
+    }, 1100);
+  };
+
+  const submitForm = (event) => {
     event.preventDefault();
     const next = {};
-    if (!form.name.trim()) next.name = "Enter the name you want on your profile.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) next.email = "Enter a complete email address.";
-    if (form.password.length < 10) next.password = "Use at least 10 characters.";
-    if (!form.role) next.role = "Choose the work you do most.";
-    if (!form.terms) next.terms = "Accept the terms to continue.";
+    if (!form.email.includes("@")) next.email = "Enter a valid email address.";
+    if (!form.name.trim()) next.name = "Add the name for the delivery.";
+    if (!form.address.trim()) next.address = "Street address is required.";
     setErrors(next);
+    setSaved(false);
+    if (Object.keys(next).length) return;
 
-    if (Object.keys(next).length > 0) {
-      setSubmitted(false);
-      return;
-    }
-    setSubmitting(true);
-    window.setTimeout(() => {
-      setSubmitting(false);
-      setSubmitted(true);
+    setSaving(true);
+    setTimeout(() => {
+      setSaving(false);
+      setSaved(true);
+      toast.success("Delivery details saved", "We will use these for your next order.");
     }, 900);
   };
 
-  /* --- modal demo ------------------------------------------------------- */
-  const [modal, setModal] = useState(null);
-  const [page, setPage] = useState(3);
-
-  /* --- scroll spy ------------------------------------------------------- */
+  /* ---------------- scroll spy ---------------- */
+  const [activeSection, setActiveSection] = useState("overview");
   useEffect(() => {
     const nodes = SECTIONS.map((section) => document.getElementById(section.id)).filter(Boolean);
-    if (nodes.length === 0) return undefined;
+    if (!nodes.length) return undefined;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -132,14 +198,13 @@ export default function App() {
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
         if (visible[0]) setActiveSection(visible[0].target.id);
       },
-      { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+      { rootMargin: "-18% 0px -68% 0px", threshold: 0 }
     );
-
     nodes.forEach((node) => observer.observe(node));
     return () => observer.disconnect();
   }, []);
 
-  const navRef = useRef(null);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <div className="demo">
@@ -148,28 +213,47 @@ export default function App() {
       </a>
 
       <Navbar
+        announcement="Free next-day delivery over $500 · 14-day free returns · 2-year warranty"
         brand={BRAND}
         brandHref="#overview"
-        sticky
-        activeHref={`#${activeSection}`}
-        links={SECTIONS.slice(0, 5).map((section) => ({
-          label: section.label,
-          href: `#${section.id}`,
-        }))}
+        activeHref="#overview"
+        links={[
+          { label: "New in", href: "#product-cards" },
+          { label: "Phones", href: "#product-detail" },
+          { label: "Laptops", href: "#product-cards" },
+          { label: "Audio", href: "#product-cards" },
+          { label: "Offers", href: "#cart-checkout", badge: "-40%" },
+        ]}
+        search={
+          <SearchBar
+            value={search}
+            onChange={setSearch}
+            onSubmit={(term) => toast.info("Search submitted", term ? `Results for “${term}”` : "Showing everything")}
+            onSuggestionSelect={(term) => toast.info("Suggestion chosen", term)}
+            suggestions={SEARCH_SUGGESTIONS}
+            size="sm"
+            placeholder="Search gadgets…"
+          />
+        }
         actions={
           <>
-            <Badge variant="primary" dot>
-              v0.1.0
-            </Badge>
-            <Button size="sm" iconRight={<ArrowRight size={15} />} onClick={() => setModal("install")}>
-              Install
-            </Button>
+            <Tooltip content="Wishlist" position="bottom">
+              <button type="button" className="demo-iconBtn" aria-label={`Wishlist, ${wishlist.length} items`}>
+                ♥<span className="demo-iconBtn__count">{wishlist.length}</span>
+              </button>
+            </Tooltip>
+            <Tooltip content="Cart" position="bottom">
+              <button type="button" className="demo-iconBtn" onClick={() => setModal("cart")} aria-label={`Cart, ${itemCount} items`}>
+                <Package size={17} />
+                <span className="demo-iconBtn__count">{itemCount}</span>
+              </button>
+            </Tooltip>
           </>
         }
       />
 
       <div className="demo-shell">
-        <aside className="demo-sidebar" aria-label="Component sections">
+        <aside className="demo-sidebar" aria-label="Showcase sections">
           <button
             type="button"
             className="demo-sidebar__toggle"
@@ -183,14 +267,11 @@ export default function App() {
 
           <nav id="demo-sections" className="demo-sidebar__nav" data-open={menuOpen ? "true" : "false"}>
             <p className="demo-sidebar__label">Library</p>
-            <ul ref={navRef}>
+            <ul>
               {SECTIONS.map((section) => (
                 <li key={section.id}>
                   <a
-                    className={cx(
-                      "demo-sidebar__link",
-                      activeSection === section.id && "demo-sidebar__link--active"
-                    )}
+                    className={cx("demo-sidebar__link", activeSection === section.id && "demo-sidebar__link--active")}
                     href={`#${section.id}`}
                     aria-current={activeSection === section.id ? "true" : undefined}
                     onClick={() => setMenuOpen(false)}
@@ -204,8 +285,8 @@ export default function App() {
             <div className="demo-sidebar__meta">
               <p className="demo-sidebar__label">Package</p>
               <ul>
-                <li><code>devnest-ui@0.1.0</code></li>
-                <li>17 components</li>
+                <li><code>surplus-gd-ui@0.1.0</code></li>
+                <li>28 components</li>
                 <li>Not published — local build only</li>
               </ul>
             </div>
@@ -213,41 +294,44 @@ export default function App() {
         </aside>
 
         <main id="main" className="demo-main">
-          {/* ---------------------------------------------------------- hero */}
+          {/* ------------------------------------------------------ overview */}
           <section id="overview" className="demo-section demo-hero" aria-labelledby="hero-title">
             <div className="demo-hero__text">
               <p className="demo-hero__eyebrow">
                 <span className="demo-hero__dot" aria-hidden="true" />
                 Codveda internship · Advanced Level · Task 1
               </p>
-              <h1 id="hero-title" className="demo-hero__title">
-                DevNest UI — a small, accessible React component library.
+              <h1 className="demo-hero__title" id="hero-title">
+                Premium gadget commerce, built from reusable components.
               </h1>
               <p className="demo-hero__lede">
-                Seventeen components built on plain React and CSS variables, with keyboard support,
-                visible focus and a documented Storybook. Install it, wrap your app in the tokens,
-                and compose.
+                <strong>surplus Gd UI</strong> is the component library behind the surplus Gd storefront:
+                28 documented React components for product discovery, product detail, cart, checkout and
+                feedback — all driven by one token file.
               </p>
+
               <div className="demo-hero__actions">
-                <Button size="lg" iconRight={<ArrowRight size={16} />} onClick={() => setModal("install")}>
-                  How to install
-                </Button>
-                <Button size="lg" variant="outline" onClick={() => setModal("anatomy")}>
-                  See the API
-                </Button>
+                <a className="demo-btnLink demo-btnLink--primary" href="#product-cards">
+                  Browse the components
+                  <ChevronRight size={16} />
+                </a>
+                <a className="demo-btnLink" href="#tokens">
+                  Design tokens
+                </a>
               </div>
+
               <dl className="demo-stats">
                 <div>
                   <dt>Components</dt>
-                  <dd>17</dd>
+                  <dd>28</dd>
                 </div>
                 <div>
                   <dt>Tokens</dt>
-                  <dd>60+</dd>
+                  <dd>90+</dd>
                 </div>
                 <div>
-                  <dt>Storybook stories</dt>
-                  <dd>70+</dd>
+                  <dt>Stories</dt>
+                  <dd>150+</dd>
                 </div>
                 <div>
                   <dt>Runtime deps</dt>
@@ -256,446 +340,766 @@ export default function App() {
               </dl>
             </div>
 
-            <div className="demo-hero__card">
-              <Card
-                eyebrow="Live preview"
-                title="Everything on this page is a component"
-                subtitle="Same imports you would use in an app"
-                action={<Badge variant="success" dot>Stable</Badge>}
-                footer={
-                  <>
-                    <span className="demo-mono">import &#123; Button, Card &#125; from "devnest-ui"</span>
-                  </>
-                }
-              >
-                <div className="demo-hero__stack">
-                  <ProgressBar label="Library build" value={100} variant="success" showValue />
-                  <div className="demo-hero__chips">
-                    {["Button", "Card", "Modal", "Navbar"].map((name) => (
-                      <span key={name} className="demo-chip">
-                        {name}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="demo-hero__avatars">
-                    <Avatar name="Adeola Balogun" status="online" />
-                    <Avatar name="Ada Lovelace" status="away" />
-                    <Avatar name="Grace Hopper" status="busy" size="sm" />
-                    <span className="demo-hero__avatars-note">3 contributors online</span>
-                  </div>
+            <div className="demo-hero__media">
+              <div className="demo-hero__glow" aria-hidden="true" />
+              <img src={FEATURED.images[0].src} alt={FEATURED.images[0].alt} className="demo-hero__image" />
+              <div className="demo-hero__badge">
+                <DiscountBadge price={FEATURED.price} compareAtPrice={FEATURED.compareAtPrice} />
+                <div>
+                  <p className="demo-hero__badgeTitle">{FEATURED.title}</p>
+                  <ProductPrice
+                    price={FEATURED.price}
+                    compareAtPrice={FEATURED.compareAtPrice}
+                    size="sm"
+                  />
                 </div>
-              </Card>
+              </div>
             </div>
           </section>
 
-          {/* ------------------------------------------------------- buttons */}
-          <section id="buttons" className="demo-section" aria-labelledby="buttons-heading">
+          <section className="demo-section demo-strip" aria-label="Storefront highlights">
+            {[
+              { icon: <Truck size={18} />, title: "Free next-day delivery", copy: "On every order above $500" },
+              { icon: <Shield size={18} />, title: "2-year warranty", copy: "Covered by surplus Gd" },
+              { icon: <CheckCircle size={18} />, title: "Genuine stock only", copy: "Sealed, region-free units" },
+            ].map((item) => (
+              <div className="demo-strip__item" key={item.title}>
+                <span className="demo-strip__icon" aria-hidden="true">
+                  {item.icon}
+                </span>
+                <div>
+                  <p className="demo-strip__title">{item.title}</p>
+                  <p className="demo-strip__copy">{item.copy}</p>
+                </div>
+              </div>
+            ))}
+          </section>
+
+          {/* ---------------------------------------------------- navigation */}
+          <section id="navigation" className="demo-section" aria-labelledby="navigation-heading">
             <SectionHeading
-              eyebrow="buttons"
-              title="Buttons"
-              description="Six emphases, three sizes, plus loading, disabled and icon slots. Every one is a native button."
+              id="navigation"
+              eyebrow="Navigation"
+              title="Navbar, search, breadcrumbs & pagination"
+              description="The discovery layer: a responsive storefront header with search, a breadcrumb trail for category pages, and pagination for catalogue results."
             />
 
-            <Panel title="Variants" note="Pick one primary action per view; the rest step down in emphasis.">
-              <div className="demo-row">
-                <Button>Primary</Button>
-                <Button variant="secondary">Secondary</Button>
-                <Button variant="outline">Outline</Button>
-                <Button variant="ghost">Ghost</Button>
-                <Button variant="danger">Danger</Button>
-                <Button variant="success">Success</Button>
+            <Panel title="Navbar" note="Sticky header with promo strip, inline search and cart / wishlist actions. Collapses to a menu below 900px.">
+              <div className="demo-frame">
+                <Navbar
+                  announcement="Summer tech event — up to 40% off audio"
+                  brand={<span className="demo-frameBrand">surplus Gd</span>}
+                  links={[
+                    { label: "New in", href: "#navigation", active: true },
+                    { label: "Phones", href: "#navigation" },
+                    { label: "Laptops", href: "#navigation" },
+                    { label: "Audio", href: "#navigation" },
+                  ]}
+                  actions={<span className="demo-frameAction">Cart (2)</span>}
+                />
+              </div>
+              <div className="demo-frame demo-frame--tight">
+                <Navbar
+                  variant="dark"
+                  sticky={false}
+                  brand={<span className="demo-frameBrand">surplus Gd</span>}
+                  links={[
+                    { label: "Store", href: "#navigation" },
+                    { label: "Support", href: "#navigation" },
+                    { label: "Track order", href: "#navigation" },
+                  ]}
+                  actions={<span className="demo-frameAction">Sign in</span>}
+                />
               </div>
             </Panel>
 
             <div className="demo-grid demo-grid--2">
-              <Panel title="Sizes">
-                <div className="demo-row">
-                  <Button size="sm">Small</Button>
-                  <Button size="md">Medium</Button>
-                  <Button size="lg">Large</Button>
+              <Panel title="Search bar" note="Enter submits, suggestions are real buttons. Try typing “nova”.">
+                <div className="demo-stack demo-stack--tight">
+                  <SearchBar
+                    value={search}
+                    onChange={setSearch}
+                    onSubmit={() => toast.info("Search", search || "Everything")}
+                    onSuggestionSelect={(term) => {
+                      setSearch(term);
+                      toast.info("Suggestion chosen", term);
+                    }}
+                    suggestions={SEARCH_SUGGESTIONS}
+                  />
+                  <SearchBar value="" onChange={() => {}} size="sm" placeholder="Small — inside a header" />
+                  <SearchBar value="charging cable" onChange={() => {}} size="lg" loading />
                 </div>
               </Panel>
 
-              <Panel title="States">
-                <div className="demo-row">
-                  <Button loading>Saving</Button>
-                  <Button disabled>Disabled</Button>
-                  <Button variant="outline" iconLeft={<CheckCircle size={15} />}>
-                    With icon
-                  </Button>
+              <div className="demo-stack">
+                <Panel title="Breadcrumbs" note="Current page is marked aria-current and is not a link.">
+                  <div className="demo-stack demo-stack--tight">
+                    <Breadcrumbs
+                      items={[
+                        { label: "Home", href: "#navigation" },
+                        { label: "Audio", href: "#navigation" },
+                        { label: "Headphones", href: "#navigation" },
+                        { label: "Pulse Studio ANC" },
+                      ]}
+                    />
+                    <Breadcrumbs
+                      size="sm"
+                      maxItems={3}
+                      items={[
+                        { label: "Home", href: "#navigation" },
+                        { label: "Computers", href: "#navigation" },
+                        { label: "Laptops", href: "#navigation" },
+                        { label: "14-inch", href: "#navigation" },
+                        { label: "AeroBook Air" },
+                      ]}
+                    />
+                  </div>
+                </Panel>
+
+                <Panel title="Pagination" note="Catalogue results — 48 products across 6 pages.">
+                  <Pagination page={page} pageCount={6} onChange={setPage} showFirstLast />
+                  <p className="demo-panel__note demo-panel__note--mt">
+                    Page {page} · showing {page * 8 - 7}–{page * 8} of 48 products
+                  </p>
+                </Panel>
+              </div>
+            </div>
+          </section>
+
+          {/* -------------------------------------------------- product cards */}
+          <section id="product-cards" className="demo-section" aria-labelledby="product-cards-heading">
+            <SectionHeading
+              id="product-cards"
+              eyebrow="Product"
+              title="Product cards"
+              description="One component covers the catalogue: price, discount, rating, stock, wishlist and add-to-cart are composed from their own small components."
+            >
+              <WishlistButton
+                variant="labelled"
+                active={wishlist.length > 0}
+                label={`${wishlist.length} saved`}
+                activeLabel={`${wishlist.length} saved`}
+                onToggle={() => setModal("wishlist")}
+              />
+            </SectionHeading>
+
+            <div className="demo-grid demo-grid--products">
+              {PRODUCTS.slice(0, 4).map((product) => (
+                <ProductCard
+                  key={product.id}
+                  image={product.image}
+                  imageAlt={product.images[0].alt}
+                  brand={product.brand}
+                  title={product.title}
+                  price={product.price}
+                  compareAtPrice={product.compareAtPrice}
+                  rating={product.rating}
+                  reviewCount={product.reviewCount}
+                  badge={product.badge}
+                  stock={product.stock}
+                  stockQuantity={product.stockQuantity}
+                  wishlistActive={wishlist.includes(product.id)}
+                  onToggleWishlist={() => toggleWishlist(product)}
+                  onAddToCart={() => addToCart(product)}
+                  onQuickView={() => {
+                    setQuickView(product);
+                    setModal("quick-view");
+                  }}
+                  href="#product-detail"
+                />
+              ))}
+            </div>
+
+            <Panel title="List layout" note="Same component with layout=&quot;list&quot; for search results and the wishlist page.">
+              <div className="demo-stack">
+                <ProductCard
+                  layout="list"
+                  image={LAPTOP.image}
+                  imageAlt={LAPTOP.images[0].alt}
+                  brand={LAPTOP.brand}
+                  title={LAPTOP.title}
+                  price={LAPTOP.price}
+                  rating={LAPTOP.rating}
+                  reviewCount={LAPTOP.reviewCount}
+                  badge={LAPTOP.badge}
+                  stock={LAPTOP.stock}
+                  wishlistActive={wishlist.includes(LAPTOP.id)}
+                  onToggleWishlist={() => toggleWishlist(LAPTOP)}
+                  onAddToCart={() => addToCart(LAPTOP)}
+                />
+                <ProductCard
+                  layout="list"
+                  image={PRODUCTS[7].image}
+                  imageAlt={PRODUCTS[7].images[0].alt}
+                  brand={PRODUCTS[7].brand}
+                  title={PRODUCTS[7].title}
+                  price={PRODUCTS[7].price}
+                  rating={PRODUCTS[7].rating}
+                  reviewCount={PRODUCTS[7].reviewCount}
+                  stock={PRODUCTS[7].stock}
+                  stockQuantity={PRODUCTS[7].stockQuantity}
+                  onAddToCart={() => addToCart(PRODUCTS[7])}
+                  onToggleWishlist={() => toggleWishlist(PRODUCTS[7])}
+                  wishlistActive={wishlist.includes(PRODUCTS[7].id)}
+                />
+              </div>
+            </Panel>
+
+            <div className="demo-grid demo-grid--3">
+              <Panel title="Price & discount">
+                <div className="demo-stack demo-stack--tight">
+                  <ProductPrice price={1199} compareAtPrice={1349} size="lg" />
+                  <ProductPrice price={429} size="md" freeShipping />
+                  <ProductPrice price={249} size="sm" inStock={false} />
+                  <div className="demo-row">
+                    <DiscountBadge percent={15} />
+                    <DiscountBadge percent={40} variant="danger" />
+                    <DiscountBadge label="Deal of the day" variant="subtle" />
+                  </div>
+                </div>
+              </Panel>
+
+              <Panel title="Ratings">
+                <div className="demo-stack demo-stack--tight">
+                  <ProductRating rating={4.9} reviewCount={2310} size="lg" />
+                  <ProductRating rating={4.2} reviewCount={86} />
+                  <ProductRating rating={3.5} reviewCount={12} size="sm" />
+                  <ProductRating rating={5} reviewCount={4} showValue={false} />
+                </div>
+              </Panel>
+
+              <Panel title="Stock status">
+                <div className="demo-stack demo-stack--tight">
+                  <StockStatus status="in-stock" />
+                  <StockStatus status="low-stock" quantity={6} showCount />
+                  <StockStatus status="out-of-stock" />
+                  <StockStatus status="preorder" label="Pre-order · ships 12 Jan" />
+                  <StockStatus status="backorder" size="sm" />
                 </div>
               </Panel>
             </div>
+          </section>
 
-            <Panel title="Block button" note="fullWidth fills the container — useful in forms and mobile sheets.">
-              <div className="demo-blockDemo">
-                <Button fullWidth size="lg" iconRight={<ArrowRight size={16} />}>
-                  Continue to checkout
-                </Button>
+          {/* ------------------------------------------------- product detail */}
+          <section id="product-detail" className="demo-section" aria-labelledby="product-detail-heading">
+            <SectionHeading
+              id="product-detail"
+              eyebrow="Product detail"
+              title="Gallery, quantity & add to cart"
+              description="The buy box: an accessible image gallery, live price with the saving worked out, delivery note, quantity stepper and the primary commerce action."
+            />
+
+            <div className="demo-detail">
+              <ProductImageGallery
+                images={FEATURED.images}
+                activeIndex={galleryIndex}
+                onChange={setGalleryIndex}
+                onZoom={() => setModal("size-guide")}
+              />
+
+              <div className="demo-detail__info">
+                <Breadcrumbs
+                  size="sm"
+                  items={[
+                    { label: "Home", href: "#overview" },
+                    { label: "Smartphones", href: "#product-cards" },
+                    { label: FEATURED.title },
+                  ]}
+                />
+
+                <div>
+                  <p className="demo-detail__brand">{FEATURED.brand}</p>
+                  <h3 className="demo-detail__title">{FEATURED.title}</h3>
+                </div>
+
+                <div className="demo-row demo-row--center">
+                  <ProductRating rating={FEATURED.rating} reviewCount={FEATURED.reviewCount} />
+                  <StockStatus status={FEATURED.stock} />
+                  <DiscountBadge price={FEATURED.price} compareAtPrice={FEATURED.compareAtPrice} />
+                </div>
+
+                <ProductPrice
+                  price={FEATURED.price}
+                  compareAtPrice={FEATURED.compareAtPrice}
+                  size="xl"
+                  freeShipping
+                />
+
+                <p className="demo-detail__copy">
+                  A 6.7-inch LTPO display, triple 48MP camera system and the new A-series chip — in a
+                  titanium frame that weighs less than last year's model.
+                </p>
+
+                <div className="demo-detail__option">
+                  <p className="demo-detail__optionLabel">Capacity</p>
+                  <div className="demo-row">
+                    {["256GB", "512GB", "1TB"].map((capacity, index) => (
+                      <button
+                        key={capacity}
+                        type="button"
+                        className={cx("demo-chipBtn", index === 1 && "is-active")}
+                        aria-pressed={index === 1}
+                      >
+                        {capacity}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <ProgressBar
+                  label="Free delivery unlocks at $500"
+                  value={FEATURED.price}
+                  max={500}
+                  variant="success"
+                  showValue
+                  valueText="Delivery is free on this order"
+                />
+
+                <div className="demo-detail__buy">
+                  <QuantitySelector
+                    value={detailQty}
+                    max={5}
+                    onChange={setDetailQty}
+                    label="Quantity"
+                    hideLabel
+                  />
+                  <AddToCartButton
+                    size="lg"
+                    fullWidth
+                    onClick={() => addToCart(FEATURED, detailQty)}
+                  >
+                    Add {detailQty > 1 ? `${detailQty} ` : ""}to cart
+                  </AddToCartButton>
+                  <WishlistButton
+                    active={wishlist.includes(FEATURED.id)}
+                    onToggle={() => toggleWishlist(FEATURED)}
+                    size="lg"
+                    label={`Save ${FEATURED.title} to wishlist`}
+                  />
+                </div>
+
+                <div className="demo-row demo-row--center demo-detail__links">
+                  <Tooltip content="Price includes VAT and recycling fees">
+                    <button type="button" className="demo-textBtn">
+                      Price details
+                    </button>
+                  </Tooltip>
+                  <button type="button" className="demo-textBtn" onClick={() => setModal("size-guide")}>
+                    Delivery & returns
+                  </button>
+                </div>
               </div>
-            </Panel>
+            </div>
+
+            <div className="demo-grid demo-grid--2">
+              <Panel title="Quantity selector" note="Clamps to the allowed range and announces changes.">
+                <div className="demo-row demo-row--center">
+                  <QuantitySelector value={1} onChange={() => {}} size="sm" />
+                  <QuantitySelector value={3} onChange={() => {}} />
+                  <QuantitySelector value={2} onChange={() => {}} size="lg" />
+                  <QuantitySelector value={1} onChange={() => {}} disabled />
+                </div>
+              </Panel>
+
+              <Panel title="Wishlist button" note="aria-pressed toggle; saved state is not colour-only.">
+                <div className="demo-row demo-row--center">
+                  <WishlistButton active={false} onToggle={() => {}} />
+                  <WishlistButton active onToggle={() => {}} />
+                  <WishlistButton active={false} onToggle={() => {}} variant="labelled" />
+                  <WishlistButton active onToggle={() => {}} variant="labelled" size="sm" />
+                  <WishlistButton active={false} onToggle={() => {}} variant="ghost" />
+                </div>
+              </Panel>
+            </div>
+          </section>
+
+          {/* -------------------------------------------------- cart/checkout */}
+          <section id="cart-checkout" className="demo-section" aria-labelledby="cart-checkout-heading">
+            <SectionHeading
+              id="cart-checkout"
+              eyebrow="Shopping"
+              title="Cart, totals & order status"
+              description="Line items with quantity steppers, an order summary that owns the maths, a checkout CTA carrying the total, and status badges for order history."
+            />
+
+            <div className="demo-cart">
+              <div className="demo-stack">
+                {cartLines.length ? (
+                  cartLines.map((line) => (
+                    <CartItem
+                      key={line.id}
+                      image={line.image}
+                      imageAlt={line.images[0].alt}
+                      brand={line.brand}
+                      title={line.title}
+                      price={line.price}
+                      quantity={line.quantity}
+                      currency={line.currency}
+                      variant={line.variant}
+                      onQuantityChange={(next) =>
+                        setCart((current) =>
+                          current.map((entry) => (entry.id === line.id ? { ...entry, quantity: next } : entry))
+                        )
+                      }
+                      onRemove={() => removeFromCart(line)}
+                      href="#product-detail"
+                    />
+                  ))
+                ) : (
+                  <Alert variant="info" title="Your cart is empty">
+                    Add a gadget from the product cards above to see the cart components in action.
+                  </Alert>
+                )}
+
+                <Panel title="Order history" note="OrderStatusBadge covers the whole lifecycle — click a status to cycle examples.">
+                  <ul className="demo-orders">
+                    {RECENT_ORDERS.map((order) => (
+                      <li key={order.id} className="demo-orders__row">
+                        <div>
+                          <p className="demo-orders__id">{order.id}</p>
+                          <p className="demo-orders__meta">
+                            {order.placed} · {order.items} {order.items === 1 ? "item" : "items"}
+                          </p>
+                        </div>
+                        <span className="demo-orders__total">{formatPrice(order.total)}</span>
+                        <OrderStatusBadge status={order.status} />
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="demo-row demo-row--spaced">
+                    {["pending", "processing", "packed", "shipped", "out-for-delivery", "delivered", "refunded", "cancelled"].map(
+                      (status) => (
+                        <OrderStatusBadge key={status} status={status} size="sm" />
+                      )
+                    )}
+                  </div>
+                </Panel>
+              </div>
+
+              <div className="demo-stack">
+                <CartSummary
+                  itemCount={itemCount}
+                  subtotal={subtotal}
+                  discount={discount}
+                  shipping={shipping}
+                  tax={tax}
+                  currency="USD"
+                  note={
+                    discount > 0
+                      ? "Bundle saving applied: $60 off orders over $1,000."
+                      : "Spend $1,000 to unlock a $60 bundle saving."
+                  }
+                  onCheckout={handleCheckout}
+                  checkoutLoading={checkoutLoading}
+                />
+
+                <Panel title="Checkout button" note="The total is part of the accessible name.">
+                  <div className="demo-stack demo-stack--tight">
+                    <CheckoutButton total={subtotal} onClick={handleCheckout} note={null} />
+                    <CheckoutButton total={subtotal} size="md" loading note={null} />
+                    <CheckoutButton total={subtotal} size="md" disabled />
+                  </div>
+                </Panel>
+              </div>
+            </div>
           </section>
 
           {/* --------------------------------------------------------- forms */}
           <section id="forms" className="demo-section" aria-labelledby="forms-heading">
             <SectionHeading
-              eyebrow="forms"
-              title="Form controls"
-              description="Labels are real labels, hints and errors are wired with aria-describedby, and invalid fields announce themselves."
+              id="forms"
+              eyebrow="Forms"
+              title="Account, delivery & payment fields"
+              description="Every field has a real label, hints and errors are wired through aria-describedby, and invalid inputs announce themselves."
             />
 
             <div className="demo-grid demo-grid--form">
-              <Card
-                eyebrow="Sign up"
-                title="Create your DevNest account"
-                subtitle="Demo only — nothing is sent anywhere."
-              >
-                <form className="demo-form" onSubmit={handleSubmit} noValidate>
-                  <TextInput
+              <Panel title="Delivery details" note="Submit empty to see validation; submit filled to see the success path.">
+                <form className="demo-form" onSubmit={submitForm} noValidate>
+                  <InputField
+                    label="Email address"
+                    type="email"
+                    placeholder="you@example.com"
+                    hint="For the order receipt and delivery updates."
+                    value={form.email}
+                    onChange={(event) => {
+                      setForm({ ...form, email: event.target.value });
+                      setErrors({ ...errors, email: undefined });
+                    }}
+                    error={errors.email}
+                    required
+                    autoComplete="email"
+                  />
+
+                  <InputField
                     label="Full name"
                     placeholder="Adeola Balogun"
                     value={form.name}
-                    onChange={update("name")}
+                    onChange={(event) => {
+                      setForm({ ...form, name: event.target.value });
+                      setErrors({ ...errors, name: undefined });
+                    }}
                     error={errors.name}
                     required
                     autoComplete="name"
                   />
 
-                  <EmailInput
-                    label="Work email"
-                    placeholder="you@company.com"
-                    value={form.email}
-                    onChange={update("email")}
-                    error={errors.email}
-                    hint="We send account notifications here."
+                  <InputField
+                    label="Street address"
+                    placeholder="14 Admiralty Way, Lekki Phase 1"
+                    value={form.address}
+                    onChange={(event) => {
+                      setForm({ ...form, address: event.target.value });
+                      setErrors({ ...errors, address: undefined });
+                    }}
+                    error={errors.address}
                     required
+                    autoComplete="street-address"
                   />
 
-                  <PasswordInput
-                    label="Password"
-                    placeholder="At least 10 characters"
-                    value={form.password}
-                    onChange={update("password")}
-                    error={errors.password}
-                    hint="Use the eye button to check what you typed."
-                    required
-                  />
-
-                  <Select
-                    label="What do you do most?"
-                    placeholder="Choose a role"
-                    value={form.role}
-                    onChange={update("role")}
-                    error={errors.role}
-                    options={[
-                      { value: "frontend", label: "Frontend engineering" },
-                      { value: "design", label: "Product design" },
-                      { value: "data", label: "Data & analytics" },
-                    ]}
-                    required
-                  />
-
-                  <Textarea
-                    label="Anything we should know?"
-                    optional
-                    placeholder="Team size, deadlines, accessibility requirements…"
-                    rows={3}
-                    maxLength={200}
-                    showCounter
-                    value={form.notes}
-                    onChange={update("notes")}
-                  />
+                  <div className="demo-form__row">
+                    <SelectField
+                      label="Delivery speed"
+                      value={form.delivery}
+                      onChange={(event) => setForm({ ...form, delivery: event.target.value })}
+                      options={[
+                        { value: "standard", label: "Standard — 3–5 days (free over $500)" },
+                        { value: "express", label: "Express — next day ($19)" },
+                        { value: "pickup", label: "Collect in store" },
+                      ]}
+                      hint="Express orders placed before 4pm ship the same day."
+                    />
+                    <InputField
+                      label="City"
+                      placeholder="Lagos"
+                      value={form.city}
+                      onChange={(event) => setForm({ ...form, city: event.target.value })}
+                      autoComplete="address-level2"
+                      optional
+                    />
+                  </div>
 
                   <fieldset className="demo-fieldset">
                     <legend className="demo-legend">Preferences</legend>
                     <Checkbox
-                      label="I accept the terms of use"
-                      description="Required to create an account."
-                      checked={form.terms}
-                      onChange={update("terms")}
-                    />
-                    {errors.terms ? <p className="demo-inlineError">{errors.terms}</p> : null}
-                    <Checkbox
-                      label="Email me about new components"
-                      description="Roughly one message a month."
+                      label="Email me order updates"
+                      description="Delivery windows, delays and receipts."
                       checked={form.updates}
-                      onChange={update("updates")}
+                      onChange={(event) => setForm({ ...form, updates: event.target.checked })}
                     />
+                    <Checkbox
+                      label="Save these details for next time"
+                      checked={form.terms}
+                      onChange={(event) => setForm({ ...form, terms: event.target.checked })}
+                    />
+                    <Checkbox label="Gift wrap (+$8)" description="Unavailable for pre-orders." disabled />
                   </fieldset>
 
                   <div className="demo-form__actions">
-                    <Button type="submit" loading={submitting}>
-                      {submitting ? "Creating account" : "Create account"}
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      onClick={() => {
-                        setForm({
-                          name: "",
-                          email: "",
-                          password: "",
-                          role: "",
-                          plan: "team",
-                          notes: "",
-                          terms: false,
-                          updates: true,
-                        });
-                        setErrors({});
-                        setSubmitted(false);
-                      }}
-                    >
-                      Reset
-                    </Button>
+                    <FormButton loading={saving} loadingLabel="Saving details">
+                      Save delivery details
+                    </FormButton>
+                    <FormButton type="button" variant="ghost" onClick={() => setForm({ email: "", name: "", address: "", city: "", delivery: "express", updates: true, terms: false })}>
+                      Clear
+                    </FormButton>
                   </div>
 
-                  {submitted ? (
-                    <Alert variant="success" title="Form validated" dismissible>
-                      In a real app this would create the account. In this demo the values simply pass validation.
+                  {saved ? (
+                    <Alert variant="success" title="Delivery details saved" dismissible>
+                      These will be used for your next surplus Gd order.
                     </Alert>
                   ) : null}
                 </form>
-              </Card>
+              </Panel>
 
               <div className="demo-stack">
-                <Panel title="Small + disabled + read only" note="Size and state change the control, never the semantics.">
-                  <div className="demo-form">
-                    <TextInput label="Small field" size="sm" placeholder="size=sm" />
-                    <TextInput label="Read only" readOnly value="acc_9f2c41" />
-                    <TextInput
-                      label="Disabled"
-                      disabled
-                      value="Locked by your administrator"
-                      hint="Hints stay attached to the input for screen readers."
+                <Panel title="Field states">
+                  <div className="demo-stack demo-stack--tight">
+                    <InputField label="Small field" size="sm" placeholder="size=sm" />
+                    <InputField label="With leading icon" placeholder="Search orders" leadingIcon={<Package size={16} />} />
+                    <InputField label="Error" value="not-an-email" readOnly error="Enter a valid email address." />
+                    <InputField label="Success hint" value="ada@surplusgd.com" readOnly hint="Verified — order updates are on." />
+                    <InputField label="Password" type="password" revealable defaultValue="gadget2026" hint="Use the eye button to check it." />
+                    <InputField label="Disabled" value="Locked by your account" disabled />
+                  </div>
+                </Panel>
+
+                <Panel title="Select fields">
+                  <div className="demo-stack demo-stack--tight">
+                    <SelectField
+                      label="Storage"
+                      placeholder="Choose storage"
+                      options={[
+                        { value: "256", label: "256GB" },
+                        { value: "512", label: "512GB" },
+                        { value: "1024", label: "1TB — +$200" },
+                      ]}
+                    />
+                    <SelectField label="Error state" placeholder="Choose a colour" error="Pick a colour to continue." />
+                    <SelectField
+                      label="Out of stock option"
+                      defaultValue="black"
+                      options={[
+                        { value: "black", label: "Midnight Black" },
+                        { value: "silver", label: "Silver — sold out", disabled: true },
+                      ]}
                     />
                   </div>
                 </Panel>
 
-                <Panel title="Error state" note="Errors replace the hint and set aria-invalid.">
-                  <TextInput
-                    label="Workspace slug"
-                    value="Acme Team!"
-                    readOnly
-                    error="Only lowercase letters, numbers and hyphens are allowed."
-                  />
-                </Panel>
-
-                <Panel title="Inline checkboxes" note="A fieldset groups related options under one legend.">
+                <Panel title="Checkboxes">
                   <div className="demo-stack demo-stack--tight">
-                    <Checkbox label="Comments" defaultChecked />
-                    <Checkbox label="Mentions" defaultChecked />
-                    <Checkbox label="Weekly digest" />
-                    <Checkbox label="Select all" indeterminate />
-                    <Checkbox label="Syncing (disabled)" disabled defaultChecked />
+                    <Checkbox label="In stock only" defaultChecked />
+                    <Checkbox label="On sale" />
+                    <Checkbox label="Some brands selected" indeterminate />
+                    <Checkbox label="Include pre-orders" description="Ships in 2–3 weeks." />
+                    <Checkbox label="Discontinued items" disabled />
                   </div>
                 </Panel>
               </div>
             </div>
-          </section>
-
-          {/* --------------------------------------------------------- cards */}
-          <section id="cards" className="demo-section" aria-labelledby="cards-heading">
-            <SectionHeading
-              eyebrow="cards"
-              title="Cards & badges"
-              description="Surfaces for grouped content, with badges carrying status. One card is a single link — the accessible pattern for clickable cards."
-            />
-
-            <div className="demo-grid demo-grid--3">
-              <Card
-                eyebrow="Guide"
-                title="Design tokens first"
-                subtitle="6 min read"
-                action={<Badge variant="primary">New</Badge>}
-                footer={
-                  <>
-                    <span>Updated today</span>
-                    <Button size="sm" variant="ghost" iconRight={<ArrowRight size={14} />}>
-                      Read
-                    </Button>
-                  </>
-                }
-              >
-                Colour, type, space, radius and shadow all live in tokens.css. Change a token, change the library.
-              </Card>
-
-              <Card
-                variant="outlined"
-                eyebrow="Checklist"
-                title="Accessibility pass"
-                subtitle="18 of 20 checks complete"
-                action={<Badge variant="warning" dot>In progress</Badge>}
-                footer={
-                  <>
-                    <span>2 open</span>
-                    <Badge variant="neutral" size="sm">WCAG AA</Badge>
-                  </>
-                }
-              >
-                Focus trap, Escape handling and focus restore are verified. Remaining: tooltip touch behaviour.
-              </Card>
-
-              <Card
-                href="#cards"
-                eyebrow="Case study"
-                title="Shipping a library in a week"
-                subtitle="9 min read"
-                action={<Badge variant="success" dot>Merged</Badge>}
-              >
-                How a token-first approach kept 17 components consistent without a single hard-coded colour.
-              </Card>
-            </div>
-
-            <Panel title="Badge variants" note="Colour is a secondary cue — the words carry the meaning.">
-              <div className="demo-row">
-                <Badge variant="neutral">Neutral</Badge>
-                <Badge variant="primary">Primary</Badge>
-                <Badge variant="success" dot>Passing</Badge>
-                <Badge variant="warning" dot>Needs review</Badge>
-                <Badge variant="danger" dot>Failing</Badge>
-                <Badge variant="solid">v0.1.0</Badge>
-                <Badge variant="primary" size="sm">small</Badge>
-                <Badge variant="primary" size="lg">large</Badge>
-              </div>
-            </Panel>
           </section>
 
           {/* ------------------------------------------------------ feedback */}
           <section id="feedback" className="demo-section" aria-labelledby="feedback-heading">
             <SectionHeading
-              eyebrow="feedback"
-              title="Alerts & modals"
-              description="Inline messages for the page flow; dialogs for decisions that need their own focus."
-            />
-
-            <div className="demo-stack">
-              <Alert variant="info" title="Documentation is bundled" dismissible>
-                Every component has a Storybook page with props, variants and keyboard notes.
-              </Alert>
-              <Alert variant="success" title="Build passed" dismissible>
-                341 kB of CSS uncompressed, 51 kB gzipped — no console errors.
-              </Alert>
-              <Alert
-                variant="warning"
-                title="Package is not published"
-                action={
-                  <Button size="sm" variant="outline" onClick={() => setModal("install")}>
-                    See install steps
-                  </Button>
-                }
-              >
-                `npm run build:lib` produces the distributable. Publishing is intentionally left to you.
-              </Alert>
-              <Alert variant="danger" title="Destructive actions need a dialog">
-                Alerts explain; modals confirm. Never put a delete action inside a dismissible alert.
-              </Alert>
-            </div>
-
-            <Panel title="Dialogs" note="Focus is trapped, Escape closes, and focus returns to the button that opened it.">
-              <div className="demo-row">
-                <Button onClick={() => setModal("confirm")}>Confirm action</Button>
-                <Button variant="outline" onClick={() => setModal("form")}>
-                  Dialog with a form
-                </Button>
-                <Button variant="ghost" onClick={() => setModal("install")}>
-                  Install instructions
-                </Button>
-              </div>
-            </Panel>
-          </section>
-
-          {/* -------------------------------------------------------- people */}
-          <section id="people" className="demo-section" aria-labelledby="people-heading">
-            <SectionHeading
-              eyebrow="people"
-              title="Avatars & tooltips"
-              description="Initials fall back gracefully when an image is missing, and tooltips open on hover and on keyboard focus."
+              id="feedback"
+              eyebrow="Feedback"
+              title="Alerts, toasts, dialogs & loading states"
+              description="Everything that tells the shopper what just happened: inline alerts, a toast queue with a live region, accessible dialogs, tooltips and progress."
             />
 
             <div className="demo-grid demo-grid--2">
-              <Panel title="Sizes and status" note="The status dot is decorative; its meaning is also announced as text.">
-                <div className="demo-row demo-row--center">
-                  <Avatar name="Adeola Balogun" size="xs" status="online" />
-                  <Avatar name="Ada Lovelace" size="sm" status="away" />
-                  <Avatar name="Grace Hopper" size="md" status="busy" />
-                  <Avatar name="Alan Turing" size="lg" status="offline" />
-                  <Avatar name="Katherine Johnson" size="xl" status="online" />
-                </div>
-                <div className="demo-row demo-row--center demo-row--spaced">
-                  <Avatar name="Adeola Balogun" shape="square" size="lg" />
-                  <Avatar name="DevNest" src="/avatar-sample.svg" size="lg" status="online" />
-                </div>
-              </Panel>
-
-              <Panel title="Tooltips" note="Hover or focus the triggers. Escape dismisses without losing focus.">
-                <div className="demo-row demo-row--center">
-                  <Tooltip content="Copy install command">
-                    <Button variant="outline" size="sm">Top</Button>
-                  </Tooltip>
-                  <Tooltip content="Opens in a new tab" position="bottom">
-                    <Button variant="outline" size="sm">Bottom</Button>
-                  </Tooltip>
-                  <Tooltip content="Shown to the left" position="left">
-                    <Button variant="outline" size="sm">Left</Button>
-                  </Tooltip>
-                  <Tooltip content="Shown to the right" position="right">
-                    <Button variant="outline" size="sm">Right</Button>
-                  </Tooltip>
-                </div>
-                <div className="demo-row demo-row--center demo-row--spaced">
-                  <Tooltip content="Close panel">
-                    <Button variant="ghost" aria-label="Close panel">
-                      <Close size={16} />
-                    </Button>
-                  </Tooltip>
-                  <Tooltip content="Component details">
-                    <Button variant="ghost" aria-label="Component details">
-                      <Info size={16} />
-                    </Button>
-                  </Tooltip>
-                  <div className="demo-avatarStack">
-                    {["Adeola Balogun", "Ada Lovelace", "Grace Hopper", "Alan Turing"].map((name) => (
-                      <Avatar key={name} name={name} size="sm" />
-                    ))}
-                    <span className="demo-avatarStack__note">+7</span>
-                  </div>
-                </div>
-              </Panel>
-            </div>
-          </section>
-
-          {/* ------------------------------------------------------ progress */}
-          <section id="progress" className="demo-section" aria-labelledby="progress-heading">
-            <SectionHeading
-              eyebrow="progress"
-              title="Progress & paging"
-              description="Determinate bars for measurable work, spinners for short waits, and pagination that marks the current page for assistive tech."
-            />
-
-            <Card eyebrow="Usage" title="Build minutes this month" subtitle="Resets on 1 January">
               <div className="demo-stack">
-                <ProgressBar label="Build minutes" value={820} max={1000} showValue variant="warning" />
-                <ProgressBar label="Artifacts stored" value={2.4} max={10} showValue variant="primary" valueText="2.4 GB of 10 GB" />
-                <ProgressBar label="Tests passing" value={89} max={89} showValue variant="success" valueText="89 of 89 tests passing" />
-                <ProgressBar label="Indexing stories…" indeterminate variant="navy" />
+                <Alert variant="info" title="Delivery is running on time" dismissible>
+                  Orders placed before 4pm ship the same working day.
+                </Alert>
+                <Alert variant="success" title="Payment received" dismissible>
+                  Your invoice is in your inbox and the order is being packed.
+                </Alert>
+                <Alert
+                  variant="warning"
+                  title="Only 3 left in stock"
+                  action={
+                    <button type="button" className="demo-textBtn" onClick={() => addToCart(PRODUCTS[7])}>
+                      Add Echo Buds Pro 2 to cart
+                    </button>
+                  }
+                >
+                  This colourway sells out quickly — reserve yours now.
+                </Alert>
+                <Alert variant="danger" title="Card declined">
+                  The card ending 4242 was declined. Update your payment method to keep the order.
+                </Alert>
               </div>
-            </Card>
+
+              <div className="demo-stack">
+                <Panel title="Toast notifications" note="Announced through a polite live region; auto-dismiss after 4.5s.">
+                  <div className="demo-row">
+                    <button
+                      type="button"
+                      className="demo-btnLink demo-btnLink--primary demo-btnLink--sm"
+                      onClick={() => toast.success("Added to cart", "Nova X9 Pro 5G · 1 × $1,199")}
+                    >
+                      Success toast
+                    </button>
+                    <button
+                      type="button"
+                      className="demo-btnLink demo-btnLink--sm"
+                      onClick={() => toast.error("Payment failed", "Check the card details and try again.")}
+                    >
+                      Error toast
+                    </button>
+                    <button
+                      type="button"
+                      className="demo-btnLink demo-btnLink--sm"
+                      onClick={() => toast.warning("Low stock", "Only 3 units of this colourway remain.")}
+                    >
+                      Warning toast
+                    </button>
+                    <button
+                      type="button"
+                      className="demo-btnLink demo-btnLink--sm"
+                      onClick={() => toast.info("Price drop", "Volt 737 Power Bank is now $149.99.")}
+                    >
+                      Info toast
+                    </button>
+                  </div>
+                  <div className="demo-toastPreview">
+                    <Toast
+                      variant="success"
+                      title="Added to cart"
+                      onClose={() => {}}
+                    >
+                      Nova X9 Pro 5G · 1 × $1,199
+                    </Toast>
+                  </div>
+                </Panel>
+
+                <Panel title="Dialogs" note="Focus is trapped, Escape closes, focus returns to the trigger.">
+                  <div className="demo-row">
+                    <button type="button" className="demo-btnLink demo-btnLink--sm" onClick={() => setModal("size-guide")}>
+                      Delivery & returns
+                    </button>
+                    <button type="button" className="demo-btnLink demo-btnLink--sm" onClick={() => setModal("cart")}>
+                      Cart dialog
+                    </button>
+                    <button type="button" className="demo-btnLink demo-btnLink--sm" onClick={() => setModal("order-placed")}>
+                      Order confirmation
+                    </button>
+                    <button type="button" className="demo-btnLink demo-btnLink--sm" onClick={() => setModal("wishlist")}>
+                      Wishlist
+                    </button>
+                  </div>
+                </Panel>
+
+                <Panel title="Tooltips" note="Hover or focus. Escape dismisses.">
+                  <div className="demo-row demo-row--center">
+                    <Tooltip content="Free next-day delivery">
+                      <span className="demo-tooltipTarget" tabIndex={0}>Delivery</span>
+                    </Tooltip>
+                    <Tooltip content="2-year surplus Gd warranty" position="bottom">
+                      <span className="demo-tooltipTarget" tabIndex={0}>Warranty</span>
+                    </Tooltip>
+                    <Tooltip content="Returns accepted for 14 days" position="left">
+                      <span className="demo-tooltipTarget" tabIndex={0}>Returns</span>
+                    </Tooltip>
+                  </div>
+                </Panel>
+              </div>
+            </div>
 
             <div className="demo-grid demo-grid--2">
-              <Panel title="Spinners" note="Each carries a polite live label; the ring itself is decorative.">
+              <Panel title="Loading states" note="The ring is decorative; role=status announces the label once.">
                 <div className="demo-row demo-row--center">
-                  <Spinner size="sm" label="Loading small" />
-                  <Spinner size="md" label="Loading medium" />
-                  <Spinner size="lg" label="Loading large" />
+                  <LoadingSpinner size="sm" label="Loading small" />
+                  <LoadingSpinner size="md" label="Loading medium" />
+                  <LoadingSpinner size="lg" label="Loading large" />
                   <span className="demo-darkChip">
-                    <Spinner tone="inverse" label="Loading on dark" />
+                    <LoadingSpinner tone="inverse" label="Loading on navy" />
                   </span>
                 </div>
+                <div className="demo-stack demo-stack--tight demo-row--spaced">
+                  <LoadingSpinner overlay label="Checking stock levels" />
+                  <AddToCartButton loading>Adding to cart</AddToCartButton>
+                </div>
               </Panel>
 
-              <Panel title="Pagination" note="aria-current marks the page; the ends disable instead of disappearing.">
-                <Pagination page={page} pageCount={12} onChange={setPage} showFirstLast />
-                <p className="demo-panel__note demo-panel__note--mt">Page {page} of 12</p>
+              <Panel title="Progress" note="Free-delivery threshold, checkout steps and an indeterminate state.">
+                <div className="demo-stack">
+                  <ProgressBar label="Free delivery threshold" value={749} max={1000} showValue />
+                  <ProgressBar
+                    label="Order status"
+                    value={5}
+                    max={6}
+                    variant="success"
+                    valueText="Step 5 of 6 — out for delivery"
+                    showValue
+                  />
+                  <ProgressBar label="Warranty registration" value={100} variant="primary" showValue valueText="Registration complete" />
+                  <ProgressBar label="Syncing stock…" indeterminate variant="accent" />
+                  <ProgressBar label="Storage used" value={92} variant="danger" size="sm" showValue valueText="92% of storage used" />
+                </div>
               </Panel>
             </div>
           </section>
@@ -703,189 +1107,268 @@ export default function App() {
           {/* -------------------------------------------------------- tokens */}
           <section id="tokens" className="demo-section" aria-labelledby="tokens-heading">
             <SectionHeading
-              eyebrow="tokens"
-              title="Design tokens"
-              description="Every colour, size and shadow on this page resolves to a CSS variable in tokens.css — nothing is hard-coded in a component."
+              id="tokens"
+              eyebrow="Foundation"
+              title="Brand design system"
+              description="The palette, type scale, spacing, radii and elevation that every component reads from. All 90+ values are CSS custom properties in tokens.css."
             />
 
             <Panel title="Palette">
               <ul className="demo-swatches">
                 {[
-                  ["Navy", "#101B35", "var(--dn-navy)"],
-                  ["Blue", "#3563E9", "var(--dn-blue)"],
-                  ["Blue 2", "#6287F5", "var(--dn-blue-secondary)"],
-                  ["Background", "#F7F8FC", "var(--dn-bg)"],
-                  ["Text", "#1C2740", "var(--dn-text)"],
-                  ["Muted", "#75819A", "var(--dn-muted)"],
-                  ["Success", "#16A36A", "var(--dn-success)"],
-                  ["Warning", "#E9A23B", "var(--dn-warning)"],
-                  ["Danger", "#DC4C4C", "var(--dn-danger)"],
-                ].map(([name, hex, token]) => (
+                  ["Primary", "#172554", "var(--sg-primary)", "#fff"],
+                  ["Secondary", "#2563EB", "var(--sg-secondary)", "#fff"],
+                  ["Accent", "#F59E0B", "var(--sg-accent)", "#172554"],
+                  ["Background", "#F8FAFC", "var(--sg-bg)", "#0F172A"],
+                  ["White", "#FFFFFF", "var(--sg-white)", "#0F172A"],
+                  ["Text", "#0F172A", "var(--sg-text)", "#fff"],
+                  ["Muted", "#64748B", "var(--sg-muted)", "#fff"],
+                  ["Success", "#16A34A", "var(--sg-success)", "#fff"],
+                  ["Danger", "#DC2626", "var(--sg-danger)", "#fff"],
+                ].map(([name, hex, token, ink]) => (
                   <li key={name} className="demo-swatch">
-                    <span className="demo-swatch__chip" style={{ background: hex }} aria-hidden="true" />
-                    <span className="demo-swatch__name">{name}</span>
-                    <span className="demo-swatch__hex">{hex}</span>
-                    <code className="demo-swatch__token">{token}</code>
+                    <span className="demo-swatch__chip" style={{ background: hex, color: ink }} aria-hidden="true">
+                      Aa
+                    </span>
+                    <div>
+                      <p className="demo-swatch__name">{name}</p>
+                      <p className="demo-swatch__hex">{hex}</p>
+                      <code className="demo-swatch__token">{token}</code>
+                    </div>
                   </li>
                 ))}
               </ul>
+              <p className="demo-panel__note demo-panel__note--mt">
+                Muted copy at 15px and below uses <code>--sg-muted-strong</code> (#475569) for 7:1 contrast;
+                filled success and danger buttons use their darker <code>-strong</code> variants.
+              </p>
             </Panel>
 
             <div className="demo-grid demo-grid--2">
-              <Panel title="Type scale" note="Inter for UI copy, JetBrains Mono for code.">
+              <Panel title="Type scale" note="Manrope for display, Inter for UI copy, JetBrains Mono for code.">
                 <div className="demo-type">
-                  <p className="demo-type__xl">38 / Display</p>
-                  <p className="demo-type__lg">30 / Heading 1</p>
-                  <p className="demo-type__md">24 / Heading 2</p>
-                  <p className="demo-type__sm">17 / Heading 3</p>
-                  <p className="demo-type__body">15 / Body — the default reading size across the library.</p>
-                  <p className="demo-type__tiny">12 / Meta and captions</p>
+                  <p className="demo-type__xl">Manrope 48 / Display</p>
+                  <p className="demo-type__lg">Manrope 38 / Page title</p>
+                  <p className="demo-type__md">Manrope 24 / Section</p>
+                  <p className="demo-type__sm">Manrope 17 / Card title</p>
+                  <p className="demo-type__body">Inter 15 / Body — the reading size across the library.</p>
+                  <p className="demo-type__tiny">Inter 12 / Meta, timestamps, captions</p>
                 </div>
               </Panel>
 
-              <Panel title="Radius & shadow">
+              <Panel title="Radius & elevation">
                 <div className="demo-tiles">
                   {[
-                    ["xs", "var(--dn-radius-xs)"],
-                    ["sm", "var(--dn-radius-sm)"],
-                    ["md", "var(--dn-radius-md)"],
-                    ["lg", "var(--dn-radius-lg)"],
-                    ["pill", "var(--dn-radius-pill)"],
+                    ["xs 8", "var(--sg-radius-xs)"],
+                    ["sm 10", "var(--sg-radius-sm)"],
+                    ["md 14", "var(--sg-radius-md)"],
+                    ["lg 20", "var(--sg-radius-lg)"],
+                    ["pill", "var(--sg-radius-pill)"],
                   ].map(([label, radius]) => (
                     <div key={label} className="demo-tile" style={{ borderRadius: radius }}>
                       <span>{label}</span>
                     </div>
                   ))}
                 </div>
+                <div className="demo-shadows">
+                  {["xs", "sm", "md", "lg"].map((shadow) => (
+                    <div key={shadow} className="demo-shadow" style={{ boxShadow: `var(--sg-shadow-${shadow})` }}>
+                      shadow-{shadow}
+                    </div>
+                  ))}
+                </div>
               </Panel>
             </div>
+
+            <Panel title="Categories in use" note="The demo data behind the cards, filters and breadcrumbs.">
+              <ul className="demo-categories">
+                {CATEGORIES.map((category) => (
+                  <li key={category.id}>
+                    <span>{category.label}</span>
+                    <span className="demo-categories__count">{category.count}</span>
+                  </li>
+                ))}
+              </ul>
+            </Panel>
           </section>
 
           <footer className="demo-footer">
             <p>
-              <strong>DevNest UI</strong> · Codveda internship, Advanced Level Task 1 · Built with React,
-              Vite and Storybook.
+              <strong>surplus Gd UI</strong> · Codveda internship, Advanced Level Task 1 · React, Vite and
+              Storybook.
             </p>
             <p className="demo-footer__fine">
               The package is prepared for npm locally and <strong>has not been published</strong>. Run
-              <code> npm run build:lib</code> to produce the distributable.
+              <code> npm run build:lib</code> to produce the distributable, and
+              <code> npm run storybook</code> for the full component documentation.
             </p>
           </footer>
         </main>
       </div>
 
-      {/* ----------------------------------------------------------- modals */}
+      {/* ---------------------------------------------------------- dialogs */}
       <Modal
-        open={modal === "install"}
+        open={modal === "quick-view"}
         onClose={() => setModal(null)}
-        title="Install DevNest UI locally"
-        description="The package is not on the npm registry yet — build it and link the folder."
         size="lg"
+        title={quickView?.title}
+        description={quickView ? `${quickView.brand} · ${quickView.rating} stars from ${quickView.reviewCount} reviews` : undefined}
         footer={
           <>
-            <Button variant="ghost" onClick={() => setModal(null)}>
-              Close
-            </Button>
-            <Button onClick={() => setModal(null)}>Got it</Button>
+            <button type="button" className="demo-btnLink demo-btnLink--sm" onClick={() => setModal(null)}>
+              Keep browsing
+            </button>
+            <AddToCartButton
+              onClick={() => {
+                if (quickView) addToCart(quickView);
+                setModal(null);
+              }}
+            >
+              Add to cart
+            </AddToCartButton>
+          </>
+        }
+      >
+        {quickView ? (
+          <div className="demo-quickView">
+            <img src={quickView.image} alt={quickView.images[0].alt} className="demo-quickView__image" />
+            <div>
+              <ProductPrice
+                price={quickView.price}
+                compareAtPrice={quickView.compareAtPrice}
+                size="lg"
+              />
+              <div className="demo-row demo-row--center demo-row--spaced">
+                <StockStatus status={quickView.stock} quantity={quickView.stockQuantity} showCount />
+                <DiscountBadge price={quickView.price} compareAtPrice={quickView.compareAtPrice} />
+              </div>
+              <p className="demo-quickView__copy">
+                Sealed retail unit with full surplus Gd warranty. Free next-day delivery, 14-day returns and
+                a 2-year plan included.
+              </p>
+            </div>
+          </div>
+        ) : null}
+      </Modal>
+
+      <Modal
+        open={modal === "cart"}
+        onClose={() => setModal(null)}
+        size="lg"
+        title="Your cart"
+        description={`${itemCount} ${itemCount === 1 ? "item" : "items"} · free delivery over $500`}
+        footer={
+          <>
+            <button type="button" className="demo-btnLink demo-btnLink--sm" onClick={() => setModal(null)}>
+              Continue shopping
+            </button>
+            <CheckoutButton total={subtotal + shipping + tax - discount} note={null} fullWidth={false} onClick={handleCheckout} />
           </>
         }
       >
         <div className="demo-stack">
-          <pre className="demo-code">
-{`cd "ADVANCE LEVEL/Task 1"
-npm install
-npm run build:lib     # produces dist/
-npm pack              # devnest-ui-0.1.0.tgz`}
-          </pre>
-          <p style={{ margin: 0 }}>
-            Then in another project: <code>npm install ../devnest-ui-0.1.0.tgz</code>, import
-            <code> devnest-ui/styles.css</code> once, and use the components.
-          </p>
-          <Alert variant="info" title="Not published">
-            Nothing is uploaded to npm. `prepublishOnly` runs the library build if you ever decide to publish it yourself.
-          </Alert>
+          {cartLines.length ? (
+            cartLines.map((line) => (
+              <CartItem
+                key={line.id}
+                image={line.image}
+                imageAlt={line.images[0].alt}
+                brand={line.brand}
+                title={line.title}
+                price={line.price}
+                quantity={line.quantity}
+                variant={line.variant}
+                onQuantityChange={(next) =>
+                  setCart((current) =>
+                    current.map((entry) => (entry.id === line.id ? { ...entry, quantity: next } : entry))
+                  )
+                }
+                onRemove={() => removeFromCart(line)}
+              />
+            ))
+          ) : (
+            <p>Your cart is empty.</p>
+          )}
         </div>
       </Modal>
 
       <Modal
-        open={modal === "confirm"}
+        open={modal === "size-guide"}
+        onClose={() => setModal(null)}
+        title="Delivery & returns"
+        description="What to expect after you place an order."
+        footer={
+          <button type="button" className="demo-btnLink demo-btnLink--sm" onClick={() => setModal(null)}>
+            Got it
+          </button>
+        }
+      >
+        <ul className="demo-list">
+          <li>Express orders placed before 4pm ship the same working day.</li>
+          <li>Free next-day delivery on orders above $500; $19 below that.</li>
+          <li>Returns accepted within 14 days in the original packaging.</li>
+          <li>Every device includes a 2-year surplus Gd warranty.</li>
+        </ul>
+      </Modal>
+
+      <Modal
+        open={modal === "order-placed"}
         onClose={() => setModal(null)}
         size="sm"
-        title="Delete this component?"
-        description="This removes the story and its tests. It cannot be undone."
+        title="Order confirmed"
+        description="Order SG-48322 · arriving tomorrow"
         footer={
-          <>
-            <Button variant="ghost" onClick={() => setModal(null)}>
-              Cancel
-            </Button>
-            <Button variant="danger" onClick={() => setModal(null)}>
-              Delete
-            </Button>
-          </>
+          <button type="button" className="demo-btnLink demo-btnLink--primary demo-btnLink--sm" onClick={() => setModal(null)}>
+            Done
+          </button>
         }
-      >
-        <p style={{ margin: 0 }}>
-          Focus starts on the close button, Tab cycles through both actions, and Escape returns you to the
-          trigger.
-        </p>
-      </Modal>
-
-      <Modal
-        open={modal === "anatomy"}
-        onClose={() => setModal(null)}
-        title="Component API"
-        description="Props are typed by convention and documented in Storybook."
-        size="lg"
-        footer={<Button onClick={() => setModal(null)}>Close</Button>}
       >
         <div className="demo-stack">
-          <pre className="demo-code">
-{`<Button
-  variant="primary"   // primary | secondary | outline | ghost | danger | success
-  size="md"           // sm | md | lg
-  loading={false}
-  fullWidth={false}
-  iconLeft={null}
-  iconRight={null}
->
-  Save changes
-</Button>`}
-          </pre>
+          <div className="demo-confirmIcon" aria-hidden="true">
+            <CheckCircle size={30} />
+          </div>
           <p style={{ margin: 0 }}>
-            Every component keeps native semantics first: buttons are buttons, labels are labels, and the
-            dialog is a real `role="dialog"` with a focus trap.
+            A receipt is on its way to your inbox. You can track the delivery from your account at any time.
           </p>
+          <OrderStatusBadge status="packed" />
         </div>
       </Modal>
 
       <Modal
-        open={modal === "form"}
+        open={modal === "wishlist"}
         onClose={() => setModal(null)}
-        title="Invite a teammate"
-        description="They will get access to this workspace."
+        title="Wishlist"
+        description={`${wishlist.length} saved ${wishlist.length === 1 ? "product" : "products"}`}
         footer={
-          <>
-            <Button variant="ghost" onClick={() => setModal(null)}>
-              Cancel
-            </Button>
-            <Button onClick={() => setModal(null)}>Send invite</Button>
-          </>
+          <button type="button" className="demo-btnLink demo-btnLink--sm" onClick={() => setModal(null)}>
+            Close
+          </button>
         }
       >
-        <div className="demo-form">
-          <EmailInput label="Their email" placeholder="teammate@company.com" required />
-          <Select
-            label="Role"
-            placeholder="Choose a role"
-            options={[
-              { value: "viewer", label: "Viewer" },
-              { value: "editor", label: "Editor" },
-              { value: "admin", label: "Admin" },
-            ]}
-          />
-          <Checkbox label="Send a welcome note" description="Includes a short getting-started guide." />
-        </div>
+        {wishlist.length ? (
+          <ul className="demo-list">
+            {wishlist.map((id) => {
+              const product = PRODUCTS.find((entry) => entry.id === id);
+              if (!product) return null;
+              return (
+                <li key={id}>
+                  <strong>{product.title}</strong> — {formatPrice(product.price)}
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p style={{ margin: 0 }}>Nothing saved yet. Use the heart on any product card.</p>
+        )}
       </Modal>
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ToastProvider position="bottom-right">
+      <Showcase />
+    </ToastProvider>
   );
 }

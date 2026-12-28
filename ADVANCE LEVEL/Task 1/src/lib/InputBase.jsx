@@ -6,9 +6,9 @@ import "../styles/tokens.css";
 import "../styles/forms.css";
 
 /**
- * Shared input internals for TextInput / EmailInput / PasswordInput.
- * Handles label association, hint + error wiring (aria-describedby), required
- * marking and the optional password reveal button.
+ * Shared internals for InputField (and any single-line text input).
+ * Handles label association, hint/error wiring through aria-describedby,
+ * the required marker and the optional password reveal button.
  */
 const InputBase = forwardRef(function InputBase(
   {
@@ -20,8 +20,10 @@ const InputBase = forwardRef(function InputBase(
     optional = false,
     size = "md",
     leadingIcon = null,
+    trailing = null,
     revealable = false,
     className,
+    fieldClassName,
     id,
     type = "text",
     ...rest
@@ -29,38 +31,33 @@ const InputBase = forwardRef(function InputBase(
   ref
 ) {
   const autoId = useId();
-  const inputId = id || `dn-input-${autoId}`;
+  const inputId = id || `sg-input-${autoId}`;
   const hintId = `${inputId}-hint`;
   const errorId = `${inputId}-error`;
   const [revealed, setRevealed] = useState(false);
 
-  const describedBy = [error && errorId, hint && hintId]
-    .filter(Boolean)
-    .join(" ") || undefined;
-
   const hasError = Boolean(error);
   const resolvedType = revealable ? (revealed ? "text" : "password") : type;
+  const describedBy =
+    [hasError && errorId, !hasError && hint && hintId].filter(Boolean).join(" ") || undefined;
 
   return (
-    <div className={cx("dn-field", className)}>
+    <div className={cx("sg-field", fieldClassName)}>
       {label ? (
-        <label
-          className={cx("dn-label", hideLabel && "dn-srOnly")}
-          htmlFor={inputId}
-        >
+        <label className={cx("sg-label", hideLabel && "sg-srOnly")} htmlFor={inputId}>
           {label}
           {required ? (
-            <span className="dn-label__required" aria-hidden="true">
+            <span className="sg-label__required" aria-hidden="true">
               *
             </span>
           ) : null}
-          {optional ? <span className="dn-label__optional">(optional)</span> : null}
+          {optional ? <span className="sg-label__optional">(optional)</span> : null}
         </label>
       ) : null}
 
-      <div className="dn-controlWrap">
+      <div className="sg-controlWrap">
         {leadingIcon ? (
-          <span className="dn-controlWrap__leading" aria-hidden="true">
+          <span className="sg-controlWrap__leading" aria-hidden="true">
             {leadingIcon}
           </span>
         ) : null}
@@ -70,11 +67,12 @@ const InputBase = forwardRef(function InputBase(
           id={inputId}
           type={resolvedType}
           className={cx(
-            "dn-input",
-            `dn-input--${size}`,
-            leadingIcon && "dn-input--withLeading",
-            revealable && "dn-input--withTrailing",
-            hasError && "dn-input--invalid"
+            "sg-input",
+            `sg-input--${size}`,
+            leadingIcon && "sg-input--withLeading",
+            (revealable || trailing) && "sg-input--withTrailing",
+            hasError && "sg-input--invalid",
+            className
           )}
           required={required || undefined}
           aria-invalid={hasError || undefined}
@@ -83,29 +81,29 @@ const InputBase = forwardRef(function InputBase(
         />
 
         {revealable ? (
-          <span className="dn-controlWrap__trailing">
+          <span className="sg-controlWrap__trailing">
             <button
               type="button"
-              className="dn-inputAction"
+              className="sg-inputAction"
               onClick={() => setRevealed((value) => !value)}
               aria-pressed={revealed}
             >
               {revealed ? <EyeOff size={17} /> : <Eye size={17} />}
-              <span className="dn-srOnly">
-                {revealed ? "Hide password" : "Show password"}
-              </span>
+              <span className="sg-srOnly">{revealed ? "Hide password" : "Show password"}</span>
             </button>
           </span>
+        ) : trailing ? (
+          <span className="sg-controlWrap__trailing">{trailing}</span>
         ) : null}
       </div>
 
       {hasError ? (
-        <p className="dn-errorText" id={errorId}>
+        <p className="sg-errorText" id={errorId}>
           <Warning size={13} />
           <span>{error}</span>
         </p>
       ) : hint ? (
-        <p className="dn-hint" id={hintId}>
+        <p className="sg-hint" id={hintId}>
           {hint}
         </p>
       ) : null}

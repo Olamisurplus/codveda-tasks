@@ -1,23 +1,19 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-/** Demo application (the DevNest UI showcase page). */
+/** Demo site (component showcase). Library output lives in dist/. */
 export default defineConfig({
   plugins: [react()],
-  build: {
-    // The demo site is built separately from the library bundle so the two do
-    // not overwrite each other (library output lives in dist/).
-    outDir: "dist-demo",
-  },
+  build: { outDir: "dist-demo" },
   server: {
     host: true,
-    port: 5176,
+    port: 5177,
     strictPort: true,
     allowedHosts: true,
   },
   preview: {
     host: true,
-    port: 4176,
+    port: 4177,
     strictPort: true,
     allowedHosts: true,
   },

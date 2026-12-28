@@ -10,14 +10,14 @@ const FOCUSABLE =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /**
- * Accessible dialog.
+ * Accessible dialog used for quick-view, size guides, cart and confirmation.
  *
- * - Renders in a portal so it is never clipped by a parent's overflow.
- * - Traps Tab / Shift+Tab inside the panel while open.
- * - Closes on Escape (and on backdrop click, unless disabled).
- * - Locks background scroll and moves focus into the dialog on open, then
- *   restores focus to the element that opened it on close.
- * - `aria-modal` + `aria-labelledby` give it a name and hide siblings from AT.
+ * - Rendered in a portal, so no parent overflow can clip it.
+ * - Focus moves inside on open and is trapped (Tab / Shift+Tab cycle).
+ * - Escape and the close button dismiss it; focus returns to the opener.
+ * - Background scroll is locked and restored.
+ * - `aria-modal` + `aria-labelledby` / `aria-describedby` name the dialog and
+ *   hide the rest of the page from assistive technology.
  */
 export default function Modal({
   open,
@@ -48,9 +48,8 @@ export default function Modal({
       }
       if (event.key !== "Tab" || !panelRef.current) return;
 
-      /* Every focusable child of the panel is part of the loop. Filtering on
-         layout (offsetParent / client rects) would silently drop nodes in
-         non-visual environments, so the trap is purely structural. */
+      /* The trap is structural: every focusable child of the panel counts, so
+         it behaves the same in a browser and in a headless DOM. */
       const nodes = Array.from(panelRef.current.querySelectorAll(FOCUSABLE));
       if (nodes.length === 0) {
         event.preventDefault();
@@ -81,9 +80,7 @@ export default function Modal({
 
     const raf = requestAnimationFrame(() => {
       const target =
-        initialFocusRef?.current ||
-        panelRef.current?.querySelector(FOCUSABLE) ||
-        panelRef.current;
+        initialFocusRef?.current || panelRef.current?.querySelector(FOCUSABLE) || panelRef.current;
       target?.focus?.();
     });
 
@@ -91,9 +88,7 @@ export default function Modal({
       cancelAnimationFrame(raf);
       document.body.style.overflow = overflow;
       const node = restoreRef.current;
-      if (node && typeof node.focus === "function") {
-        node.focus();
-      }
+      if (node && typeof node.focus === "function") node.focus();
     };
   }, [open, initialFocusRef]);
 
@@ -101,7 +96,7 @@ export default function Modal({
 
   return createPortal(
     <div
-      className="dn-modal"
+      className="sg-modal"
       onMouseDown={(event) => {
         if (closeOnBackdrop && event.target === event.currentTarget) onClose?.();
       }}
@@ -113,19 +108,19 @@ export default function Modal({
         aria-labelledby={title ? titleId : labelledBy}
         aria-describedby={description ? descId : undefined}
         tabIndex={-1}
-        className={cx("dn-modal__panel", `dn-modal__panel--${size}`, className)}
+        className={cx("sg-modal__panel", `sg-modal__panel--${size}`, className)}
         onKeyDown={handleKeyDown}
       >
         {title || showClose ? (
-          <header className="dn-modal__header">
+          <header className="sg-modal__header">
             <div>
               {title ? (
-                <h2 className="dn-modal__title" id={titleId}>
+                <h2 className="sg-modal__title" id={titleId}>
                   {title}
                 </h2>
               ) : null}
               {description ? (
-                <p className="dn-modal__desc" id={descId}>
+                <p className="sg-modal__desc" id={descId}>
                   {description}
                 </p>
               ) : null}
@@ -133,7 +128,7 @@ export default function Modal({
             {showClose ? (
               <button
                 type="button"
-                className="dn-modal__close"
+                className="sg-modal__close"
                 onClick={() => onClose?.()}
                 aria-label="Close dialog"
               >
@@ -143,9 +138,9 @@ export default function Modal({
           </header>
         ) : null}
 
-        <div className="dn-modal__body">{children}</div>
+        <div className="sg-modal__body">{children}</div>
 
-        {footer ? <footer className="dn-modal__footer">{footer}</footer> : null}
+        {footer ? <footer className="sg-modal__footer">{footer}</footer> : null}
       </div>
     </div>,
     document.body

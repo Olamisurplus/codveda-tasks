@@ -25,9 +25,9 @@ function buildPages(page, pageCount, siblingCount) {
 }
 
 /**
- * Page navigation. Rendered as a <nav> with aria-label so it appears in a screen
- * reader's landmark list; the current page uses aria-current="page" rather than
- * a colour-only cue.
+ * Catalogue pagination. A <nav> landmark, real buttons, `aria-current="page"` on
+ * the active page, and Previous / Next disabled (not hidden) at the ends so the
+ * layout never jumps. Pair it with a result count in the page copy.
  */
 export default function Pagination({
   page = 1,
@@ -48,19 +48,19 @@ export default function Pagination({
   };
 
   return (
-    <nav className={cx("dn-pagination", className)} aria-label={label} {...rest}>
-      <ul className="dn-pagination__list">
+    <nav className={cx("sg-pagination", className)} aria-label={label} {...rest}>
+      <ul className="sg-pagination__list">
         {showFirstLast ? (
           <li>
             <button
               type="button"
-              className="dn-pagination__page"
+              className="sg-pagination__page"
               onClick={() => go(1)}
               disabled={page === 1}
               aria-label="First page"
             >
-              <ChevronLeft size={15} />
-              <ChevronLeft size={15} style={{ marginLeft: "-8px" }} />
+              <ChevronLeft size={14} />
+              <ChevronLeft size={14} style={{ marginLeft: "-7px" }} />
             </button>
           </li>
         ) : null}
@@ -68,12 +68,12 @@ export default function Pagination({
         <li>
           <button
             type="button"
-            className="dn-pagination__page dn-pagination__page--control"
+            className="sg-pagination__page sg-pagination__page--control"
             onClick={() => go(page - 1)}
             disabled={page === 1}
           >
             <ChevronLeft size={15} />
-            <span className="dn-pagination__controlText">Previous</span>
+            <span className="sg-pagination__controlText">Previous</span>
           </button>
         </li>
 
@@ -82,10 +82,7 @@ export default function Pagination({
             <li key={entry}>
               <button
                 type="button"
-                className={cx(
-                  "dn-pagination__page",
-                  entry === page && "dn-pagination__page--current"
-                )}
+                className={cx("sg-pagination__page", entry === page && "sg-pagination__page--current")}
                 onClick={() => go(entry)}
                 aria-current={entry === page ? "page" : undefined}
                 aria-label={`Page ${entry}`}
@@ -95,7 +92,7 @@ export default function Pagination({
             </li>
           ) : (
             <li key={entry} aria-hidden="true">
-              <span className="dn-pagination__ellipsis">&hellip;</span>
+              <span className="sg-pagination__ellipsis">&hellip;</span>
             </li>
           )
         )}
@@ -103,11 +100,11 @@ export default function Pagination({
         <li>
           <button
             type="button"
-            className="dn-pagination__page dn-pagination__page--control"
+            className="sg-pagination__page sg-pagination__page--control"
             onClick={() => go(page + 1)}
             disabled={page === pageCount}
           >
-            <span className="dn-pagination__controlText">Next</span>
+            <span className="sg-pagination__controlText">Next</span>
             <ChevronRight size={15} />
           </button>
         </li>
@@ -116,13 +113,13 @@ export default function Pagination({
           <li>
             <button
               type="button"
-              className="dn-pagination__page"
+              className="sg-pagination__page"
               onClick={() => go(pageCount)}
               disabled={page === pageCount}
               aria-label="Last page"
             >
-              <ChevronRight size={15} />
-              <ChevronRight size={15} style={{ marginLeft: "-8px" }} />
+              <ChevronRight size={14} />
+              <ChevronRight size={14} style={{ marginLeft: "-7px" }} />
             </button>
           </li>
         ) : null}

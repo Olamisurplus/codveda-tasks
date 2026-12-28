@@ -5,10 +5,12 @@ import "../../styles/tokens.css";
 import "./Tooltip.css";
 
 /**
- * Tooltip for short, supplementary hints. The trigger keeps its own semantics:
- * we only add aria-describedby pointing at the tooltip text, and we open on
- * hover *and* keyboard focus so the hint is reachable without a mouse.
- * Never put interactive content or essential information in a tooltip.
+ * Tooltip for short, supplementary hints (delivery estimate, stock note, icon
+ * meanings). It opens on pointer hover *and* keyboard focus, so the hint is
+ * never mouse-only, and Escape dismisses it. The trigger keeps its own
+ * semantics; the tooltip only contributes aria-describedby.
+ *
+ * Never place interactive content or essential information in a tooltip.
  */
 export default function Tooltip({
   children,
@@ -35,14 +37,6 @@ export default function Tooltip({
     setOpen(false);
   };
 
-  const handleKeyDown = (event) => {
-    if (event.key === "Escape" && open) {
-      event.stopPropagation();
-      hide();
-    }
-    children.props.onKeyDown?.(event);
-  };
-
   const trigger = cloneElement(children, {
     "aria-describedby": open ? id : children.props["aria-describedby"],
     onMouseEnter: show,
@@ -55,19 +49,22 @@ export default function Tooltip({
       hide();
       children.props.onBlur?.(event);
     },
-    onKeyDown: handleKeyDown,
+    onKeyDown: (event) => {
+      if (event.key === "Escape" && open) {
+        event.stopPropagation();
+        hide();
+      }
+      children.props.onKeyDown?.(event);
+    },
   });
 
   return (
-    <span
-      className={cx("dn-tooltip", `dn-tooltip--${position}`, className)}
-      onMouseLeave={hide}
-    >
+    <span className={cx("sg-tooltip", `sg-tooltip--${position}`, className)} onMouseLeave={hide}>
       {trigger}
       <span
         id={id}
         role="tooltip"
-        className="dn-tooltip__bubble"
+        className="sg-tooltip__bubble"
         data-open={open ? "true" : "false"}
         aria-hidden={open ? undefined : "true"}
       >

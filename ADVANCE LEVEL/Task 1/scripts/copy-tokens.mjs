@@ -1,5 +1,5 @@
-/* Copies the token layer next to the library bundle so consumers can import
-   just the variables (`devnest-ui/tokens.css`) without the component styles. */
+/* Copies the token layer next to the bundle so consumers can import just the
+   design tokens (`surplus-gd-ui/tokens.css`) without the component styles. */
 import { copyFile, mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";

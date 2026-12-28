@@ -1,5 +1,5 @@
-/* Base layer for apps that consume DevNest UI: a light reset plus the type and
-   colour defaults the components expect. Import after tokens.css. */
+/* Optional base layer for apps consuming surplus Gd UI: a light reset plus the
+   type and colour defaults the components expect. Import after tokens.css. */
 
 *,
 *::before,
@@ -13,11 +13,11 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--dn-font);
-  font-size: var(--dn-text-md);
-  line-height: var(--dn-leading-normal);
-  color: var(--dn-text);
-  background: var(--dn-bg);
+  font-family: var(--sg-font);
+  font-size: var(--sg-text-md);
+  line-height: var(--sg-leading-normal);
+  color: var(--sg-text);
+  background: var(--sg-bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -26,38 +26,39 @@ h1,
 h2,
 h3,
 h4 {
-  margin: 0 0 var(--dn-space-3);
-  color: var(--dn-navy);
-  letter-spacing: -0.02em;
-  line-height: var(--dn-leading-tight);
+  margin: 0 0 var(--sg-space-3);
+  font-family: var(--sg-font-display);
+  color: var(--sg-primary);
+  letter-spacing: -0.022em;
+  line-height: var(--sg-leading-tight);
 }
 
 h1 {
-  font-size: var(--dn-text-4xl);
-  font-weight: var(--dn-weight-bold);
+  font-size: var(--sg-text-4xl);
+  font-weight: var(--sg-weight-black);
 }
 
 h2 {
-  font-size: var(--dn-text-2xl);
-  font-weight: var(--dn-weight-semibold);
+  font-size: var(--sg-text-2xl);
+  font-weight: var(--sg-weight-bold);
 }
 
 h3 {
-  font-size: var(--dn-text-lg);
-  font-weight: var(--dn-weight-semibold);
+  font-size: var(--sg-text-lg);
+  font-weight: var(--sg-weight-semibold);
 }
 
 p {
-  margin: 0 0 var(--dn-space-3);
+  margin: 0 0 var(--sg-space-3);
 }
 
 a {
-  color: var(--dn-blue);
+  color: var(--sg-secondary);
 }
 
 code,
 pre {
-  font-family: var(--dn-font-mono);
+  font-family: var(--sg-font-mono);
   font-size: 0.9em;
 }
 
@@ -67,6 +68,6 @@ svg {
 }
 
 :focus-visible {
-  outline: 2px solid var(--dn-blue);
+  outline: 2px solid var(--sg-secondary);
   outline-offset: 2px;
 }

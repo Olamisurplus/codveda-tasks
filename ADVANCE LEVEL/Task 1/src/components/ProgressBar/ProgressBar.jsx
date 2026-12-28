@@ -5,9 +5,9 @@ import "../../styles/tokens.css";
 import "./ProgressBar.css";
 
 /**
- * Determinate or indeterminate progress. When a visible label is supplied the
- * bar is labelled by it; otherwise it takes an aria-label. `aria-valuetext`
- * carries the human-readable percentage so screen readers do not read "0.42".
+ * Determinate or indeterminate progress — free-shipping thresholds, checkout
+ * steps, order tracking. `aria-valuetext` carries the human sentence so screen
+ * readers do not read a raw decimal.
  */
 export default function ProgressBar({
   value = 0,
@@ -24,24 +24,22 @@ export default function ProgressBar({
 }) {
   const id = useId();
   const safeMax = max > 0 ? max : 100;
-  const clamped = Math.min(Math.max(value, 0), safeMax);
+  const clamped = Math.min(Math.max(Number(value) || 0, 0), safeMax);
   const percent = Math.round((clamped / safeMax) * 100);
   const labelId = `${id}-label`;
+  const hasLabel = Boolean(label);
 
   return (
-    <div className={cx("dn-progress", `dn-progress--${size}`, className)} {...rest}>
-      {label || showValue ? (
-        <div className="dn-progress__head">
-          {label ? (
-            <span
-              className={cx("dn-progress__label", hideLabel && "dn-srOnly")}
-              id={labelId}
-            >
+    <div className={cx("sg-progress", `sg-progress--${size}`, className)} {...rest}>
+      {hasLabel || showValue ? (
+        <div className="sg-progress__head">
+          {hasLabel ? (
+            <span className={cx("sg-progress__label", hideLabel && "sg-srOnly")} id={labelId}>
               {label}
             </span>
           ) : null}
           {showValue && !indeterminate ? (
-            <span className="dn-progress__value" aria-hidden="true">
+            <span className="sg-progress__value" aria-hidden="true">
               {percent}%
             </span>
           ) : null}
@@ -50,22 +48,19 @@ export default function ProgressBar({
 
       <div
         className={cx(
-          "dn-progress__track",
-          `dn-progress__track--${variant}`,
-          indeterminate && "dn-progress__track--indeterminate"
+          "sg-progress__track",
+          `sg-progress__track--${variant}`,
+          indeterminate && "sg-progress__track--indeterminate"
         )}
         role="progressbar"
-        aria-labelledby={label && !hideLabel ? labelId : undefined}
-        aria-label={label && hideLabel ? label : !label ? "Progress" : undefined}
+        aria-labelledby={hasLabel && !hideLabel ? labelId : undefined}
+        aria-label={hasLabel && hideLabel ? label : !hasLabel ? "Progress" : undefined}
         aria-valuemin={indeterminate ? undefined : 0}
         aria-valuemax={indeterminate ? undefined : safeMax}
         aria-valuenow={indeterminate ? undefined : clamped}
         aria-valuetext={indeterminate ? undefined : valueText || `${percent}%`}
       >
-        <div
-          className="dn-progress__bar"
-          style={indeterminate ? undefined : { width: `${percent}%` }}
-        />
+        <div className="sg-progress__bar" style={indeterminate ? undefined : { width: `${percent}%` }} />
       </div>
     </div>
   );

@@ -1,323 +1,353 @@
-# DevNest UI — a reusable React component library
+# surplus Gd UI
 
-**Codveda Web Development Internship · Advanced Level · Task 1**
+A React component library for **surplus Gd** — a premium gadget retailer covering phones and tablets, laptops, audio, smartwatches, gaming accessories and chargers/cables.
 
-DevNest UI is a small, themeable component library built with **React 18, Vite, plain CSS and
-Storybook**. It ships 17 components on top of one token file, with a documented accessibility
-contract: native semantics first, ARIA only where the platform falls short, real keyboard support,
-visible focus, and colour contrast checked rather than assumed.
+27 components · 161 Storybook stories · one design-token layer · WCAG 2.2 AA colour choices · ready to publish to npm (prepared, **not published**).
 
-This folder also contains the demo site that shows every component in context, and the library build
-that produces distributable files. **Nothing has been published to npm** — see
-[Preparing the package](#7-preparing-the-package-not-published).
+Live showcase: `npm run dev` → http://localhost:5177 · Storybook: `npm run storybook` → http://localhost:6007
 
 ---
 
-## 1. Quick start
+## Contents
+
+1. [Quick start](#quick-start)
+2. [Theming](#theming)
+3. [Components](#components)
+4. [Usage examples](#usage-examples)
+5. [Accessibility](#accessibility)
+6. [Scripts](#scripts)
+7. [Project structure](#project-structure)
+8. [Package build](#package-build)
+
+---
+
+## Quick start
 
 ```bash
-cd "ADVANCE LEVEL/Task 1"
-npm install
+npm install            # install dependencies (React 18/19 peer)
+npm run dev            # showcase page on :5177
+npm run storybook      # component docs on :6007
+npm run build:lib      # library bundle in dist/
 ```
 
-| Command | What it does | URL |
-| --- | --- | --- |
-| `npm run dev` | Demo site with every component | <http://localhost:5176> |
-| `npm run storybook` | Storybook catalogue with docs for each component | <http://localhost:6006> |
-| `npm run build` | Production build of the demo site → `dist-demo/` | — |
-| `npm run preview` | Serves the demo build | <http://localhost:4176> |
-| `npm run build:lib` | Library bundle → `dist/` (ES + UMD + CSS + maps) | — |
-| `npm run build-storybook` | Static Storybook → `storybook-static/` | — |
+Consuming the library inside a project:
 
-Node 18+ is required (Vite 6). No other global tooling is needed.
-
----
-
-## 2. What is in the box
-
-| Group | Components |
-| --- | --- |
-| Actions | **Button** |
-| Forms | **TextInput**, **EmailInput**, **PasswordInput**, **Textarea**, **Checkbox**, **Select** |
-| Structure & navigation | **Navbar**, **Card**, **Pagination** |
-| Feedback | **Alert**, **Modal**, **Spinner**, **ProgressBar**, **Badge** |
-| Identity | **Avatar**, **Tooltip** |
-
-Every component takes props — variants, sizes, labels, hints, errors, disabled/loading states,
-callbacks — so they can be composed into real screens rather than dropped in as static markup. The
-full prop tables live in Storybook (`Components → <name> → Docs`).
-
-### Quick reference
+```bash
+npm install surplus-gd-ui
+```
 
 ```jsx
-<Button variant="primary" size="md" loading={saving} iconRight={<ArrowIcon />}>
-  Save changes
-</Button>
-
-<TextInput label="Workspace slug" hint="Lowercase letters and hyphens" error={error} required />
-
-<Select label="Team" placeholder="Choose a team" options={[{ value, label }]} onChange={…} />
-
-<Card eyebrow="Guide" title="Design tokens first" action={<Badge variant="success" dot>Merged</Badge>}
-      footer={<Button size="sm" variant="ghost">Read</Button>}>
-  Body content…
-</Card>
-
-<Alert variant="warning" title="Usage at 82%" dismissible>You have used 82% of this month's minutes.</Alert>
-
-<Modal open={open} onClose={close} title="Create a project" footer={<Button>Create</Button>}>
-  …
-</Modal>
+import "surplus-gd-ui/styles.css";           // tokens + component styles
+import { ToastProvider, Navbar, CartSummary } from "surplus-gd-ui";
 ```
 
-### Props at a glance
+Only need the design language? Import the tokens on their own:
 
-| Component | Key props |
-| --- | --- |
-| `Button` | `variant` (primary · secondary · outline · ghost · danger · success), `size` (sm · md · lg), `loading`, `disabled`, `fullWidth`, `iconLeft`, `iconRight`, `type`, forwards `ref` |
-| `TextInput` / `EmailInput` / `PasswordInput` | `label`, `hint`, `error`, `size`, `required`, `optional`, `disabled`, `readOnly`, `hideLabel`, `leadingIcon`; `PasswordInput` adds a reveal toggle |
-| `Textarea` | `label`, `hint`, `error`, `rows`, `maxLength`, `showCounter`, `size`, `required`, `optional` |
-| `Checkbox` | `label`, `description`, `checked`, `defaultChecked`, `indeterminate`, `disabled` |
-| `Select` | `label`, `options` (strings or `{ value, label }`), `placeholder`, `hint`, `error`, `size`, `disabled` |
-| `Navbar` | `brand`, `brandHref`, `links[]`, `activeHref`, `actions`, `sticky`, `variant` (light · dark), `label` |
-| `Card` | `eyebrow`, `title`, `subtitle`, `media`, `action`, `footer`, `variant` (elevated · outlined · flat), `padding`, `interactive`, `href` |
-| `Badge` | `variant` (neutral · primary · success · warning · danger · solid), `size`, `dot`, `pill` |
-| `Alert` | `variant` (info · success · warning · danger), `title`, `dismissible`, `onDismiss`, `action` |
-| `Modal` | `open`, `onClose`, `title`, `description`, `footer`, `size`, `closeOnBackdrop`, `showClose`, `initialFocusRef` |
-| `Avatar` | `src`, `name`, `size` (xs–xl), `shape`, `status` (online · away · busy · offline) |
-| `Tooltip` | `content`, `position` (top · bottom · left · right), `delay`, `disabled` |
-| `Spinner` | `size`, `tone`, `label`, `inline` |
-| `ProgressBar` | `value`, `max`, `label`, `showValue`, `size`, `variant`, `indeterminate`, `hideLabel`, `valueText` |
-| `Pagination` | `page`, `pageCount`, `onChange`, `siblingCount`, `showFirstLast`, `label` |
-
----
-
-## 3. Project structure
-
-```
-ADVANCE LEVEL/Task 1/
-├── .storybook/
-│   ├── main.js              # stories glob, addon-essentials, autodocs
-│   ├── preview.js           # backgrounds, controls, sidebar order, global autodocs tag
-│   └── storybook.css        # docs-surface styling (not shipped)
-├── public/
-│   └── avatar-sample.svg    # demo asset used by the Avatar story
-├── src/
-│   ├── components/<Name>/
-│   │   ├── <Name>.jsx       # the component
-│   │   ├── <Name>.css       # its styles
-│   │   ├── <Name>.stories.jsx
-│   │   └── index.js         # default + named export
-│   ├── lib/
-│   │   ├── cx.js            # tiny class-name joiner
-│   │   ├── icons.jsx        # inline SVG icons (aria-hidden)
-│   │   └── InputBase.jsx    # shared label/hint/error/toggle internals
-│   ├── styles/
-│   │   ├── tokens.css       # ← the design system
-│   │   ├── forms.css        # shared field scaffolding
-│   │   └── demo.css         # demo-site chrome only
-│   ├── stories/
-│   │   ├── Tokens.jsx       # interactive token reference
-│   │   ├── Tokens.css
-│   │   └── Tokens.stories.jsx
-│   ├── App.jsx              # demo site
-│   ├── main.jsx             # demo entry
-│   ├── index.css            # optional base layer (reset + type defaults)
-│   ├── index.js             # ← public entry point (all exports)
-│   └── Introduction.mdx     # Storybook landing page
-├── index.html
-├── vite.config.js           # demo build → dist-demo/, port 5176
-├── vite.lib.config.js       # library build → dist/, React external
-├── package.json
-└── README.md
+```js
+import "surplus-gd-ui/tokens.css";
 ```
 
----
+Fonts: the library expects **Manrope** (display), **Inter** (body) and **JetBrains Mono** (references) if you have them; the token stack falls back to system UI fonts, so nothing breaks without them.
 
-## 4. Design tokens
+## Theming
 
-`src/styles/tokens.css` is the single source of truth. 95 custom properties cover colour,
-typography, spacing, radii, shadows, motion and layout, and **no component hard-codes a colour** —
-a grep for hex values finds them only in the token file.
+Everything visual is a CSS custom property declared in `src/styles/tokens.css`. Override on `:root` — or on any subtree — to re-skin without touching component code.
 
 ```css
 :root {
   /* brand */
-  --dn-navy: #101b35;
-  --dn-blue: #3563e9;
-  --dn-blue-secondary: #6287f5;
-  --dn-bg: #f7f8fc;
-  --dn-white: #ffffff;
-  --dn-text: #1c2740;
-  --dn-muted: #75819a;         /* brand muted — large text, icons */
-  --dn-muted-strong: #5b6780;  /* small muted copy — 5.3:1 on --dn-bg */
-  --dn-success: #16a36a;
-  --dn-warning: #e9a23b;
-  --dn-danger: #dc4c4c;
+  --sg-primary: #172554;
+  --sg-secondary: #2563eb;
+  --sg-accent: #f59e0b;
 
-  /* filled surfaces (brand hues are too light for white text) */
-  --dn-danger-strong: #b93b3b;   /* 5.3:1 with white */
-  --dn-success-strong: #0d7a4e;  /* 5.3:1 with white */
+  /* surfaces & type */
+  --sg-bg: #f8fafc;
+  --sg-white: #ffffff;
+  --sg-text: #0f172a;
+  --sg-muted: #64748b;
+  --sg-success: #16a34a;
+  --sg-danger: #dc2626;
+
+  /* shape */
+  --sg-radius-md: 14px;
+  --sg-radius-lg: 20px;
+  --sg-font-display: "Manrope", system-ui, sans-serif;
 }
 ```
 
-Type is **Inter** with **JetBrains Mono** for code, loaded in `index.html` and in Storybook.
+### Why some tokens look duplicated
 
-### Theming
+Two supporting values exist so that filled buttons can carry white text at WCAG AA while the brand hues stay exact:
 
-Override any token on `:root`, or scope a theme to a wrapper:
+| Problem | Fix |
+| --- | --- |
+| `#16A34A` on white text ≈ 3.0:1 | filled success buttons use `--sg-success-strong` `#15803D` |
+| `#DC2626` white text ≈ 4.0:1 | filled danger buttons use `--sg-danger-strong` `#B91C1C` |
+| `--sg-muted` `#64748B` ≈ 4.4:1 on `#F8FAFC` | small muted copy uses `--sg-muted-strong` `#475569` |
+| `--sg-line-strong` `#CBD5E1` is only 1.5:1 — fine as a divider, not as a control boundary (WCAG 1.4.11 needs 3:1) | inputs, selects, checkboxes, steppers, search and outline buttons use `--sg-border-control` `#8494A8` (3.1:1) |
 
-```css
-[data-dn-theme="ocean"] {
-  --dn-blue: #0f7ea8;
-  --dn-blue-hover: #0c6a8d;
-  --dn-blue-soft: #e5f4f9;
-}
-```
+Brand `--sg-success` / `--sg-danger` still appear as text, dots, borders and soft backgrounds, where they meet AA at their usage size.
+
+## Components
+
+### Navigation
+
+| Component | Notes |
+| --- | --- |
+| `Navbar` | Promo strip, brand, search slot, links, actions. Mobile panel with `aria-expanded` / `aria-controls`, `Escape` closes, `activeHref` → `aria-current`. |
+| `SearchBar` | `<form role="search">`; Enter submits natively. Suggestions render as a labelled list of buttons (no fragile combobox). Clear button only when there is a value. |
+| `Breadcrumbs` | `<nav aria-label="Breadcrumb">`, last crumb is `aria-current="page"` and not a link. `maxItems` collapses the middle. |
+| `Pagination` | `aria-current="page"`, Previous / Next disable at the ends, optional first/last, `label` for multiple paginators on one page. |
+
+### Product
+
+| Component | Notes |
+| --- | --- |
+| `ProductCard` | Composes price, rating, badge, stock, wishlist and add-to-cart. `layout="grid" \| "list"`. |
+| `ProductImageGallery` | Thumbnails are buttons with `aria-pressed`, Arrow / Home / End navigation, counter, arrows disabled at the ends (not silent wrap). |
+| `ProductPrice` | `<s>` for the old price with a hidden "Was", derived saving, `Intl.NumberFormat` currency + locale. |
+| `DiscountBadge` | Pass `percent`, or `price` + `compareAtPrice` to derive it; announces "Sale: -15%". |
+| `ProductRating` | Stars `aria-hidden`; one `role="img"` sentence. Half stars by clipped percentage fill. |
+| `StockStatus` | In stock / low stock / out of stock / pre-order / backorder, always icon **and** word. |
+| `AddToCartButton` | Idle → busy (`aria-busy`) → sold out; brief "Added to cart" confirmation mirrored into a live region. |
+| `QuantitySelector` | Two labelled buttons + a real number input, clamped to `[min, max]`, value mirrored into a live region. |
+
+### Shopping
+
+| Component | Notes |
+| --- | --- |
+| `CartItem` | Thumbnail, variant, stepper, remove; line total labelled ("Line total $1,199"); out-of-stock guidance. |
+| `CartSummary` | `<dl>` totals with conditional discount / delivery rows, free-delivery "Free", composed `CheckoutButton`, assurance list, `useId` for `aria-labelledby`. |
+| `WishlistButton` | `aria-pressed` toggle, icon / labelled / ghost variants, product-specific names. |
+| `CheckoutButton` | Total on the right and in the accessible name; `loading` prevents double submit. |
+| `OrderStatusBadge` | Eight lifecycle states, each with a tone **and** an icon; unknown status falls back to "Processing". |
+
+### Forms & feedback
+
+| Component | Notes |
+| --- | --- |
+| `InputField` | `<label for>`, `aria-describedby` for hint or error, `aria-invalid`, optional reveal-password toggle with `aria-pressed`. |
+| `SelectField` | Native `<select>` (keyboard, type-ahead, mobile picker); options accept `{ value, label, disabled }`. |
+| `Checkbox` | Real `<input type="checkbox">`, Space toggles, supports `indeterminate`. |
+| `FormButton` | `type="submit"` by default; eight variants; `loading` disables + `aria-busy`. |
+| `Alert` | Inline message; `danger` → `role="alert"`, others → `role="status"`; optional dismiss and action. |
+| `Toast` + `ToastProvider` | Permanent polite live region, queue with independent timers, `duration: 0` for sticky, `max` stack, `useToast()` API. |
+| `Modal` | Portal, focus trap, `Escape`, focus restore, scroll lock, `aria-modal` + labelled heading, four sizes. |
+| `Tooltip` | Hover **and** focus, `delay`, `Escape` dismiss, `aria-describedby` while open. |
+| `LoadingSpinner` | Decorative ring, `role="status"` with an sr-only label, `overlay` mode, honours reduced motion. |
+| `ProgressBar` | `role="progressbar"` with `aria-valuetext`, clamped values, indeterminate mode, five tones. |
+
+Helpers exported alongside the components: `cx`, `formatPrice`, `formatNumber`, `formatCount`, `discountPercent`, `useToast`, `version`.
+
+## Usage examples
+
+### Product grid
 
 ```jsx
-<div data-dn-theme="ocean">…</div>
-```
+import { ProductCard } from "surplus-gd-ui";
+import { PRODUCTS } from "./data/products";
 
-The ocean theme ships in `tokens.css` as a worked example.
-
-### Contrast
-
-Every pairing used in the library was measured, not eyeballed — 53 checks covering body copy,
-muted copy, badges, alerts, buttons, form states, avatar tints, tooltips and the focus ring. All
-pass WCAG AA (4.5:1 for text, 3:1 for non-text). Two deliberate decisions came out of that audit:
-
-- The brand muted `#75819A` is only 3.7:1 on the app background, so it is reserved for large text
-  and icons; small muted copy uses `#5B6780` (5.3:1).
-- `#DC4C4C` and `#16A36A` cannot carry white text at AA, so filled buttons use the darker
-  `--dn-danger-strong` / `--dn-success-strong`, while the brand hues remain for icons, dots and
-  borders.
-
----
-
-## 5. Accessibility
-
-| Requirement | How it is met |
-| --- | --- |
-| Semantic HTML | `<button>`, `<label for>`, `<select>`, `<textarea>`, `<fieldset>/<legend>` where a group needs a name; the navbar is `<header>` + `<nav aria-label>`, the pagination is a `<nav>` |
-| ARIA only when needed | `aria-invalid`, `aria-describedby`, `aria-expanded`, `aria-controls`, `aria-current`, `aria-pressed`, `aria-busy`, `aria-modal`, `aria-valuenow`. Decorative SVG and status dots are `aria-hidden` with visible-to-screen-readers text alongside |
-| Keyboard | Every control is a native focusable; Escape closes the modal, tooltip and mobile nav; the tooltip opens on focus as well as hover |
-| Focus management | The modal moves focus inside on open, traps Tab/Shift+Tab, and returns focus to the trigger on close; background scroll is locked and restored |
-| Visible focus | A 2px blue outline or the 3px `--dn-shadow-focus` ring — never removed without a replacement |
-| Labels | Inputs, textareas, selects and checkboxes are always associated with a label; hint and error share one `aria-describedby`, and the error replaces the hint |
-| Live regions | `Spinner` announces through a polite live region; `Alert` uses `role="status"` and only escalates to `role="alert"` for danger |
-| Contrast | 53 measured pairs, all AA or better (see above) |
-| Motion | `prefers-reduced-motion` shortens transitions, stops the card lift and slows the spinner |
-
----
-
-## 6. Storybook
-
-```bash
-npm run storybook        # http://localhost:6006
-npm run build-storybook  # static site in storybook-static/
-```
-
-The catalogue is ordered **Introduction → Design tokens → Components**, with form controls grouped
-under `Components/Form`. Every component has an autodocs page (description, prop table, examples)
-plus stories for **default, variants, sizes, disabled, error/loading and interactive** states —
-129 entries in total. `Introduction.mdx` explains the library and its accessibility rules; the
-Design tokens page renders the palette, type scale, spacing, radii and elevation live.
-
----
-
-## 7. Preparing the package (not published)
-
-The package metadata, entry point and build are ready for distribution. **It has not been published
-to npm and no registry credentials are involved anywhere in this project.**
-
-```bash
-npm run build:lib   # dist/devnest-ui.js, devnest-ui.umd.cjs, devnest-ui.css, tokens.css (+ maps)
-npm pack            # devnest-ui-0.1.0.tgz
-```
-
-`package.json` highlights:
-
-| Field | Value |
-| --- | --- |
-| `name` / `version` | `devnest-ui` / `0.1.0` |
-| `main` | `./dist/devnest-ui.umd.cjs` |
-| `module` | `./dist/devnest-ui.js` |
-| `exports` | `.` → import/require, `./styles.css` → `./dist/devnest-ui.css`, `./tokens.css` → `./dist/tokens.css` |
-| `files` | `dist`, `README.md` |
-| `sideEffects` | `["**/*.css"]` (so bundlers keep the stylesheet) |
-| `peerDependencies` | `react`, `react-dom` `^18 || ^19` |
-| `prepublishOnly` | `npm run build:lib` |
-
-React and React DOM stay external in the library build, so consumers keep a single copy of React.
-Component CSS is emitted as one file (`devnest-ui.css`, 28 kB / 5.5 kB gzipped) and the token layer is
-copied alongside it as `tokens.css` for projects that only want the variables.
-
-### Consuming it
-
-```bash
-# from another project, without publishing
-npm install ../devnest-ui-0.1.0.tgz
-# or
-npm install "file:../ADVANCE LEVEL/Task 1"
-```
-
-```jsx
-import "devnest-ui/styles.css";
-import { Button, Card, TextInput } from "devnest-ui";
-
-export default function App() {
+export function Catalogue() {
   return (
-    <Card title="Hello" footer={<Button>Save</Button>}>
-      <TextInput label="Name" placeholder="Ada" />
-    </Card>
+    <div className="grid">
+      {PRODUCTS.map((product) => (
+        <ProductCard
+          key={product.id}
+          image={product.image}
+          imageAlt={product.images[0].alt}
+          brand={product.brand}
+          title={product.title}
+          href={`/p/${product.slug}`}
+          price={product.price}
+          compareAtPrice={product.compareAtPrice}
+          rating={product.rating}
+          reviewCount={product.reviewCount}
+          badge={product.badge}
+          stock={product.stock}
+          stockQuantity={product.stockQuantity}
+          onAddToCart={() => addToCart(product)}
+          onToggleWishlist={() => toggleWishlist(product.id)}
+        />
+      ))}
+    </div>
   );
 }
 ```
 
-`src/index.css` (the base reset and type defaults) is intentionally **not** bundled — a library
-should not force global styles on its host. Copy it in, or set the same defaults yourself.
+### Search + pagination
 
----
+```jsx
+const [term, setTerm] = useState("");
+const [page, setPage] = useState(1);
 
-## 8. Demo site
+<SearchBar
+  value={term}
+  onChange={setTerm}
+  suggestions={SUGGESTIONS}
+  onSuggestionSelect={setTerm}
+  onSubmit={() => setPage(1)}
+  label="Search surplus Gd"
+/>
 
-`npm run dev` (port 5176) serves the demo: a branded intro, a sticky `Navbar`, a scroll-spy sidebar
-for section navigation, and eight sections — Overview, Buttons, Form controls, Cards & badges,
-Alerts & modals, Avatars & tooltips, Progress & paging, and Design tokens. Everything on the page is
-built from the library, including the four dialogs and the working sign-up form (client-side
-validation only; nothing is submitted anywhere).
+<Pagination page={page} pageCount={12} onChange={setPage} showFirstLast />
+```
 
-The layout is responsive: two columns on desktop, a collapsible section menu below 900px, and
-stacked cards below 560px.
+### Cart
 
----
+```jsx
+<CartItem
+  image="/products/headphones.svg"
+  imageAlt="Pulse Studio ANC headphones, front view"
+  brand="Pulse"
+  title="Pulse Studio ANC"
+  variant="Midnight Black"
+  price={399}
+  quantity={2}
+  stock="low-stock"
+  onQuantityChange={setQuantity}
+  onRemove={removeLine}
+/>
 
-## 9. Quality checks
+<CartSummary
+  itemCount={3}
+  subtotal={1997}
+  discount={60}
+  shipping={0}
+  tax={145.28}
+  note="Bundle saving applied: $60 off orders over $1,000."
+  onCheckout={goToCheckout}
+/>
+```
 
-- `npm run build` — demo build succeeds (187 kB JS / 59 kB gzipped, 41 kB CSS / 7.6 kB gzipped)
-- `npm run build:lib` — library build succeeds (30 kB ESM / 19 kB UMD, 28 kB CSS)
-- `npm run build-storybook` — 129 story entries built without errors
-- Behaviour suite (jsdom, no browser needed): **154 assertions passing**, covering exports, prop →
-  DOM mapping, label/description wiring, password reveal, indeterminate checkbox, alert roles and
-  dismissal, modal focus trap / Escape / focus restore / scroll lock, tooltip focus + Escape, avatar
-  fallback, progress ARIA values, pagination `aria-current` and disabled ends, navbar expand/collapse,
-  and a full demo-page render including empty-form validation. Zero React warnings or errors
-- Contrast + token audit: **53 colour pairs across both brand and semantic tokens, all passing AA**;
-  no literal hex values outside `tokens.css`
-- Package check: `npm pack` → 61.8 kB tarball (8 files), installed into a scratch app where all 17
-  components import through both ESM and CJS, server-side rendering works, and `devnest-ui/styles.css`
-  plus `devnest-ui/tokens.css` resolve
-- Not deployed. Not published.
+### Toasts
 
----
+```jsx
+import { ToastProvider, useToast } from "surplus-gd-ui";
 
-## 10. Browser support
+function AddButton() {
+  const toast = useToast();
+  return (
+    <button onClick={() => toast.success("Added to cart", "Nova X9 Pro · 512GB")}>
+      Add to cart
+    </button>
+  );
+}
 
-Evergreen Chromium, Firefox and Safari. The library uses CSS custom properties, flex/grid,
-`backdrop-filter` (as a progressive enhancement) and `:focus-visible` — no polyfills required for
-current browsers.
+<ToastProvider position="bottom-right" duration={4500}>
+  <App />
+</ToastProvider>
+```
 
-## License
+### Modal
 
-MIT.
+```jsx
+const [open, setOpen] = useState(false);
+
+<Modal
+  open={open}
+  onClose={() => setOpen(false)}
+  title="Remove from cart?"
+  description="Nova X9 Pro will be removed from your basket."
+  size="sm"
+  footer={
+    <>
+      <FormButton variant="ghost" onClick={() => setOpen(false)}>Cancel</FormButton>
+      <FormButton variant="danger" onClick={remove}>Remove item</FormButton>
+    </>
+  }
+>
+  <p>This cannot be undone.</p>
+</Modal>
+```
+
+### Form field with validation
+
+```jsx
+<InputField
+  label="Email address"
+  type="email"
+  name="email"
+  autoComplete="email"
+  value={email}
+  onChange={(event) => setEmail(event.target.value)}
+  error={errors.email}
+  hint="We send receipts and delivery updates here."
+  required
+/>
+```
+
+## Accessibility
+
+- **Semantics first.** Headings, lists, `nav`, `form`, `fieldset`/`legend`, real `button` and `input` elements; ARIA only where HTML has no equivalent.
+- **Keyboard.** Every interaction works without a pointer: modal focus trap, gallery thumbnail arrows, `Escape` to close modal / tooltip / navbar panel, Space to toggle checkboxes and wishlist.
+- **Focus visible.** A two-layer ring `--sg-shadow-focus` on all focusable elements; nothing relies on `outline: none` alone.
+- **Announcements.** One permanent polite live region in `ToastProvider`; `Alert` selects `status` vs `alert`; quantity steppers and add-to-cart mirror state changes into live regions.
+- **Not colour-only.** Stock/order states pair icons or dots with words; the current page uses `aria-current`; links in body copy are underlined.
+- **Motion.** Spinners, indeterminate bars and transitions are wrapped in `prefers-reduced-motion: no-preference`.
+- **Contrast.** All text pairs meet WCAG AA (4.5:1 body, 3:1 large) in the shipped theme — see the token notes above.
+
+## Scripts
+
+| Script | Purpose |
+| --- | --- |
+| `npm run dev` | Showcase page — Vite dev server on **5177** |
+| `npm run preview` | Preview the built showcase on **4177** |
+| `npm run build` | Showcase production build → `dist-demo/` |
+| `npm run build:lib` | Library build (ESM + CJS + CSS) → `dist/` |
+| `npm run storybook` | Storybook dev server on **6007** |
+| `npm run build-storybook` | Static Storybook → `storybook-static/` |
+| `npm run prepublishOnly` | Runs `build:lib` before publishing (never used here — nothing is published) |
+
+## Project structure
+
+```
+ADVANCE LEVEL/Task 1/
+├── .storybook/
+│   ├── main.js               # stories glob, essentials addon, react-vite
+│   ├── preview.js            # backgrounds, controls, sidebar sort
+│   └── storybook.css         # docs canvas typography
+├── public/products/          # 9 inline SVG product illustrations
+├── scripts/copy-tokens.mjs   # copies tokens.css into dist/
+├── src/
+│   ├── components/<Name>/
+│   │   ├── <Name>.jsx        # component
+│   │   ├── <Name>.css        # scoped styles for that component only
+│   │   ├── <Name>.stories.jsx# default, variants, sizes, states, interactive
+│   │   └── index.js          # default + named export
+│   ├── data/products.js      # demo catalogue (8 products, cart seed, orders)
+│   ├── lib/                  # cx, formatters, icons, ButtonBase, InputBase
+│   ├── stories/              # Introduction.mdx, design-token reference
+│   ├── styles/
+│   │   ├── tokens.css        # the whole design language
+│   │   ├── forms.css         # shared field base
+│   │   └── demo.css          # showcase chrome only (not part of the library)
+│   ├── App.jsx               # showcase page
+│   ├── main.jsx              # showcase entry
+│   └── index.js              # public API — 28 named exports
+├── index.html
+├── package.json
+├── vite.config.js            # demo (5177) / preview (4177)
+└── vite.lib.config.js        # library build (dist/)
+```
+
+## Package build
+
+```bash
+npm run build:lib
+```
+
+```
+dist/
+├── surplus-gd-ui.js        ESM
+├── surplus-gd-ui.umd.cjs   CommonJS
+├── surplus-gd-ui.css       all component styles
+└── tokens.css              design tokens only
+```
+
+`package.json` declares `main` / `module` / `exports` / `files`, `sideEffects: ["**/*.css"]`, `files: ["dist", "README.md"]`, and React 18/19 as peer dependencies. The package is **not published** to npm — the repository is the deliverable.
+
+## Notes
+
+- Demo imagery is inline SVG in `public/products/`, so the showcase and Storybook work offline and never call a CDN.
+- `src/styles/demo.css` is showcase chrome (page grids, hero, sidebar) and is excluded from the library bundle.
+- The showcase page is a documentation surface, not a router: it demonstrates every component in realistic gadget context.

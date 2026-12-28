@@ -5,17 +5,12 @@ import { CheckCircle, Close, Info, Warning } from "../../lib/icons.jsx";
 import "../../styles/tokens.css";
 import "./Alert.css";
 
-const ICONS = {
-  info: Info,
-  success: CheckCircle,
-  warning: Warning,
-  danger: Warning,
-};
+const ICONS = { info: Info, success: CheckCircle, warning: Warning, danger: Warning };
 
 /**
- * Inline status message. Uses role="status" for politely-announced variants and
- * role="alert" only for danger, which is assertive. The dismiss button gets an
- * explicit accessible name because it is an icon-only control.
+ * Inline message for the page flow — delivery notices, stock warnings, payment
+ * errors. `info`/`success`/`warning` use role="status" (polite); `danger` uses
+ * role="alert" (assertive) because it usually reports a failed action.
  */
 export default function Alert({
   children,
@@ -33,33 +28,31 @@ export default function Alert({
 
   const Glyph = ICONS[variant] || Info;
 
-  const handleDismiss = (event) => {
-    setVisible(false);
-    onDismiss?.(event);
-  };
-
   return (
     <div
-      className={cx("dn-alert", `dn-alert--${variant}`, className)}
+      className={cx("sg-alert", `sg-alert--${variant}`, className)}
       role={variant === "danger" ? "alert" : "status"}
       {...rest}
     >
-      <span className="dn-alert__icon" aria-hidden="true">
+      <span className="sg-alert__icon" aria-hidden="true">
         {icon || <Glyph size={18} />}
       </span>
 
-      <div className="dn-alert__body">
-        {title ? <p className="dn-alert__title">{title}</p> : null}
-        {children ? <div className="dn-alert__content">{children}</div> : null}
-        {action ? <div className="dn-alert__action">{action}</div> : null}
+      <div className="sg-alert__body">
+        {title ? <p className="sg-alert__title">{title}</p> : null}
+        {children ? <div className="sg-alert__content">{children}</div> : null}
+        {action ? <div className="sg-alert__action">{action}</div> : null}
       </div>
 
       {dismissible ? (
         <button
           type="button"
-          className="dn-alert__close"
-          onClick={handleDismiss}
+          className="sg-alert__close"
           aria-label="Dismiss message"
+          onClick={(event) => {
+            setVisible(false);
+            onDismiss?.(event);
+          }}
         >
           <Close size={15} />
         </button>
