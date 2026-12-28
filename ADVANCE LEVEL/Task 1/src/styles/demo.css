@@ -172,6 +172,10 @@
   padding-top: var(--dn-space-3);
 }
 
+.demo-hero__text {
+  min-width: 0;
+}
+
 .demo-hero__eyebrow {
   display: inline-flex;
   align-items: center;
@@ -321,6 +325,12 @@
   font-weight: var(--dn-weight-semibold);
   letter-spacing: -0.025em;
   color: var(--dn-navy);
+}
+
+.demo-heading__aside {
+  display: flex;
+  align-items: center;
+  gap: var(--dn-space-2);
 }
 
 .demo-heading__desc {

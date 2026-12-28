@@ -232,7 +232,7 @@ The package metadata, entry point and build are ready for distribution. **It has
 to npm and no registry credentials are involved anywhere in this project.**
 
 ```bash
-npm run build:lib   # dist/devnest-ui.js, dist/devnest-ui.umd.cjs, dist/devnest-ui.css (+ maps)
+npm run build:lib   # dist/devnest-ui.js, devnest-ui.umd.cjs, devnest-ui.css, tokens.css (+ maps)
 npm pack            # devnest-ui-0.1.0.tgz
 ```
 
@@ -243,14 +243,15 @@ npm pack            # devnest-ui-0.1.0.tgz
 | `name` / `version` | `devnest-ui` / `0.1.0` |
 | `main` | `./dist/devnest-ui.umd.cjs` |
 | `module` | `./dist/devnest-ui.js` |
-| `exports` | `.` → import/require, `./styles.css` → `./dist/devnest-ui.css`, `./tokens.css` |
+| `exports` | `.` → import/require, `./styles.css` → `./dist/devnest-ui.css`, `./tokens.css` → `./dist/tokens.css` |
 | `files` | `dist`, `README.md` |
 | `sideEffects` | `["**/*.css"]` (so bundlers keep the stylesheet) |
 | `peerDependencies` | `react`, `react-dom` `^18 || ^19` |
 | `prepublishOnly` | `npm run build:lib` |
 
 React and React DOM stay external in the library build, so consumers keep a single copy of React.
-Component CSS is emitted as one file (`devnest-ui.css`, 28 kB / 5.5 kB gzipped).
+Component CSS is emitted as one file (`devnest-ui.css`, 28 kB / 5.5 kB gzipped) and the token layer is
+copied alongside it as `tokens.css` for projects that only want the variables.
 
 ### Consuming it
 
@@ -304,6 +305,9 @@ stacked cards below 560px.
   and a full demo-page render including empty-form validation. Zero React warnings or errors
 - Contrast + token audit: **53 colour pairs across both brand and semantic tokens, all passing AA**;
   no literal hex values outside `tokens.css`
+- Package check: `npm pack` → 61.8 kB tarball (8 files), installed into a scratch app where all 17
+  components import through both ESM and CJS, server-side rendering works, and `devnest-ui/styles.css`
+  plus `devnest-ui/tokens.css` resolve
 - Not deployed. Not published.
 
 ---
