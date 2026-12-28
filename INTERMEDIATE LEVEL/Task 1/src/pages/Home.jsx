@@ -1,218 +1,248 @@
 import { Link } from "react-router-dom";
 
-import SectionHeading from "../components/SectionHeading.jsx";
-import CategoryCard from "../components/CategoryCard.jsx";
 import CourseCard from "../components/CourseCard.jsx";
-import { CheckIcon, StarIcon } from "../components/Icons.jsx";
-import { categories, courses, stats } from "../data/courses.js";
-import { useUser } from "../context/UserContext.jsx";
-
-const REASONS = [
-  {
-    title: "Learn by building",
-    text: "Every module ends with a real project, so your portfolio grows while you study.",
-  },
-  {
-    title: "Mentors who reply",
-    text: "Ask questions in the lesson thread and get an answer from a working professional.",
-  },
-  {
-    title: "Learn at your pace",
-    text: "Lifetime access, downloadable notes and offline-friendly lessons that fit around work.",
-  },
-];
+import CategoryCard from "../components/CategoryCard.jsx";
+import SectionHead from "../components/SectionHead.jsx";
+import { ArrowRightIcon, CheckIcon, QuoteIcon, StarIcon } from "../components/Icons.jsx";
+import { categories, courses, pathSteps, reasons, stats, testimonials } from "../data/catalog.js";
+import { useLearner } from "../context/LearnerContext.jsx";
 
 export default function Home() {
-  const { firstName } = useUser();
+  const { firstName, savedCount } = useLearner();
 
   return (
     <>
-      {/* ============================== HERO ============================== */}
+      {/* ---------------------------------------------------------- hero */}
       <section className="hero">
-        <div className="container hero__inner">
+        <div className="shell hero__grid">
           <div className="hero__copy">
-            <p className="eyebrow">Online learning, built for real life</p>
+            <p className="eyebrow">
+              <span className="eyebrow__rule" aria-hidden="true" />
+              Career-first learning
+            </p>
 
             <h1 className="hero__title">
-              Build Skills. <span className="hero__title-accent">Unlock Your Potential.</span>
+              Build Skills.{" "}
+              <em className="hero__title-em">Unlock Your Potential.</em>
             </h1>
 
-            <p className="hero__text">
-              {firstName}, SkillBridge helps you discover the skills that matter,
-              learn from working professionals and grow your career — without
-              quitting your job or your studies.
+            <p className="hero__lede">
+              {firstName}, SkillBridge turns ambition into a plan: short,
+              mentor-led courses in design, code, data and product — built around
+              the job you actually want, not a syllabus for its own sake.
             </p>
 
             <div className="hero__actions">
-              <Link to="/contact" className="btn btn--primary btn--lg">
+              <Link className="btn btn--primary" to="/contact">
                 Get Started
+                <ArrowRightIcon size={17} />
               </Link>
-              <a href="#courses" className="btn btn--ghost btn--lg">
+              <a className="btn btn--ghost" href="#courses">
                 Explore Courses
               </a>
             </div>
 
-            <div className="hero__proof">
-              <ul className="hero__avatars" aria-hidden="true">
-                <li>AK</li>
-                <li>NJ</li>
-                <li>TO</li>
-                <li>+</li>
-              </ul>
-              <p>
-                <strong>48,000+</strong> learners already building with SkillBridge
-                <span className="hero__stars" aria-hidden="true">
-                  <StarIcon size={14} />
-                  <StarIcon size={14} />
-                  <StarIcon size={14} />
-                  <StarIcon size={14} />
-                  <StarIcon size={14} />
-                </span>
-              </p>
-            </div>
+            <dl className="hero__proof">
+              <div className="hero__proof-item">
+                <dt>Learner rating</dt>
+                <dd>
+                  <span className="hero__stars" aria-hidden="true">
+                    <StarIcon />
+                    <StarIcon />
+                    <StarIcon />
+                    <StarIcon />
+                    <StarIcon />
+                  </span>
+                  4.9 from 9,400 reviews
+                </dd>
+              </div>
+              <div className="hero__proof-item">
+                <dt>Your bookmarks</dt>
+                <dd>
+                  {savedCount === 0
+                    ? "None yet — save a course below"
+                    : `${savedCount} course${savedCount === 1 ? "" : "s"} saved`}
+                </dd>
+              </div>
+            </dl>
           </div>
 
-          {/* Decorative learning-path preview */}
-          <div className="hero__visual" aria-hidden="true">
-            <div className="learn-card">
-              <div className="learn-card__top">
-                <span className="learn-card__badge">In progress</span>
-                <span className="learn-card__time">Week 4 of 8</span>
-              </div>
-
-              <h2 className="learn-card__title">UI/UX Design Foundations</h2>
-
-              <div className="learn-card__mentor">
-                <span className="learn-card__avatar">AO</span>
-                <div>
-                  <p className="learn-card__mentor-name">Ada Obi</p>
-                  <p className="learn-card__mentor-role">Senior Product Designer</p>
-                </div>
-              </div>
-
-              <div className="learn-card__progress">
-                <div className="learn-card__bar">
-                  <span style={{ width: "64%" }} />
-                </div>
-                <p className="learn-card__caption">64% complete · 12 lessons left</p>
-              </div>
-
-              <ul className="learn-card__next">
-                <li>
-                  <span className="learn-card__dot learn-card__dot--done">
-                    <CheckIcon size={12} />
-                  </span>
-                  Design research basics
-                </li>
-                <li>
-                  <span className="learn-card__dot" />
-                  Wireframes &amp; user flows
-                </li>
-              </ul>
+          {/* Decorative learning path */}
+          <aside className="path-card" aria-label="How SkillBridge works">
+            <div className="path-card__head">
+              <p className="path-card__label">The SkillBridge route</p>
+              <span className="path-card__chip">4 stages</span>
             </div>
 
-            <div className="float-chip float-chip--top">
-              <StarIcon size={15} />
-              Certificate included
-            </div>
-
-            <div className="float-chip float-chip--bottom">
-              <span className="float-chip__value">+38%</span>
-              salary growth reported
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================== CATEGORIES =========================== */}
-      <section className="section">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Featured categories"
-            title="Find the skill you actually need"
-            text="Six focused learning tracks, each with a clear path from first lesson to job-ready project."
-          />
-
-          <ul className="categories">
-            {categories.map((category) => (
-              <CategoryCard key={category.id} category={category} />
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* ============================ COURSES ============================= */}
-      <section className="section section--tint" id="courses">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Popular courses"
-            title="Courses learners keep finishing"
-            text="Practical, project-based and taught by people who do the work every day."
-          />
-
-          <ul className="courses">
-            {courses.map((course) => (
-              <CourseCard key={course.id} course={course} />
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* =========================== WHY CHOOSE =========================== */}
-      <section className="section">
-        <div className="container why">
-          <div className="why__copy">
-            <SectionHeading
-              eyebrow="Why SkillBridge"
-              title="A bridge between where you are and where you're going"
-              text="No subscriptions to nowhere, no 40-hour videos you never finish. Just structured paths, honest feedback and proof of what you can do."
-              align="left"
-            />
-
-            <ul className="why__list">
-              {REASONS.map((reason) => (
-                <li key={reason.title}>
-                  <span className="why__icon" aria-hidden="true">
-                    <CheckIcon size={16} />
-                  </span>
-                  <div>
-                    <h3 className="why__title">{reason.title}</h3>
-                    <p className="why__text">{reason.text}</p>
+            <ol className="path">
+              {pathSteps.map((item, index) => (
+                <li className="path__item" key={item.step}>
+                  <div className="path__rail" aria-hidden="true">
+                    <span className={`path__dot${index === 1 ? " path__dot--now" : ""}`} />
+                  </div>
+                  <div className="path__content">
+                    <p className="path__step">
+                      {item.step}
+                      {index === 1 ? <span className="path__now">you are here</span> : null}
+                    </p>
+                    <h2 className="path__title">{item.title}</h2>
+                    <p className="path__text">{item.text}</p>
                   </div>
                 </li>
               ))}
-            </ul>
-          </div>
+            </ol>
 
-          <div className="why__stats" aria-label="SkillBridge by the numbers">
-            {stats.map((stat) => (
-              <div className="stat-card" key={stat.label}>
-                <p className="stat-card__value">{stat.value}</p>
-                <p className="stat-card__label">{stat.label}</p>
-              </div>
+            <p className="path-card__foot">
+              Average time to first portfolio project: <strong>19 days</strong>
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      {/* --------------------------------------------------------- stats */}
+      <section className="band" aria-label="SkillBridge by the numbers">
+        <dl className="shell band__grid">
+          {stats.map((stat) => (
+            <div className="band__item" key={stat.label}>
+              <dt className="band__label">{stat.label}</dt>
+              <dd className="band__value">{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* ---------------------------------------------------- categories */}
+      <section className="section" id="categories">
+        <div className="shell">
+          <SectionHead
+            number="01"
+            eyebrow="Featured categories"
+            title="Six tracks. One direction: forward."
+            text="Pick the discipline that fits the role you want. Each track starts with a two-week foundation sprint, so you find out fast whether it is for you."
+          />
+
+          <div className="tracks">
+            {categories.map((category, index) => (
+              <CategoryCard key={category.id} category={category} index={index} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* ============================== CTA =============================== */}
-      <section className="section">
-        <div className="container">
+      {/* ------------------------------------------------------- courses */}
+      <section className="section section--tint" id="courses">
+        <div className="shell">
+          <div className="section__head-row">
+            <SectionHead
+              number="02"
+              eyebrow="Popular courses"
+              title="Courses learners actually finish"
+              text="Practitioner-led, project-based, and short enough to fit around a full week."
+            />
+            <Link className="link-arrow" to="/about">
+              How we build courses
+              <ArrowRightIcon size={16} />
+            </Link>
+          </div>
+
+          <div className="courses">
+            {courses.map((course, index) => (
+              <CourseCard key={course.id} course={course} wide={index === 0} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ----------------------------------------------------------- why */}
+      <section className="section" id="why">
+        <div className="shell why">
+          <div className="why__aside">
+            <SectionHead
+              number="03"
+              eyebrow="Why SkillBridge"
+              title="Built for people with a job and a deadline."
+              text="Most platforms sell access. We sell momentum: a small cohort, a working mentor and a project due in fourteen days."
+            />
+            <Link className="btn btn--primary" to="/contact">
+              Talk to an advisor
+              <ArrowRightIcon size={17} />
+            </Link>
+          </div>
+
+          <ol className="why__list">
+            {reasons.map((reason, index) => (
+              <li className="reason" key={reason.title}>
+                <span className="reason__num" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3 className="reason__title">{reason.title}</h3>
+                  <p className="reason__text">{reason.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* --------------------------------------------------- testimonial */}
+      <section className="section section--tight">
+        <div className="shell">
+          <div className="quotes">
+            {testimonials.map((item) => (
+              <figure className="quote" key={item.name}>
+                <QuoteIcon size={26} />
+                <blockquote className="quote__text">{item.quote}</blockquote>
+                <figcaption className="quote__by">
+                  <span className="quote__name">{item.name}</span>
+                  <span className="quote__role">{item.role}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ----------------------------------------------------------- CTA */}
+      <section className="section section--tight">
+        <div className="shell">
           <div className="cta">
-            <div>
-              <h2 className="cta__title">Your next skill is one decision away.</h2>
-              <p className="cta__text">
-                Create a free account, save the courses you like and start your
-                first lesson today.
+            <div className="cta__copy">
+              <p className="eyebrow eyebrow--light">
+                <span className="eyebrow__rule" aria-hidden="true" />
+                Next cohort: 12 January
               </p>
+              <h2 className="cta__title">
+                Your next role starts with a skill you do not have yet.
+              </h2>
+              <p className="cta__text">
+                Tell us where you want to be in a year. We will map the shortest
+                credible route, course by course.
+              </p>
+
+              <ul className="cta__list">
+                <li>
+                  <CheckIcon size={16} />
+                  Free skills check
+                </li>
+                <li>
+                  <CheckIcon size={16} />
+                  No card required
+                </li>
+                <li>
+                  <CheckIcon size={16} />
+                  Reply in two working days
+                </li>
+              </ul>
             </div>
 
             <div className="cta__actions">
-              <Link to="/contact" className="btn btn--light btn--lg">
+              <Link className="btn btn--light" to="/contact">
                 Get Started
+                <ArrowRightIcon size={17} />
               </Link>
-              <Link to="/about" className="btn btn--outline-light btn--lg">
-                Learn about us
+              <Link className="btn btn--outline-light" to="/about">
+                Why SkillBridge
               </Link>
             </div>
           </div>

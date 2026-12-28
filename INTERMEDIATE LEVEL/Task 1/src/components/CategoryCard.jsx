@@ -1,37 +1,19 @@
-import {
-  BriefcaseIcon,
-  ChartIcon,
-  CodeIcon,
-  MegaphoneIcon,
-  PaletteIcon,
-  RocketIcon,
-} from "./Icons.jsx";
+import { CATEGORY_ICONS } from "./Icons.jsx";
 
-/* Maps the `icon` string in data/courses.js to a real component */
-const ICONS = {
-  code: CodeIcon,
-  palette: PaletteIcon,
-  chart: ChartIcon,
-  megaphone: MegaphoneIcon,
-  briefcase: BriefcaseIcon,
-  rocket: RocketIcon,
-};
-
-export default function CategoryCard({ category }) {
-  const IconComponent = ICONS[category.icon] ?? CodeIcon;
+export default function CategoryCard({ category, index }) {
+  const Glyph = CATEGORY_ICONS[category.icon] || CATEGORY_ICONS.compass;
 
   return (
-    <li className="category">
-      <span className="category__icon" aria-hidden="true">
-        <IconComponent size={22} />
-      </span>
-
-      <div>
-        <h3 className="category__name">{category.name}</h3>
-        <p className="category__blurb">{category.blurb}</p>
+    <article className="track">
+      <div className="track__top">
+        <span className="track__index">{String(index + 1).padStart(2, "0")}</span>
+        <span className="track__icon">
+          <Glyph size={19} />
+        </span>
       </div>
-
-      <p className="category__count">{category.courses} courses</p>
-    </li>
+      <h3 className="track__name">{category.name}</h3>
+      <p className="track__blurb">{category.blurb}</p>
+      <p className="track__count">{category.courses} courses</p>
+    </article>
   );
 }

@@ -1,143 +1,195 @@
 import { Link } from "react-router-dom";
 
-import SectionHeading from "../components/SectionHeading.jsx";
-import { BookmarkIcon, CheckIcon } from "../components/Icons.jsx";
-import { useUser } from "../context/UserContext.jsx";
+import SectionHead from "../components/SectionHead.jsx";
+import { ArrowRightIcon, CheckIcon, StarIcon } from "../components/Icons.jsx";
+import { audiences, benefits, courses, stats } from "../data/catalog.js";
+import { useLearner } from "../context/LearnerContext.jsx";
 
-const BENEFITS = [
-  "Project-based lessons that end with something you can show",
-  "Mentor feedback inside every module, not just a comments section",
-  "Lifetime access — revisit a lesson whenever you need it",
-  "Certificates that link to the work you actually built",
-];
-
-const AUDIENCES = [
+const PILLARS = [
   {
-    title: "Career switchers",
-    text: "Structured paths that take you from curious to employable, without a second degree.",
+    label: "Our mission",
+    title: "Make career-changing skills learnable in the gaps of a working week.",
+    text: "We design every course around the hours people actually have — four to six a week, in short sessions with a deadline attached — so finishing is the default rather than the exception.",
   },
   {
-    title: "Students",
-    text: "Affordable, focused courses that fit around lectures and exams.",
-  },
-  {
-    title: "Working professionals",
-    text: "Short, high-signal modules you can finish in a lunch break or a commute.",
+    label: "Our vision",
+    title: "A hiring market that reads what you can do, not where you went to school.",
+    text: "SkillBridge exists to make proof portable. Our learners leave with projects, case studies and references that travel — across borders, industries and career breaks.",
   },
 ];
 
 export default function About() {
-  const { firstName, savedCount } = useUser();
+  const { firstName, savedCourses, savedCount, toggleSaved } = useLearner();
+  const saved = courses.filter((course) => savedCourses.includes(course.id));
 
   return (
     <>
-      {/* ============================= INTRO ============================== */}
-      <section className="page-head">
-        <div className="container">
-          <p className="eyebrow">About SkillBridge</p>
-          <h1 className="page-title">
-            We build bridges between <span className="hero__title-accent">curiosity and careers</span>
+      {/* ------------------------------------------------------ page head */}
+      <section className="pagehead">
+        <div className="shell pagehead__inner">
+          <p className="eyebrow">
+            <span className="eyebrow__rule" aria-hidden="true" />
+            About SkillBridge
+          </p>
+          <h1 className="pagehead__title">
+            We build bridges between{" "}
+            <em className="pagehead__title-em">curiosity and careers.</em>
           </h1>
-          <p className="page-lede">
-            SkillBridge is an online learning platform for people who want real
-            skills, not just another certificate. We work with practitioners to
-            turn the way they actually do the job into courses you can follow.
+          <p className="pagehead__lede">
+            SkillBridge is a learning platform for adults who want a different
+            job, not another hobby. Short, practitioner-led courses, small
+            cohorts and a syllabus that ends in something you can show.
           </p>
         </div>
       </section>
 
-      {/* ========================== MISSION / VISION ====================== */}
-      <section className="section section--tint">
-        <div className="container mission">
-          <article className="mission__card">
-            <p className="mission__label">Our mission</p>
-            <h2 className="mission__title">Make quality skills training accessible</h2>
-            <p className="mission__text">
-              Give anyone with a phone and an internet connection access to the
-              same practical training that used to be reserved for people with the
-              right network, the right city or the right budget.
-            </p>
-          </article>
-
-          <article className="mission__card">
-            <p className="mission__label">Our vision</p>
-            <h2 className="mission__title">A world where skills speak louder</h2>
-            <p className="mission__text">
-              A hiring landscape where what you can build matters more than where
-              you studied — and where learning never has to stop because life got
-              busy.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      {/* ============================ WHY WE EXIST ======================== */}
+      {/* --------------------------------------------- mission and vision */}
       <section className="section">
-        <div className="container why__copy why__copy--wide">
-          <SectionHeading
-            eyebrow="Why we exist"
-            title="Because most online courses are built to be bought, not finished"
-            text="We started SkillBridge after watching talented people collect subscriptions they never opened. The problem was never motivation — it was structure. So we build short, sequenced paths with a mentor on the other end."
-            align="left"
-          />
-
-          <ul className="benefits">
-            {BENEFITS.map((benefit) => (
-              <li key={benefit}>
-                <span className="benefits__icon" aria-hidden="true">
-                  <CheckIcon size={15} />
-                </span>
-                {benefit}
-              </li>
-            ))}
-          </ul>
+        <div className="shell pillars">
+          {PILLARS.map((pillar) => (
+            <article className="pillar" key={pillar.label}>
+              <p className="pillar__label">{pillar.label}</p>
+              <h2 className="pillar__title">{pillar.title}</h2>
+              <p className="pillar__text">{pillar.text}</p>
+            </article>
+          ))}
         </div>
       </section>
 
-      {/* ============================ WHO IT'S FOR ======================== */}
+      {/* --------------------------------------------------- why we exist */}
       <section className="section section--tint">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Who it's for"
-            title="Built for people with a lot going on"
-            text="Different starting points, same goal: to be able to do something new by the end of the course."
-          />
+        <div className="shell why">
+          <div className="why__aside">
+            <SectionHead
+              number="01"
+              eyebrow="Why we exist"
+              title="Talent is everywhere. Access is not."
+              text="SkillBridge started in 2021 as a study group of six people in Lagos teaching each other after work. The format has not really changed — only the size."
+            />
+          </div>
 
-          <ul className="audience">
-            {AUDIENCES.map((audience) => (
-              <li className="audience__card" key={audience.title}>
-                <h3 className="audience__title">{audience.title}</h3>
-                <p className="audience__text">{audience.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* ======================= SHARED STATE DEMO ======================== */}
-      <section className="section">
-        <div className="container">
-          <div className="saved-card">
-            <span className="saved-card__icon" aria-hidden="true">
-              <BookmarkIcon size={22} filled={savedCount > 0} />
-            </span>
-
-            <div>
-              <h2 className="saved-card__title">
-                {savedCount > 0
-                  ? `${firstName}, you've saved ${savedCount} course${savedCount === 1 ? "" : "s"}`
-                  : `${firstName}, your saved courses will appear here`}
-              </h2>
-              <p className="saved-card__text">
-                This count lives in <strong>React Context</strong>. Save a course
-                on the Home page, then come back here — or check the badge in the
-                navigation bar. Nothing reloads, and a refresh keeps your list.
+          <div className="why__body">
+            <div className="prose">
+              <p>
+                Most online learning is built for completion metrics, not for
+                careers. You buy a course, watch forty percent of it, and keep
+                the certificate as a souvenir. Nobody notices when you stop.
+              </p>
+              <p>
+                We rebuilt the format around accountability. Cohorts are capped
+                at twenty-four, mentors are practitioners who still ship, and
+                every sprint ends with a project someone else critiques. If you
+                go quiet, a person asks why.
               </p>
             </div>
 
-            <Link to="/" className="btn btn--primary">
-              Browse courses
+            <ul className="benefits">
+              {benefits.map((benefit) => (
+                <li className="benefits__item" key={benefit}>
+                  <span className="benefits__tick" aria-hidden="true">
+                    <CheckIcon size={14} />
+                  </span>
+                  {benefit}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------- audience */}
+      <section className="section">
+        <div className="shell">
+          <SectionHead
+            number="02"
+            eyebrow="Who it is for"
+            title="Three kinds of learners, one format."
+          />
+
+          <div className="audience">
+            {audiences.map((item) => (
+              <article className="audience__card" key={item.title}>
+                <h3 className="audience__title">{item.title}</h3>
+                <p className="audience__text">{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------- shared state demonstration */}
+      <section className="section section--tint">
+        <div className="shell shelf">
+          <div className="shelf__intro">
+            <SectionHead
+              number="03"
+              eyebrow="Your shelf"
+              title={savedCount ? `You've saved ${savedCount} course${savedCount === 1 ? "" : "s"}, ${firstName}.` : `Nothing saved yet, ${firstName}.`}
+              text="Saving a course on the home page is shared state: it lives in React Context, so this shelf and the counter in the navigation update instantly — no reload, and it survives a refresh."
+            />
+            <Link className="link-arrow" to="/">
+              Browse the catalogue
+              <ArrowRightIcon size={16} />
             </Link>
+          </div>
+
+          <div className="shelf__items">
+            {savedCount === 0 ? (
+              <p className="shelf__empty">
+                Save a course from the home page and it appears here.
+              </p>
+            ) : (
+              saved.map((course) => (
+                <div className="shelf__row" key={course.id}>
+                  <div>
+                    <p className="shelf__cat">{course.category}</p>
+                    <p className="shelf__title">{course.title}</p>
+                  </div>
+                  <div className="shelf__side">
+                    <span className="shelf__price">${course.price}</span>
+                    <button
+                      type="button"
+                      className="save save--quiet"
+                      onClick={() => toggleSaved(course.id)}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* --------------------------------------------------------- stats */}
+      <section className="section section--tight">
+        <div className="shell">
+          <div className="statline">
+            {stats.map((stat) => (
+              <div className="statline__item" key={stat.label}>
+                <p className="statline__value">{stat.value}</p>
+                <p className="statline__label">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="about-cta">
+            <div>
+              <p className="about-cta__kicker">
+                <StarIcon size={13} /> Rated 4.9/5 by 9,400 learners
+              </p>
+              <h2 className="about-cta__title">Come and build one thing with us.</h2>
+            </div>
+            <div className="about-cta__actions">
+              <Link className="btn btn--primary" to="/contact">
+                Start a conversation
+                <ArrowRightIcon size={17} />
+              </Link>
+              <Link className="btn btn--ghost" to="/">
+                See the courses
+              </Link>
+            </div>
           </div>
         </div>
       </section>

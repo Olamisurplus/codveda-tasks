@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 
 import Logo from "./Logo.jsx";
-import { BookmarkIcon, CloseIcon, MenuIcon } from "./Icons.jsx";
-import { useUser } from "../context/UserContext.jsx";
+import { ArrowRightIcon, BookmarkIcon, CloseIcon, MenuIcon } from "./Icons.jsx";
+import { useLearner } from "../context/LearnerContext.jsx";
 
 const LINKS = [
   { to: "/", label: "Home" },
@@ -11,106 +11,116 @@ const LINKS = [
   { to: "/contact", label: "Contact" },
 ];
 
-/** Sticky navigation, shared by every route. */
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [lifted, setLifted] = useState(false);
   const { pathname } = useLocation();
-  const { savedCount, firstName } = useUser();
+  const { savedCount, firstName } = useLearner();
 
-  /* Close the mobile panel whenever the route changes */
   useEffect(() => {
-    setOpen(false);
+    setMenuOpen(false);
   }, [pathname]);
 
-  /* Shadow once the page moves */
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 6);
+    const onScroll = () => setLifted(window.scrollY > 4);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  /* Escape closes the menu; desktop width resets it */
   useEffect(() => {
     const onKeyDown = (event) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") setMenuOpen(false);
     };
-    const desktop = window.matchMedia("(min-width: 900px)");
-    const onDesktop = (event) => {
-      if (event.matches) setOpen(false);
-    };
-
     document.addEventListener("keydown", onKeyDown);
-    desktop.addEventListener("change", onDesktop);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
 
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      desktop.removeEventListener("change", onDesktop);
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function") return undefined;
+    const wide = window.matchMedia("(min-width: 960px)");
+    const onChange = (event) => {
+      if (event.matches) setMenuOpen(false);
     };
+    wide.addEventListener("change", onChange);
+    return () => wide.removeEventListener("change", onChange);
   }, []);
 
   return (
-    <header className={`navbar${scrolled ? " navbar--scrolled" : ""}`}>
-      <div className="container navbar__inner">
-        <Link to="/" className="brand" aria-label="SkillBridge — home">
-          <Logo />
-          <span className="brand__text">
-            Skill<span className="brand__accent">Bridge</span>
-          </span>
-        </Link>
-
-        <button
-          type="button"
-          className="nav-toggle"
-          onClick={() => setOpen((value) => !value)}
-          aria-expanded={open}
-          aria-controls="site-navigation"
-          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-        >
-          {open ? <CloseIcon size={20} /> : <MenuIcon size={20} />}
-        </button>
-
-        <nav
-          id="site-navigation"
-          className={`nav${open ? " nav--open" : ""}`}
-          aria-label="Primary navigation"
-        >
-          <ul className="nav__list">
-            {LINKS.map((link) => (
-              <li key={link.to}>
-                <NavLink
-                  to={link.to}
-                  end={link.to === "/"}
-                  className={({ isActive }) =>
-                    `nav__link${isActive ? " is-active" : ""}`
-                  }
-                >
-                  {link.label}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-
-          <div className="nav__aside">
-            {/* Shared state: saved courses come from Context */}
-            <span
-              className="nav__saved"
-              title={`${savedCount} saved course${savedCount === 1 ? "" : "s"}`}
-            >
-              <BookmarkIcon size={16} filled={savedCount > 0} />
-              <span className="nav__saved-count">{savedCount}</span>
-              <span className="sr-only">saved courses</span>
-            </span>
-
-            <span className="nav__greeting">Hi, {firstName}</span>
-
-            <Link to="/contact" className="btn btn--primary nav__cta">
-              Get Started
-            </Link>
-          </div>
-        </nav>
+    <>
+      <div className="notice">
+        <p className="notice__text">
+          <span className="notice__tag">New</span>
+          Winter sprint cohorts open — 24 seats each.
+          <Link className="notice__link" to="/contact">
+            Reserve a seat
+            <ArrowRightIcon size={14} />
+          </Link>
+        </p>
       </div>
-    </header>
+
+      <header className={`masthead${lifted ? " masthead--lifted" : ""}`}>
+        <div className="shell masthead__row">
+          <Link className="wordmark" to="/" aria-label="SkillBridge — home">
+            <Logo />
+            <span className="wordmark__text">
+              Skill<span className="wordmark__accent">Bridge</span>
+            </span>
+          </Link>
+
+          <button
+            type="button"
+            className="burger"
+            aria-expanded={menuOpen}
+            aria-controls="primary-nav"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <CloseIcon size={20} /> : <MenuIcon size={20} />}
+          </button>
+
+          <nav
+            id="primary-nav"
+            className={`nav${menuOpen ? " nav--open" : ""}`}
+            aria-label="Primary"
+          >
+            <ul className="nav__list">
+              {LINKS.map((link) => (
+                <li key={link.to}>
+                  <NavLink
+                    to={link.to}
+                    end={link.to === "/"}
+                    className={({ isActive }) => `nav__link${isActive ? " is-active" : ""}`}
+                  >
+                    {link.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+
+            <div className="nav__tools">
+              <span className="saved-pill" title="Courses you have bookmarked">
+                <BookmarkIcon size={15} filled={savedCount > 0} />
+                <span className="saved-pill__count">{savedCount}</span>
+                <span className="saved-pill__word">saved</span>
+              </span>
+
+              <span className="greeting">
+                <span className="greeting__dot" aria-hidden="true">
+                  {firstName.charAt(0).toUpperCase()}
+                </span>
+                <span className="greeting__text">
+                  Hi, <strong>{firstName}</strong>
+                </span>
+              </span>
+
+              <Link className="btn btn--primary btn--sm" to="/contact">
+                Start learning
+              </Link>
+            </div>
+          </nav>
+        </div>
+      </header>
+    </>
   );
 }

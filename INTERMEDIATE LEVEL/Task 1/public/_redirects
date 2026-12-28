@@ -1,3 +1,1 @@
-# Netlify SPA fallback — every request is handled by index.html so that
-# React Router can resolve /about and /contact even on a hard refresh.
 /*    /index.html   200

@@ -73,29 +73,31 @@ HTML5 · CSS3 (Flexbox & Grid, mobile-first media queries) · Vanilla JavaScript
 
 ### Task 1 — SkillBridge, a single page application (React)
 
-A complete online-learning SPA built with **React 18, Vite, React Router DOM and
-the Context API**. SkillBridge helps learners find skills, explore courses and
-grow their careers — it has a light, premium edtech identity of its own, entirely
-separate from the TaskFlow designs in `BASIC LEVEL/`.
+A career-first online-learning SPA built with **React 18, Vite, React Router DOM
+and the Context API**. SkillBridge helps learners find the skill that changes
+their work — it has an editorial edtech identity of its own (Fraunces + Inter,
+hairline rules, navy/blue/lavender) entirely separate from the TaskFlow designs in
+`BASIC LEVEL/`.
 
 - Routes: `/` Home, `/about` About, `/contact` Contact, plus a custom 404 —
   all via `NavLink`, so navigation never reloads the page and the active link is
   highlighted automatically
 - Home: hero (“Build Skills. Unlock Your Potential.”) with **Get Started** and
-  **Explore Courses**, featured categories, popular course cards, Why SkillBridge
-  with stats, and a closing call to action
+  **Explore Courses**, a four-stage route card, stats band, six category tracks,
+  six course cards, why SkillBridge, testimonials and a closing call to action
 - About: introduction, mission and vision, why the platform exists, learning
-  benefits and a live summary of your saved courses
-- Contact: contact details plus a validated name/email/message form that shows a
-  success message in place, with no reload
-- **Context API shared state:** saving a course updates the navbar badge and the
-  About page instantly; the learner display name drives the navbar greeting and
-  contact success message. Both persist to `localStorage`
+  benefits and a live “your shelf” panel of your saved courses
+- Contact: contact details plus a validated name/email/message form that shows an
+  in-page receipt, with no reload
+- **Context API shared state:** saving a course updates the masthead badge and
+  the About shelf instantly (and removing it on About updates the badge); the
+  learner display name drives the masthead greeting and contact receipt. Both
+  persist to `localStorage`
 - Responsive mobile → desktop, subtle hovers, page transitions and a
   `prefers-reduced-motion` fallback
 - Deployment ready: `public/_redirects` for Netlify, `vercel.json` for Vercel
   (the app itself has **not** been deployed)
-- Verified in a headless DOM: 39 assertions passing, 0 console errors
+- Verified in a headless DOM: 64 assertions passing, 0 console errors
 
 ```bash
 cd "INTERMEDIATE LEVEL/Task 1"

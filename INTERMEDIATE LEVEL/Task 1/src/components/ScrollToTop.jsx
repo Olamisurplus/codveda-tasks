@@ -1,10 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-/**
- * React Router keeps the window scroll position between routes, which feels
- * broken in a SPA. This resets to the top on every path change.
- */
+/** Every route change starts at the top of the page. */
 export default function ScrollToTop() {
   const { pathname } = useLocation();
 

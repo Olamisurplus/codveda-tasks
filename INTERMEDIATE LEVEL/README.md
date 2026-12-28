@@ -14,8 +14,8 @@ are assigned.
 
 ## Task 1 — SkillBridge (Single Page Application)
 
-A complete React SPA for **SkillBridge**, an online-learning platform for people
-who want to pick up new skills and move their careers forward.
+A complete React SPA for **SkillBridge**, a career-first learning platform:
+short, mentor-led courses that end in a project you can show.
 
 **Stack:** React 18 · Vite 6 · React Router DOM 6 · Context API · JSX · CSS3
 (no UI framework, no icon library — the icons are hand-written SVG components)
@@ -25,22 +25,25 @@ who want to pick up new skills and move their careers forward.
 **Highlights**
 
 - Hero headline “Build Skills. Unlock Your Potential.” with **Get Started** and
-  **Explore Courses** actions
-- Featured learning categories and colourful popular-course cards with ratings,
-  duration, level and price
-- “Why SkillBridge” section with platform stats, and a closing call to action
+  **Explore Courses** actions, plus a four-stage “route” card (Explore → Learn →
+  Build → Get hired)
+- Stats band, six featured category tracks and six course cards (the first is a
+  wide feature card) with rating, level, hours, learners and price
+- “Why SkillBridge” reasons, learner testimonials and a closing call to action
 - About page covering the introduction, mission, vision, why the platform exists
-  and the benefits of learning with SkillBridge
+  and the benefits of learning with SkillBridge, plus a live “your shelf” panel
 - Contact page with contact details and a validated name/email/message form that
   shows a success message without reloading
-- **Context API shared state:** saving a course on Home updates the navbar badge
-  immediately and is summarised on the About page; the learner's display name
-  flows into the navbar greeting, hero and contact success message. Both are
-  persisted to `localStorage`
+- **Context API shared state:** saving a course on Home updates the masthead
+  badge immediately and is listed on the About page (where it can also be
+  removed, updating the badge); the learner's display name flows into the
+  masthead greeting, the About copy and the contact receipt. Both persist to
+  `localStorage`
 - Client-side navigation only — no full page reloads — plus a custom 404 and
   scroll restoration on route change
-- Responsive from phone to desktop, with smooth hovers, page transitions and a
-  `prefers-reduced-motion` fallback
+- Editorial design language — Fraunces + Inter, hairline rules, numbered
+  sections — responsive from phone to desktop, with smooth hovers, page
+  transitions and a `prefers-reduced-motion` fallback
 
 **Files**
 
@@ -50,9 +53,9 @@ who want to pick up new skills and move their careers forward.
 - `Task 1/src/App.jsx` — layout shell, route table, page transitions
 - `Task 1/src/pages/` — `Home.jsx`, `About.jsx`, `Contact.jsx`, `NotFound.jsx`
 - `Task 1/src/components/` — `Navbar`, `Footer`, `Logo`, `CourseCard`,
-  `CategoryCard`, `SectionHeading`, `ScrollToTop`, `Icons`
-- `Task 1/src/context/UserContext.jsx` — shared name + saved courses
-- `Task 1/src/data/courses.js` — categories, courses, stats
+  `CategoryCard`, `SectionHead`, `ScrollToTop`, `Icons`
+- `Task 1/src/context/LearnerContext.jsx` — shared name + saved courses
+- `Task 1/src/data/catalog.js` — categories, courses, stats, copy
 - `Task 1/src/index.css` — design tokens and all styles
 - `Task 1/public/_redirects`, `Task 1/vercel.json` — SPA redirects for Netlify / Vercel
 - `Task 1/README.md` — full project documentation

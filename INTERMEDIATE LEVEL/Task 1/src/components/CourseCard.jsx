@@ -1,74 +1,64 @@
-import { BookmarkIcon, ClockIcon, PlayIcon, StarIcon, UsersIcon } from "./Icons.jsx";
-import { useUser } from "../context/UserContext.jsx";
+import {
+  BookmarkIcon,
+  CATEGORY_ICONS,
+  ClockIcon,
+  StarIcon,
+  UsersIcon,
+} from "./Icons.jsx";
+import { useLearner } from "../context/LearnerContext.jsx";
 
-/**
- * Course card used in the "Popular courses" grid.
- *
- * The bookmark button reads and writes shared state in Context, so the count
- * in the navbar updates from anywhere on the site.
- */
-export default function CourseCard({ course }) {
-  const { isSaved, toggleSaved } = useUser();
+export default function CourseCard({ course, wide = false }) {
+  const { isSaved, toggleSaved } = useLearner();
   const saved = isSaved(course.id);
+  const Glyph = CATEGORY_ICONS[course.icon] || CATEGORY_ICONS.compass;
 
   return (
-    <li className="course">
-      {/* Colour block instead of an image keeps the page fast and consistent */}
-      <div className={`course__thumb course__thumb--${course.tone}`}>
-        <span className="course__category">{course.category}</span>
-        <span className="course__play" aria-hidden="true">
-          <PlayIcon size={18} />
+    <article className={`course${wide ? " course--wide" : ""}`}>
+      <div className={`course__art course__art--${course.tone}`} aria-hidden="true">
+        <span className="course__glyph">
+          <Glyph size={wide ? 44 : 32} />
         </span>
+        <span className="course__level">{course.level}</span>
       </div>
 
       <div className="course__body">
-        <div className="course__meta-top">
-          <span className="pill pill--level">{course.level}</span>
-          <span className="course__rating">
-            <StarIcon size={14} />
-            {course.rating}
-          </span>
-        </div>
-
+        <p className="course__kicker">{course.category}</p>
         <h3 className="course__title">{course.title}</h3>
         <p className="course__blurb">{course.blurb}</p>
 
-        <ul className="course__facts">
-          <li>
+        <div className="course__meta">
+          <span className="course__rating">
+            <StarIcon />
+            <strong>{course.rating.toFixed(1)}</strong>
+            <span className="course__reviews">({course.reviews.toLocaleString()})</span>
+          </span>
+          <span className="course__fact">
             <ClockIcon size={15} />
-            {course.weeks} weeks
-          </li>
-          <li>
-            <PlayIcon size={15} />
-            {course.lessons} lessons
-          </li>
-          <li>
+            {course.hours}h · {course.lessons} lessons
+          </span>
+          <span className="course__fact">
             <UsersIcon size={15} />
             {course.learners}
-          </li>
-        </ul>
-
-        <div className="course__footer">
-          <span className={`course__price${course.price === "Free" ? " course__price--free" : ""}`}>
-            {course.price}
           </span>
+        </div>
+
+        <div className="course__foot">
+          <p className="course__price">
+            <span className="course__amount">${course.price}</span>
+            <s className="course__was">${course.was}</s>
+          </p>
 
           <button
             type="button"
-            className={`save-btn${saved ? " is-saved" : ""}`}
-            onClick={() => toggleSaved(course.id)}
+            className={`save${saved ? " is-saved" : ""}`}
             aria-pressed={saved}
-            aria-label={
-              saved
-                ? `Remove ${course.title} from saved courses`
-                : `Save ${course.title} for later`
-            }
+            onClick={() => toggleSaved(course.id)}
           >
-            <BookmarkIcon size={17} filled={saved} />
-            <span>{saved ? "Saved" : "Save"}</span>
+            <BookmarkIcon size={16} filled={saved} />
+            {saved ? "Saved" : "Save"}
           </button>
         </div>
       </div>
-    </li>
+    </article>
   );
 }
