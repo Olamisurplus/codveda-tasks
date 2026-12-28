@@ -15,11 +15,11 @@ export default function WelcomeBanner({ onExplore, onContinue }) {
               </p>
 
               <h1 className="sb-hero__title" id="welcome-title">
-                Welcome back, Learner!
+                Welcome back, {LEARNER.firstName || "Learner"}!
               </h1>
 
               <p className="sb-hero__text">
-                {LEARNER.firstName}, you are two lessons away from finishing{" "}
+                You are two lessons away from finishing{" "}
                 <strong>Design Systems that Scale</strong>. Keep the streak alive —
                 twenty minutes today is enough.
               </p>

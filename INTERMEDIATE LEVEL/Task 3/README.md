@@ -145,9 +145,11 @@ intentional.
 
 ## 5. Feature checklist
 
-- **Welcome section** — “Welcome back, Learner!”, motivational copy, a weekly-goal
-  panel with a Bootstrap progress bar, and two buttons (Explore courses /
-  Continue learning)
+- **Welcome section** — “Welcome back, Adeola!” — the greeting, the nav pill and
+  the avatar menu all read the learner from `src/data/courses.js` (`LEARNER`), so
+  changing the name in one place updates the whole dashboard), motivational copy,
+  a weekly-goal panel with a Bootstrap progress bar, and two buttons (Explore
+  courses / Continue learning)
 - **Learning statistics** — four stat cards (Enrolled Courses, Completed Courses,
   Learning Hours, Current Streak) flagged as **demo data**
 - **Continue learning** — six in-progress course cards with thumbnail, title,
