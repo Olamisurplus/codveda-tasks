@@ -154,7 +154,7 @@ Icons**, re-skinned to the SkillBridge palette.
 
 - Sticky Bootstrap navbar (brand, Dashboard, Explore Courses, My Learning,
   Categories, avatar dropdown) that collapses into a toggler panel on mobile
-- “Welcome back, Adeola!” banner (the name comes from the learner record in
+- “Welcome back, Adeola! 😊” banner (the name comes from the learner record in
   `src/data/courses.js`) with a weekly-goal progress panel and two primary
   actions
 - Four statistic cards (Enrolled Courses, Completed Courses, Learning Hours,

@@ -145,7 +145,8 @@ intentional.
 
 ## 5. Feature checklist
 
-- **Welcome section** — “Welcome back, Adeola!” — the greeting, the nav pill and
+- **Welcome section** — “Welcome back, Adeola! 😊” — a smiley that does a small
+  hello tilt on load (`prefers-reduced-motion` respected), the greeting, the nav pill and
   the avatar menu all read the learner from `src/data/courses.js` (`LEARNER`), so
   changing the name in one place updates the whole dashboard), motivational copy,
   a weekly-goal panel with a Bootstrap progress bar, and two buttons (Explore
