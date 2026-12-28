@@ -14,7 +14,8 @@ INTERMEDIATE LEVEL/
 ├── Task 1/           # SkillBridge — online learning SPA (React + Vite + Router + Context)
 ├── Task 2/           # SkillBridge — Explore Developers (GitHub REST API)
 └── Task 3/           # SkillBridge — Learning Dashboard (Bootstrap 5.3)
-ADVANCE LEVEL/        # (coming next)
+ADVANCE LEVEL/
+└── Task 1/           # DevNest UI — React component library (Vite + Storybook)
 ```
 
 ## BASIC LEVEL
@@ -199,3 +200,47 @@ npm run build    # production build in dist/
 ```
 
 Full documentation: `INTERMEDIATE LEVEL/Task 3/README.md`.
+
+## ADVANCE LEVEL
+
+### Task 1 — DevNest UI, a reusable React component library
+
+A themeable component library built with **React 18, Vite, plain CSS and Storybook**, plus a demo
+site that showcases every component in context.
+
+- **17 components**, all prop-driven rather than static markup: Button; TextInput, EmailInput,
+  PasswordInput, Textarea, Checkbox, Select; Navbar, Card, Pagination; Alert, Modal, Spinner,
+  ProgressBar, Badge; Avatar, Tooltip
+- **Design tokens** in one file (`src/styles/tokens.css`) — navy `#101B35`, blue `#3563E9`,
+  secondary blue `#6287F5`, background `#F7F8FC`, text `#1C2740`, muted `#75819A`, success
+  `#16A36A`, warning `#E9A23B`, danger `#DC4C4C`, Inter + JetBrains Mono, plus spacing, radii,
+  shadows and motion. 95 custom properties; no component hard-codes a colour, and a scoped
+  `data-dn-theme` block shows how to re-theme the library
+- **Storybook** on `:6006` — Introduction and Design tokens pages, then every component with
+  autodocs (description + prop table) and stories for default, variants, sizes, disabled,
+  error/loading and interactive states; 129 entries, ordered in a clean sidebar
+- **Accessibility**: semantic HTML first, ARIA only where native semantics fall short, keyboard
+  support throughout, modal focus trap with Escape and focus restore, labelled inputs,
+  `aria-current` / `aria-invalid` / `aria-live` states and visible focus rings. 53 measured contrast
+  pairs pass WCAG AA — the brand muted `#75819A` is reserved for large text, with `#5B6780` for
+  small copy, and filled danger/success buttons use darker `-strong` tints
+- **Demo site** on `:5176`: branding and intro, scroll-spy sidebar navigation, and sections for
+  buttons, forms, cards and badges, alerts and modals, avatars and tooltips, progress and paging,
+  and the token reference — responsive from phone to desktop
+- **npm-ready but not published**: `package.json` declares `main` / `module` / `exports` / `files` /
+  `sideEffects` / React peer deps, `src/index.js` exports every component, and `npm run build:lib`
+  produces `dist/devnest-ui.js`, `devnest-ui.umd.cjs` and `devnest-ui.css`. Nothing is uploaded to
+  any registry
+- Verified with a 154-assertion jsdom behaviour suite (props, labels, focus trap, Escape handling,
+  focus restore, ARIA values, validation) and a contrast/token audit; demo, library and Storybook
+  builds all succeed with no console errors. Not deployed
+
+```bash
+cd "ADVANCE LEVEL/Task 1"
+npm install
+npm run dev            # http://localhost:5176
+npm run storybook      # http://localhost:6006
+npm run build:lib      # distributable in dist/
+```
+
+Full documentation: `ADVANCE LEVEL/Task 1/README.md`.

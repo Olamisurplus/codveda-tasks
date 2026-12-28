@@ -1,0 +1,76 @@
+import { Meta } from "@storybook/blocks";
+
+<Meta title="Introduction" />
+
+# DevNest UI
+
+A small, dependency-free React component library built for the **Codveda Web Development
+Internship — Advanced Level, Task 1**.
+
+DevNest UI gives you seventeen components that share one token file, one focus style and one
+accessibility contract. Nothing is hard-coded: every colour, radius, shadow and size resolves to a
+CSS custom property, so re-theming is a matter of overriding variables.
+
+```bash
+npm install      # install dev dependencies
+npm run storybook # this catalogue, on http://localhost:6006
+npm run dev       # demo site, on http://localhost:5176
+npm run build:lib # distributable in dist/
+```
+
+## What is in the box
+
+| Category | Components |
+| --- | --- |
+| Actions | Button |
+| Forms | TextInput, EmailInput, PasswordInput, Textarea, Checkbox, Select |
+| Layout & navigation | Navbar, Card, Pagination |
+| Feedback | Alert, Modal, Spinner, ProgressBar, Badge |
+| Identity | Avatar, Tooltip |
+
+## Accessibility rules the library follows
+
+1. **Native first.** Buttons are `<button>`, labels are `<label for>`, the select is a `<select>`.
+   Custom widgets are only built where the platform has no equivalent (the modal's focus trap).
+2. **ARIA only where it adds information.** `aria-current`, `aria-expanded`, `aria-invalid`,
+   `aria-describedby`, `aria-live`. Decorative SVG is `aria-hidden`, icon-only buttons carry a
+   visually hidden label.
+3. **Keyboard parity.** Every control is reachable with Tab, operable with Enter/Space or the arrow
+   keys the platform defines, and dismissible with Escape where it is an overlay.
+4. **Visible focus.** A 2px outline or a 3px blue ring — never `outline: none` without a replacement.
+5. **Colour is never the only cue.** Status dots are paired with text, badges carry a word, the
+   current page uses `aria-current`.
+6. **Motion respects preference.** `prefers-reduced-motion` shortens every transition and slows the
+   spinner instead of removing feedback entirely.
+
+## Token contract
+
+`src/styles/tokens.css` defines the palette, type scale, spacing, radii, shadows and motion. A second
+theme can be added by copying the `[data-dn-theme="ocean"]` block and overriding the same names.
+
+```css
+:root {
+  --dn-navy: #101b35;
+  --dn-blue: #3563e9;
+  --dn-bg: #f7f8fc;
+  --dn-text: #1c2740;
+  --dn-muted: #75819a; /* 15px+ copy only — see the contrast note below */
+}
+
+[data-dn-theme="ocean"] {
+  --dn-blue: #0f7ea8;
+}
+```
+
+### Contrast note
+
+`--dn-muted` (`#75819A`) reaches roughly 3.7:1 on `--dn-bg` (`#F7F8FC`). That passes WCAG AA for
+large or bold text only, so the library uses it for meta copy at 13px and below **or** on white
+surfaces, and every component that needs small muted copy on the tinted background uses the darker
+`#5b6780`. Body text always uses `--dn-text` (13.1:1 on the background).
+
+## Status
+
+The package metadata, build and entry point are prepared for npm, but **DevNest UI has not been
+published**. `npm run build:lib` writes `dist/devnest-ui.js`, `dist/devnest-ui.umd.cjs` and
+`dist/devnest-ui.css`; `npm pack` produces a tarball you can install locally.

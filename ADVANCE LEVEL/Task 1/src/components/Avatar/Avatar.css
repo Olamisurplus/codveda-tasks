@@ -1,0 +1,133 @@
+.dn-avatar {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  vertical-align: middle;
+  font-family: var(--dn-font);
+  font-weight: var(--dn-weight-bold);
+  line-height: 1;
+  background: var(--dn-neutral-soft);
+  border-radius: 50%;
+}
+
+.dn-avatar--circle {
+  border-radius: 50%;
+}
+
+.dn-avatar--square {
+  border-radius: var(--dn-radius-md);
+}
+
+.dn-avatar__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.dn-avatar__initials {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+/* sizes */
+.dn-avatar--xs {
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: 0.625rem;
+}
+
+.dn-avatar--sm {
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: var(--dn-text-xs);
+}
+
+.dn-avatar--md {
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: var(--dn-text-sm);
+}
+
+.dn-avatar--lg {
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: var(--dn-text-md);
+}
+
+.dn-avatar--xl {
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: var(--dn-text-xl);
+}
+
+/* status dot */
+.dn-avatar__status {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 30%;
+  height: 30%;
+  min-width: 9px;
+  min-height: 9px;
+  border: 2px solid var(--dn-white);
+  border-radius: 50%;
+}
+
+.dn-avatar--square .dn-avatar__status {
+  right: -2px;
+  bottom: -2px;
+}
+
+.dn-avatar__status--online {
+  background: var(--dn-success);
+}
+
+.dn-avatar__status--busy {
+  background: var(--dn-danger);
+}
+
+.dn-avatar__status--away {
+  background: var(--dn-warning);
+}
+
+.dn-avatar__status--offline {
+  background: var(--dn-muted-disabled);
+}
+
+/* Initials tints — one per bucket, all 4.5:1 against their own background. */
+.dn-avatar__tint--1 {
+  color: var(--dn-info-text);
+  background: var(--dn-blue-soft);
+}
+
+.dn-avatar__tint--2 {
+  color: var(--dn-success-text);
+  background: var(--dn-success-soft);
+}
+
+.dn-avatar__tint--3 {
+  color: var(--dn-warning-text);
+  background: var(--dn-warning-soft);
+}
+
+.dn-avatar__tint--4 {
+  color: var(--dn-neutral-text);
+  background: var(--dn-neutral-soft);
+}
+
+.dn-avatar__tint--5 {
+  color: var(--dn-danger-text);
+  background: var(--dn-danger-soft);
+}
+
+.dn-avatar__tint--6 {
+  color: var(--dn-blue-text);
+  background: var(--dn-blue-soft-hover);
+}
