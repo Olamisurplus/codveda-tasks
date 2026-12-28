@@ -26,7 +26,7 @@
    19. Responsive
    20. Reduced motion
    21. Theming
-   22. Task bridge (hand-off to Intermediate Task 2)
+   22. Talent directory (Explore Developers)
    ========================================================================== */
 
 /* ================================ 01. TOKENS ============================ */
@@ -2258,10 +2258,10 @@ html[data-theme="dark"] .nav__panel {
   }
 }
 
-/* ==================== 22. PROJECT SHOWCASE (TASK 2 HAND-OFF) ============ */
-/* Presented as a finished student project rather than a banner: copy on the
-   left, a decorative preview of the Task 2 interface on the right, and one
-   primary link out. Task 2 is a separate app, so the link leaves the SPA. */
+/* ====================== 22. TALENT DIRECTORY (SHOWCASE) ================= */
+/* “Explore Developers” presented as a SkillBridge feature: copy on the left, a
+   decorative preview of the directory on the right, and one primary link.
+   The directory runs as its own app, so the link leaves the SPA. */
 
 .showcase {
   padding-block: clamp(2.25rem, 5.5vw, 3.75rem) clamp(0.5rem, 1.5vw, 1rem);
@@ -2291,27 +2291,9 @@ html[data-theme="dark"] .nav__panel {
   color: var(--blue);
 }
 
-.showcase__heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 0.65rem;
-  margin-top: 0.4rem;
-}
-
 .showcase__title {
+  margin-top: 0.45rem;
   font-size: clamp(1.5rem, 3.4vw, 2.05rem);
-}
-
-.showcase__badge {
-  padding: 0.2rem 0.5rem;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--blue);
-  background: var(--lavender);
-  border-radius: 6px;
 }
 
 .showcase__text {
@@ -2355,7 +2337,7 @@ html[data-theme="dark"] .nav__panel {
   color: var(--muted);
 }
 
-/* ---------- decorative preview of the Task 2 interface ---------- */
+/* ---------- decorative preview of the directory ---------- */
 
 .showcase__preview {
   min-width: 0;
@@ -2549,7 +2531,7 @@ html[data-theme="dark"] .nav__panel {
   }
 }
 
-.foot__taskLink {
+.foot__directory {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -2558,7 +2540,7 @@ html[data-theme="dark"] .nav__panel {
   transition: color 0.2s var(--ease);
 }
 
-.foot__taskLink:hover {
+.foot__directory:hover {
   color: #fff;
 }
 
@@ -2614,11 +2596,6 @@ html[data-theme="dark"] .showcase {
 html[data-theme="dark"] .mini {
   background: #0a1120;
   border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-html[data-theme="dark"] .showcase__badge {
-  color: #a8bcff;
-  background: var(--blue-soft);
 }
 
 @media (prefers-reduced-motion: reduce) {
