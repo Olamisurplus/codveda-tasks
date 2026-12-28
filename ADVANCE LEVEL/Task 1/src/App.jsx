@@ -286,7 +286,7 @@ function Showcase() {
               <p className="demo-sidebar__label">Package</p>
               <ul>
                 <li><code>surplus-gd-ui@0.1.0</code></li>
-                <li>28 components</li>
+                <li>27 components</li>
                 <li>Not published — local build only</li>
               </ul>
             </div>
@@ -306,7 +306,7 @@ function Showcase() {
               </h1>
               <p className="demo-hero__lede">
                 <strong>surplus Gd UI</strong> is the component library behind the surplus Gd storefront:
-                28 documented React components for product discovery, product detail, cart, checkout and
+                27 documented React components for product discovery, product detail, cart, checkout and
                 feedback — all driven by one token file.
               </p>
 
