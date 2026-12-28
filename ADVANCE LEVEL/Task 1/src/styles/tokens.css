@@ -1,0 +1,157 @@
+/* ==========================================================================
+   DevNest UI — design tokens
+   Every visual decision in the library is expressed here as a CSS custom
+   property. Override any of them on :root (or on a wrapper) to re-theme the
+   whole library.
+   ========================================================================== */
+
+:root {
+  /* ---------- colour ---------- */
+  --dn-navy: #101b35;
+  --dn-blue: #3563e9;
+  --dn-blue-hover: #2a50c4;
+  --dn-blue-active: #2343a4;
+  --dn-blue-secondary: #6287f5;
+  --dn-bg: #f7f8fc;
+  --dn-white: #ffffff;
+
+  --dn-text: #1c2740;
+  /* Brand muted. ~3.7:1 on --dn-bg, so it is only for large text, icons and
+     decorative glyphs — never for small paragraph copy. */
+  --dn-muted: #75819a;
+  /* Small muted copy (hints, subtitles, counters): 5.3:1 on --dn-bg. */
+  --dn-muted-strong: #5b6780;
+  --dn-text-on-brand: #ffffff;
+
+  --dn-success: #16a36a;
+  --dn-warning: #e9a23b;
+  --dn-danger: #dc4c4c;
+
+  /* Tints + borders */
+  --dn-blue-soft: #eef2ff;
+  --dn-blue-soft-border: #cfdbfb;
+  --dn-success-soft: #e7f6ef;
+  --dn-success-soft-border: #c3e9d8;
+  --dn-warning-soft: #fdf3e3;
+  --dn-warning-soft-border: #f6e0bb;
+  --dn-danger-soft: #fdecec;
+  --dn-danger-soft-border: #f6cdcd;
+  --dn-neutral-soft: #eef1f7;
+  --dn-neutral-soft-border: #dbe1ec;
+
+  /* Semantic text colours — each verified at 4.5:1 or better on its tint. */
+  --dn-info-text: #2b52c9;
+  --dn-success-text: #0f7f52;
+  --dn-warning-text: #94600b;
+  --dn-danger-text: #b33535;
+  --dn-blue-text: #1f45b8;
+  --dn-neutral-text: #49566e;
+
+  /* Filled surfaces that carry white text (brand hues are too light for 4.5:1). */
+  --dn-danger-strong: #b93b3b;
+  --dn-danger-strong-hover: #a53232;
+  --dn-success-strong: #0d7a4e;
+  --dn-success-strong-hover: #0b6742;
+
+  /* Secondary copy */
+  --dn-body: #3c4964;
+  --dn-body-alt: #46536d;
+  --dn-text-secondary: #4a566f;
+
+  /* Controls */
+  --dn-placeholder: #657189;
+  --dn-field-bg-disabled: #f1f3f9;
+  --dn-field-border-hover: #b7c1d6;
+  --dn-track: #e8ecf5;
+  --dn-muted-disabled: #a4aec2;
+  --dn-blue-soft-hover: #e2e9ff;
+
+  --dn-line: #e4e8f2;
+  --dn-line-strong: #cbd3e4;
+  --dn-surface: var(--dn-white);
+  --dn-surface-raised: var(--dn-white);
+  --dn-overlay: rgba(16, 27, 53, 0.55);
+
+  /* ---------- typography ---------- */
+  --dn-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Arial, sans-serif;
+  --dn-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --dn-text-xs: 0.75rem; /* 12px */
+  --dn-text-sm: 0.8125rem; /* 13px */
+  --dn-text-md: 0.9375rem; /* 15px */
+  --dn-text-lg: 1.0625rem; /* 17px */
+  --dn-text-xl: 1.25rem; /* 20px */
+  --dn-text-2xl: 1.5rem; /* 24px */
+  --dn-text-3xl: 1.875rem; /* 30px */
+  --dn-text-4xl: 2.375rem; /* 38px */
+
+  --dn-weight-regular: 400;
+  --dn-weight-medium: 500;
+  --dn-weight-semibold: 600;
+  --dn-weight-bold: 700;
+  --dn-weight-black: 800;
+
+  --dn-leading-tight: 1.15;
+  --dn-leading-snug: 1.35;
+  --dn-leading-normal: 1.55;
+
+  /* ---------- space scale ---------- */
+  --dn-space-1: 0.25rem;
+  --dn-space-2: 0.5rem;
+  --dn-space-3: 0.75rem;
+  --dn-space-4: 1rem;
+  --dn-space-5: 1.5rem;
+  --dn-space-6: 2rem;
+  --dn-space-7: 3rem;
+  --dn-space-8: 4rem;
+
+  /* ---------- radii ---------- */
+  --dn-radius-xs: 6px;
+  --dn-radius-sm: 10px;
+  --dn-radius-md: 14px;
+  --dn-radius-lg: 20px;
+  --dn-radius-xl: 26px;
+  --dn-radius-pill: 999px;
+
+  /* ---------- shadows ---------- */
+  --dn-shadow-xs: 0 1px 2px rgba(16, 27, 53, 0.06);
+  --dn-shadow-sm: 0 2px 6px rgba(16, 27, 53, 0.07);
+  --dn-shadow-md: 0 14px 32px -22px rgba(16, 27, 53, 0.45);
+  --dn-shadow-lg: 0 30px 60px -32px rgba(16, 27, 53, 0.5);
+  --dn-shadow-focus: 0 0 0 3px rgba(53, 99, 233, 0.3);
+
+  /* ---------- motion ---------- */
+  --dn-duration-fast: 120ms;
+  --dn-duration: 180ms;
+  --dn-duration-slow: 260ms;
+  --dn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ---------- layout ---------- */
+  --dn-container: 1180px;
+  --dn-control-height-sm: 2.125rem;
+  --dn-control-height-md: 2.625rem;
+  --dn-control-height-lg: 3.125rem;
+  --dn-z-modal: 1000;
+  --dn-z-tooltip: 1100;
+}
+
+/* Optional starting point for a second theme — copy this block, rename the
+   selector, and set data-dn-theme="ocean" on any wrapper to scope it. */
+[data-dn-theme="ocean"] {
+  --dn-blue: #0f7ea8;
+  --dn-blue-hover: #0c6a8d;
+  --dn-blue-active: #0a5875;
+  --dn-blue-secondary: #3aa8cc;
+  --dn-blue-soft: #e5f4f9;
+  --dn-blue-soft-border: #c2e6f1;
+  --dn-navy: #062b38;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dn-duration-fast: 1ms;
+    --dn-duration: 1ms;
+    --dn-duration-slow: 1ms;
+  }
+}

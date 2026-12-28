@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-demo/
+storybook-static/
+.env
+.env.local
+.vscode/
+.idea/
+.DS_Store
+*.log
+
+# Storybook dev lock
+.storybook/storybook.lock

@@ -1,0 +1,98 @@
+.dn-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+  font-family: var(--dn-font);
+}
+
+.dn-progress__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--dn-space-3);
+}
+
+.dn-progress__label {
+  font-size: var(--dn-text-sm);
+  font-weight: var(--dn-weight-semibold);
+  color: var(--dn-text);
+}
+
+.dn-progress__value {
+  font-size: var(--dn-text-xs);
+  font-weight: var(--dn-weight-semibold);
+  color: var(--dn-muted-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.dn-progress__track {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--dn-track);
+  border-radius: var(--dn-radius-pill);
+}
+
+.dn-progress--sm .dn-progress__track {
+  height: 5px;
+}
+
+.dn-progress--md .dn-progress__track {
+  height: 9px;
+}
+
+.dn-progress--lg .dn-progress__track {
+  height: 14px;
+}
+
+.dn-progress__bar {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--dn-blue);
+  /* Keeps the fill edge visible even for the lighter warning hue. */
+  box-shadow: inset 0 0 0 1px rgba(16, 27, 53, 0.14);
+  transition: width var(--dn-duration-slow) var(--dn-ease);
+}
+
+.dn-progress__track--success .dn-progress__bar {
+  background: var(--dn-success);
+}
+
+.dn-progress__track--warning .dn-progress__bar {
+  background: var(--dn-warning);
+}
+
+.dn-progress__track--danger .dn-progress__bar {
+  background: var(--dn-danger);
+}
+
+.dn-progress__track--navy .dn-progress__bar {
+  background: var(--dn-navy);
+}
+
+.dn-progress__track--indeterminate .dn-progress__bar {
+  width: 40%;
+  animation: dnProgress 1.3s var(--dn-ease) infinite;
+}
+
+@keyframes dnProgress {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dn-progress__bar {
+    transition: none;
+  }
+
+  .dn-progress__track--indeterminate .dn-progress__bar {
+    width: 100%;
+    opacity: 0.6;
+    animation: none;
+  }
+}

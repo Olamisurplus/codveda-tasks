@@ -1,0 +1,30 @@
+/* Documentation surface only — not part of the published package. */
+body {
+  font-family: var(--dn-font);
+  color: var(--dn-text);
+}
+
+.sb-show-main {
+  background: var(--dn-bg);
+}
+
+.docs-story,
+.sbdocs-wrapper {
+  font-family: var(--dn-font);
+}
+
+.docs-story {
+  padding: 1.5rem;
+}
+
+.sbdocs h1,
+.sbdocs h2,
+.sbdocs h3 {
+  font-family: var(--dn-font);
+  letter-spacing: -0.02em;
+  color: var(--dn-navy);
+}
+
+.sbdocs code {
+  font-family: var(--dn-font-mono);
+}

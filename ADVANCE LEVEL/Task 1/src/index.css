@@ -1,0 +1,72 @@
+/* Base layer for apps that consume DevNest UI: a light reset plus the type and
+   colour defaults the components expect. Import after tokens.css. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--dn-font);
+  font-size: var(--dn-text-md);
+  line-height: var(--dn-leading-normal);
+  color: var(--dn-text);
+  background: var(--dn-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 var(--dn-space-3);
+  color: var(--dn-navy);
+  letter-spacing: -0.02em;
+  line-height: var(--dn-leading-tight);
+}
+
+h1 {
+  font-size: var(--dn-text-4xl);
+  font-weight: var(--dn-weight-bold);
+}
+
+h2 {
+  font-size: var(--dn-text-2xl);
+  font-weight: var(--dn-weight-semibold);
+}
+
+h3 {
+  font-size: var(--dn-text-lg);
+  font-weight: var(--dn-weight-semibold);
+}
+
+p {
+  margin: 0 0 var(--dn-space-3);
+}
+
+a {
+  color: var(--dn-blue);
+}
+
+code,
+pre {
+  font-family: var(--dn-font-mono);
+  font-size: 0.9em;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--dn-blue);
+  outline-offset: 2px;
+}
