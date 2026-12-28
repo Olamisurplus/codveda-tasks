@@ -100,25 +100,48 @@ scale capped at 700/800 for headings.
 
 The dashboard ships with both themes and a toggle in the navigation.
 
-- **Bootstrap 5.3 colour modes** — the toggle sets `data-bs-theme="light|dark"`
-  on `<html>`, so Bootstrap's own components (form-select arrow, close buttons,
-  dropdowns, modal, list group) switch correctly with no per-component patching
-- **Brand tokens** — `src/index.css` §17 overrides the SkillBridge variables for
-  dark mode (`--sb-bg`, `--sb-surface`, `--sb-heading`, `--sb-copy`, `--sb-muted`,
-  `--sb-line`, shadows) plus ~25 targeted rules for surfaces Bootstrap themes on
-  its own (navbar glass, chips, tinted icon tiles, outline buttons, progress
-  track, alerts, backdrop, footer). Components only ever reference tokens, so
-  there is no "dark mode missed a card" bug
-- **Persistence** — the choice is stored in `localStorage` under
-  `skillbridge:theme` (the same key Task 1 uses, so the SkillBridge theme follows
-  you between the projects)
-- **First visit** — `prefers-color-scheme` is respected, and an inline script in
-  `index.html` applies the theme **before first paint**, so there is no flash of
-  the wrong theme
-- **Toggle** — a real `<button>` in the navbar with `aria-pressed`,
-  a screen-reader label ("Switch to dark theme" / "Switch to light theme"), a sun
-  or moon icon, and an icon-only mode below 576px. Focus ring comes from the
-  global `:focus-visible` rule
+### How a surface is decided
+
+Every surface reads a token, and the dark theme swaps the tokens — so no
+component can be "forgotten":
+
+| Token | Light | Dark | Used by |
+| --- | --- | --- | --- |
+| `--sb-bg` | `#F7F8FC` | `#0B1222` | page background |
+| `--sb-surface` | `#FFFFFF` | `#141F36` | every `.card`, modal, dropdown, input |
+| `--sb-surface-2` | `#F1F3FA` | `#1C2841` | hover fills, count pills |
+| `--sb-band` | `#FFFFFF` | `#0E1728` | the “My Learning” band |
+| `--sb-heading` | `#101B35` | `#EEF2FB` | headings, stat values, names |
+| `--sb-copy` | `#48536B` | `#B9C5DA` | body copy inside cards |
+| `--sb-muted` | `#5F6A83` | `#94A2BD` | meta text, helper copy |
+| `--sb-line` / `-strong` | `#E5E8F2` / `#CCD4E5` | `#22304A` / `#31415F` | borders, rules |
+
+- **Bootstrap colour modes** — the toggle sets `data-bs-theme="light|dark"` on
+  `<html>`, so Bootstrap's own widgets (form-select arrow, close buttons,
+  dropdowns, list groups, input placeholders) switch with no per-component
+  patching
+- **Brand rules** — `index.css` §17 adds ~30 targeted rules for the pieces that
+  Bootstrap cannot theme for us: navbar glass, chips and their count pills,
+  tinted icon tiles (opaque pastels → translucent glows), outline buttons,
+  progress track, alerts, level badges, modal border/backdrop, footer
+- **Persistence** — the choice is stored under `skillbridge:theme` in
+  `localStorage` (the same key Task 1 uses, so the SkillBridge theme follows you
+  between the projects)
+- **First visit** — `prefers-color-scheme` is respected and an inline script in
+  `index.html` applies the theme before first paint, so there is no flash
+- **Toggle** — a real `<button>` with `aria-pressed`, a screen-reader label
+  (“Switch to dark theme” / “Switch to light theme”), a sun or moon icon, and an
+  icon-only mode below 576px. Focus ring comes from the global `:focus-visible`
+  rule
+
+### Checked, not assumed
+
+A stylesheet resolver audits both themes in CI-style fashion (see §9): it
+resolves the cascade and the `var()` chain for 22 surface/text pairs and reports
+the contrast ratio of each. Dark mode is also scanned for any surface that stays
+lighter than the threshold — the two remaining literal `#fff` fills are the count
+pill inside an active blue chip and the level badge on dark artwork, both
+intentional.
 
 ## 5. Feature checklist
 
@@ -214,6 +237,11 @@ Task 3/
 
 - `npm run build` — succeeds (178 kB JS / 335 kB CSS, ~50 kB gzip CSS including
   Bootstrap and the icon font)
+- **Theme resolution audit** — the stylesheet is resolved for both themes and
+  **22 surface/text pairs** are checked (page, cards, band, navbar, modal,
+  dropdown, inputs, chips, footer, theme pill): every pair passes **WCAG AA**
+  (4.5:1 body, 3:1 large), every swapped token actually changes, and **no
+  surface stays light in dark mode**
 - **110 assertions** in a headless DOM (jsdom) — **86** for the dashboard and
   **24** for theming: navbar collapse and active states,
   avatar dropdown, exact greeting, four statistic cards, six progress cards with
