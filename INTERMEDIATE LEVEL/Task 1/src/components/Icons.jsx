@@ -233,6 +233,21 @@ export const Moon = (props) => (
   </Icon>
 );
 
+export const Search = (props) => (
+  <Icon {...props}>
+    <circle cx="10.6" cy="10.6" r="6.4" />
+    <path d="M15.4 15.4L20 20" />
+  </Icon>
+);
+
+export const Users = (props) => (
+  <Icon {...props}>
+    <circle cx="9.3" cy="8.6" r="3" />
+    <path d="M3.9 19.2c0-2.8 2.4-4.7 5.4-4.7s5.4 1.9 5.4 4.7" />
+    <path d="M15.9 6a3 3 0 0 1 0 5.4M17.4 14.8c1.8.7 2.7 2.3 2.7 4.4" />
+  </Icon>
+);
+
 export const ICON_MAP = {
   design: Design,
   code: Code,

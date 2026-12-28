@@ -2258,40 +2258,32 @@ html[data-theme="dark"] .nav__panel {
   }
 }
 
-/* ====================== 22. TASK BRIDGE (TASK 2 HAND-OFF) =============== */
-/* A slim band under the hero that opens the Intermediate Task 2 app
-   (SkillBridge — Explore Developers). It is a separate project, so this is a
-   plain link that leaves the SPA instead of a router navigation. */
+/* ==================== 22. PROJECT SHOWCASE (TASK 2 HAND-OFF) ============ */
+/* Presented as a finished student project rather than a banner: copy on the
+   left, a decorative preview of the Task 2 interface on the right, and one
+   primary link out. Task 2 is a separate app, so the link leaves the SPA. */
 
-.bridge {
-  padding-block: clamp(1.4rem, 3.5vw, 2rem) 0;
+.showcase {
+  padding-block: clamp(2.25rem, 5.5vw, 3.75rem) clamp(0.5rem, 1.5vw, 1rem);
 }
 
-.bridge__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.1rem 2rem;
-  padding: clamp(1.05rem, 2.6vw, 1.5rem) clamp(1.1rem, 2.6vw, 1.7rem);
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--blue);
-  border-radius: var(--r-lg);
-  box-shadow: var(--sh-1);
-  transition: box-shadow 0.24s var(--ease), border-color 0.24s var(--ease);
-}
-
-.bridge__inner:hover {
-  box-shadow: var(--sh-2);
-}
-
-.bridge__copy {
-  flex: 1 1 22rem;
+.showcase__copy {
   min-width: 0;
 }
 
-.bridge__eyebrow {
+.showcase__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  padding: clamp(1.35rem, 3.2vw, 2.5rem);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  box-shadow: var(--sh-2);
+}
+
+.showcase__eyebrow {
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.13em;
@@ -2299,31 +2291,262 @@ html[data-theme="dark"] .nav__panel {
   color: var(--blue);
 }
 
-.bridge__title {
-  margin-top: 0.3rem;
-  font-size: clamp(1.15rem, 2.6vw, 1.4rem);
-  letter-spacing: -0.03em;
+.showcase__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+  margin-top: 0.4rem;
 }
 
-.bridge__text {
-  max-width: 42rem;
-  margin-top: 0.4rem;
-  font-size: 0.87rem;
-  line-height: 1.6;
+.showcase__title {
+  font-size: clamp(1.5rem, 3.4vw, 2.05rem);
+}
+
+.showcase__badge {
+  padding: 0.2rem 0.5rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blue);
+  background: var(--lavender);
+  border-radius: 6px;
+}
+
+.showcase__text {
+  max-width: 34rem;
+  margin-top: 0.7rem;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.showcase__points {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.showcase__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}
+
+.showcase__points svg {
+  flex: none;
+  margin-top: 0.22rem;
+  color: var(--ok);
+}
+
+.showcase__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 1rem;
+  margin-top: 1.4rem;
+}
+
+.showcase__note {
+  font-size: 0.73rem;
   color: var(--muted);
 }
 
-.bridge__actions {
+/* ---------- decorative preview of the Task 2 interface ---------- */
+
+.showcase__preview {
+  min-width: 0;
+}
+
+.mini {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 25rem;
+  margin-inline: auto;
+  padding: 0.85rem;
+  background: var(--navy);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-3);
+  transform: rotate(-1.4deg);
+  transition: transform 0.35s var(--ease);
+}
+
+.showcase__card:hover .mini {
+  transform: rotate(0deg) translateY(-3px);
+}
+
+.mini__bar {
   display: flex;
-  flex: 0 1 auto;
-  flex-direction: column;
-  align-items: flex-start;
+  gap: 5px;
+}
+
+.mini__bar span {
+  width: 7px;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+}
+
+.mini__bar span:first-child {
+  background: rgba(53, 99, 233, 0.85);
+}
+
+.mini__head {
+  display: flex;
+  align-items: center;
   gap: 0.45rem;
 }
 
-.bridge__hint {
-  font-size: 0.72rem;
-  color: var(--muted);
+.mini__logo {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  color: #fff;
+  background: var(--blue);
+  border-radius: 7px;
+}
+
+.mini__title {
+  font-family: var(--display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #eef2fb;
+}
+
+.mini__search {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.75rem;
+  color: #9fb0cf;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9px;
+}
+
+.mini__query {
+  font-weight: 600;
+  color: #e7edfa;
+}
+
+.mini__caret {
+  width: 1px;
+  height: 12px;
+  background: #8ea3c9;
+  animation: miniCaret 1.1s steps(2, jump-none) infinite;
+}
+
+@keyframes miniCaret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.mini__rows {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.mini__row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 9px;
+}
+
+.mini__row--skeleton {
+  animation: miniPulse 1.7s ease-in-out infinite;
+}
+
+.mini__avatar {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(140deg, #5b7cf7, #2a50c4);
+  border-radius: 50%;
+}
+
+.mini__avatar--2 {
+  background: linear-gradient(140deg, #9b7bf9, #4b3bbd);
+}
+
+.mini__avatar--ghost {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.mini__meta {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+
+.mini__name {
+  width: 62%;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.34);
+  border-radius: var(--pill);
+}
+
+.mini__sub {
+  width: 38%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: var(--pill);
+}
+
+.mini__name--ghost {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.mini__sub--ghost {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mini__stat {
+  flex: none;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+}
+
+.mini__stat--wide {
+  width: 30px;
+}
+
+.mini__stat--narrow {
+  width: 20px;
+}
+
+.mini__foot {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.68rem;
+  color: #8fa2c4;
+}
+
+.mini__dot {
+  width: 6px;
+  height: 6px;
+  background: #34d399;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.16);
+}
+
+@keyframes miniPulse {
+  50% {
+    opacity: 0.55;
+  }
 }
 
 .foot__taskLink {
@@ -2339,27 +2562,68 @@ html[data-theme="dark"] .nav__panel {
   color: #fff;
 }
 
-@media (max-width: 719px) {
-  .bridge__actions {
-    width: 100%;
-    align-items: stretch;
+@media (max-width: 899px) {
+  .showcase {
+  padding-block: clamp(2.25rem, 5.5vw, 3.75rem) clamp(0.5rem, 1.5vw, 1rem);
+}
+
+.showcase__copy {
+  min-width: 0;
+}
+
+.showcase__card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
   }
 
-  .bridge__actions .btn {
+  .showcase__preview {
+    max-width: 26rem;
+    margin-inline: auto;
     width: 100%;
   }
 
-  .bridge__hint {
-    text-align: center;
+  .showcase__actions {
+    align-items: flex-start;
   }
 }
 
-html[data-theme="dark"] .bridge__inner {
+@media (max-width: 479px) {
+  .showcase__actions .btn {
+    width: 100%;
+  }
+
+  .showcase__note {
+    text-align: center;
+    width: 100%;
+  }
+}
+
+html[data-theme="dark"] .showcase {
+  padding-block: clamp(2.25rem, 5.5vw, 3.75rem) clamp(0.5rem, 1.5vw, 1rem);
+}
+
+.showcase__copy {
+  min-width: 0;
+}
+
+.showcase__card {
   background: var(--white);
   border-color: var(--line);
-  border-left-color: var(--blue);
 }
 
-html[data-theme="dark"] .bridge__title {
-  color: var(--ink);
+html[data-theme="dark"] .mini {
+  background: #0a1120;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="dark"] .showcase__badge {
+  color: #a8bcff;
+  background: var(--blue-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mini,
+  .showcase__card:hover .mini {
+    transform: none;
+  }
 }
