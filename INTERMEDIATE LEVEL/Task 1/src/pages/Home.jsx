@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import CourseCard from "../components/CourseCard.jsx";
 import CategoryCard from "../components/CategoryCard.jsx";
 import Heading from "../components/Heading.jsx";
+import TaskBridge from "../components/TaskBridge.jsx";
 import { Arrow, ICON_MAP, Quote, Star, Tick } from "../components/Icons.jsx";
 import {
   advantages,
@@ -81,6 +82,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <TaskBridge />
 
       {/* =================================================== metrics */}
       <section className="metrics" aria-label="SkillBridge in numbers">

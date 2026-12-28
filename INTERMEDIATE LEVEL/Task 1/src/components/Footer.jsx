@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 
 import Brand from "./Brand.jsx";
-import { GitHub, Instagram, LinkedIn, X } from "./Icons.jsx";
+import { Arrow, GitHub, Instagram, LinkedIn, X } from "./Icons.jsx";
+import { TASK_TWO_URL } from "../lib/taskTwo.js";
 
 const COLUMNS = [
   {
@@ -91,6 +92,10 @@ export default function Footer() {
 
         <div className="foot__base">
           <p>&copy; {new Date().getFullYear()} SkillBridge. Internship project — not a real business.</p>
+          <a className="foot__taskLink" href={TASK_TWO_URL}>
+            Task 2 — Explore Developers
+            <Arrow size={14} />
+          </a>
           <p className="foot__meta">React · React Router · Context API · Vite</p>
         </div>
       </div>
