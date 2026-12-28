@@ -1,0 +1,576 @@
+{
+  "runs": [
+    {
+      "label": "production",
+      "preset": "mobile",
+      "url": "http://127.0.0.1:4180/",
+      "fetchedAt": "2026-12-28T20:45:25.859Z",
+      "lighthouseVersion": "13.9.1",
+      "formFactor": "mobile",
+      "throttling": "simulate",
+      "scores": {
+        "performance": 99,
+        "accessibility": 97,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "score": 1,
+          "display": "0.8 s",
+          "value": 756.28
+        },
+        "largest-contentful-paint": {
+          "score": 1,
+          "display": "1.5 s",
+          "value": 1478.42
+        },
+        "total-blocking-time": {
+          "score": 0.97,
+          "display": "110 ms",
+          "value": 114.5
+        },
+        "cumulative-layout-shift": {
+          "score": 1,
+          "display": "0",
+          "value": 0
+        },
+        "speed-index": {
+          "score": 1,
+          "display": "0.9 s",
+          "value": 923.79
+        },
+        "interactive": {
+          "score": 1,
+          "display": "1.6 s",
+          "value": 1597.43
+        },
+        "max-potential-fid": {
+          "score": 0.78,
+          "display": "170 ms",
+          "value": 166
+        },
+        "server-response-time": {
+          "score": 1,
+          "display": "Root document took 0 ms",
+          "value": 3
+        },
+        "total-byte-weight": {
+          "score": 1,
+          "display": "Total size was 80 KiB",
+          "value": 81848
+        },
+        "mainthread-work-breakdown": {
+          "score": 1,
+          "display": "1.1 s",
+          "value": 1102.76
+        },
+        "unused-javascript": {
+          "score": 1,
+          "display": null,
+          "value": 0
+        },
+        "unused-css-rules": {
+          "score": 1,
+          "display": null,
+          "value": 0
+        }
+      },
+      "opportunities": {
+        "render-blocking-insight": {
+          "score": 0,
+          "display": "Est savings of 150 ms",
+          "value": 147
+        },
+        "lcp-discovery-insight": {
+          "score": 0,
+          "display": null,
+          "value": 0
+        },
+        "cache-insight": {
+          "score": 0.5,
+          "display": "Est savings of 1 KiB",
+          "value": 1199.2
+        },
+        "network-dependency-tree-insight": {
+          "score": 0,
+          "display": null,
+          "value": null
+        },
+        "unsized-images": {
+          "score": 0.5,
+          "display": null,
+          "value": null
+        },
+        "unused-javascript": {
+          "score": 1,
+          "display": null,
+          "value": 0
+        },
+        "mainthread-work-breakdown": {
+          "score": 1,
+          "display": "1.1 s",
+          "value": 1102.76
+        }
+      },
+      "requests": {
+        "count": 5,
+        "byType": {
+          "Document": 1,
+          "Script": 1,
+          "Stylesheet": 1,
+          "Image": 2
+        },
+        "heaviest": [
+          {
+            "url": "/assets/index-CugIkq8L.js",
+            "transferSize": 67759
+          },
+          {
+            "url": "/assets/index-CH-rhwjk.css",
+            "transferSize": 11632
+          },
+          {
+            "url": "/",
+            "transferSize": 958
+          },
+          {
+            "url": "/products/phone-front.svg",
+            "transferSize": 771
+          },
+          {
+            "url": "/products/laptop.svg",
+            "transferSize": 728
+          }
+        ]
+      },
+      "failingAudits": [
+        {
+          "id": "total-blocking-time",
+          "title": "Total Blocking Time",
+          "score": 0.97
+        },
+        {
+          "id": "max-potential-fid",
+          "title": "Max Potential First Input Delay",
+          "score": 0.78
+        },
+        {
+          "id": "unsized-images",
+          "title": "Image elements do not have explicit `width` and `height`",
+          "score": 0.5
+        },
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0.5
+        },
+        {
+          "id": "lcp-discovery-insight",
+          "title": "LCP request discovery",
+          "score": 0
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "label": "production",
+      "preset": "desktop",
+      "url": "http://127.0.0.1:4180/",
+      "fetchedAt": "2026-12-28T20:45:35.906Z",
+      "lighthouseVersion": "13.9.1",
+      "formFactor": "desktop",
+      "throttling": "simulate",
+      "scores": {
+        "performance": 100,
+        "accessibility": 97,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "score": 1,
+          "display": "0.2 s",
+          "value": 208.66
+        },
+        "largest-contentful-paint": {
+          "score": 1,
+          "display": "0.4 s",
+          "value": 427.66
+        },
+        "total-blocking-time": {
+          "score": 1,
+          "display": "0 ms",
+          "value": 0
+        },
+        "cumulative-layout-shift": {
+          "score": 1,
+          "display": "0",
+          "value": 0
+        },
+        "speed-index": {
+          "score": 1,
+          "display": "0.3 s",
+          "value": 256.25
+        },
+        "interactive": {
+          "score": 1,
+          "display": "0.4 s",
+          "value": 430.62
+        },
+        "max-potential-fid": {
+          "score": 1,
+          "display": "40 ms",
+          "value": 41
+        },
+        "server-response-time": {
+          "score": 1,
+          "display": "Root document took 0 ms",
+          "value": 1
+        },
+        "total-byte-weight": {
+          "score": 1,
+          "display": "Total size was 83 KiB",
+          "value": 85495
+        },
+        "mainthread-work-breakdown": {
+          "score": 1,
+          "display": "0.3 s",
+          "value": 263.79
+        },
+        "unused-javascript": {
+          "score": 1,
+          "display": null,
+          "value": 0
+        },
+        "unused-css-rules": {
+          "score": 1,
+          "display": null,
+          "value": 0
+        }
+      },
+      "opportunities": {
+        "render-blocking-insight": {
+          "score": 0.5,
+          "display": null,
+          "value": 0
+        },
+        "lcp-discovery-insight": {
+          "score": 0,
+          "display": null,
+          "value": 0
+        },
+        "cache-insight": {
+          "score": 0.5,
+          "display": "Est savings of 4 KiB",
+          "value": 4116.8
+        },
+        "network-dependency-tree-insight": {
+          "score": 0,
+          "display": null,
+          "value": null
+        },
+        "unsized-images": {
+          "score": 0.5,
+          "display": null,
+          "value": null
+        },
+        "unused-javascript": {
+          "score": 1,
+          "display": null,
+          "value": 0
+        },
+        "mainthread-work-breakdown": {
+          "score": 1,
+          "display": "0.3 s",
+          "value": 263.79
+        }
+      },
+      "requests": {
+        "count": 10,
+        "byType": {
+          "Document": 1,
+          "Script": 1,
+          "Stylesheet": 1,
+          "Image": 7
+        },
+        "heaviest": [
+          {
+            "url": "/assets/index-CugIkq8L.js",
+            "transferSize": 67759
+          },
+          {
+            "url": "/assets/index-CH-rhwjk.css",
+            "transferSize": 11632
+          },
+          {
+            "url": "/",
+            "transferSize": 958
+          },
+          {
+            "url": "/products/watch.svg",
+            "transferSize": 774
+          },
+          {
+            "url": "/products/phone-front.svg",
+            "transferSize": 771
+          }
+        ]
+      },
+      "failingAudits": [
+        {
+          "id": "unsized-images",
+          "title": "Image elements do not have explicit `width` and `height`",
+          "score": 0.5
+        },
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0.5
+        },
+        {
+          "id": "lcp-discovery-insight",
+          "title": "LCP request discovery",
+          "score": 0
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0.5
+        }
+      ]
+    },
+    {
+      "label": "dev-server",
+      "preset": "mobile",
+      "url": "http://127.0.0.1:5178/",
+      "fetchedAt": "2026-12-28T20:45:47.375Z",
+      "lighthouseVersion": "13.9.1",
+      "formFactor": "mobile",
+      "throttling": "simulate",
+      "scores": {
+        "performance": 65,
+        "accessibility": 97,
+        "best-practices": 100,
+        "seo": 92
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "score": 1,
+          "display": "0.6 s",
+          "value": 612.44
+        },
+        "largest-contentful-paint": {
+          "score": 0,
+          "display": "11.2 s",
+          "value": 11226.92
+        },
+        "total-blocking-time": {
+          "score": 0.72,
+          "display": "360 ms",
+          "value": 361
+        },
+        "cumulative-layout-shift": {
+          "score": 1,
+          "display": "0",
+          "value": 0
+        },
+        "speed-index": {
+          "score": 0.84,
+          "display": "3.8 s",
+          "value": 3816.19
+        },
+        "interactive": {
+          "score": 0.09,
+          "display": "14.1 s",
+          "value": 14130.8
+        },
+        "max-potential-fid": {
+          "score": 0.42,
+          "display": "280 ms",
+          "value": 277
+        },
+        "server-response-time": {
+          "score": 1,
+          "display": "Root document took 20 ms",
+          "value": 18
+        },
+        "total-byte-weight": {
+          "score": 1,
+          "display": "Total size was 2,155 KiB",
+          "value": 2206455
+        },
+        "mainthread-work-breakdown": {
+          "score": 1,
+          "display": "1.8 s",
+          "value": 1760.27
+        },
+        "unused-javascript": {
+          "score": 0,
+          "display": "Est savings of 495 KiB",
+          "value": 2100
+        },
+        "unused-css-rules": {
+          "score": 1,
+          "display": null,
+          "value": 0
+        }
+      },
+      "opportunities": {
+        "render-blocking-insight": {
+          "score": 1,
+          "display": null,
+          "value": 0
+        },
+        "lcp-discovery-insight": {
+          "score": 0,
+          "display": null,
+          "value": 0
+        },
+        "cache-insight": {
+          "score": 1,
+          "display": null,
+          "value": 0
+        },
+        "network-dependency-tree-insight": {
+          "score": 0,
+          "display": null,
+          "value": null
+        },
+        "unsized-images": {
+          "score": 0.5,
+          "display": null,
+          "value": null
+        },
+        "unused-javascript": {
+          "score": 0,
+          "display": "Est savings of 495 KiB",
+          "value": 2100
+        },
+        "mainthread-work-breakdown": {
+          "score": 1,
+          "display": "1.8 s",
+          "value": 1760.27
+        }
+      },
+      "requests": {
+        "count": 82,
+        "byType": {
+          "Document": 1,
+          "Script": 79,
+          "Image": 2
+        },
+        "heaviest": [
+          {
+            "url": "/node_modules/.vite/deps/chunk-HCIN4FJ4.js",
+            "transferSize": 932180
+          },
+          {
+            "url": "/src/App.jsx",
+            "transferSize": 276682
+          },
+          {
+            "url": "/@vite/client",
+            "transferSize": 182908
+          },
+          {
+            "url": "/@react-refresh",
+            "transferSize": 113425
+          },
+          {
+            "url": "/node_modules/.vite/deps/chunk-REFQX4J5.js",
+            "transferSize": 78267
+          }
+        ]
+      },
+      "failingAudits": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0
+        },
+        {
+          "id": "speed-index",
+          "title": "Speed Index",
+          "score": 0.84
+        },
+        {
+          "id": "total-blocking-time",
+          "title": "Total Blocking Time",
+          "score": 0.72
+        },
+        {
+          "id": "max-potential-fid",
+          "title": "Max Potential First Input Delay",
+          "score": 0.42
+        },
+        {
+          "id": "interactive",
+          "title": "Time to Interactive",
+          "score": 0.09
+        },
+        {
+          "id": "unsized-images",
+          "title": "Image elements do not have explicit `width` and `height`",
+          "score": 0.5
+        },
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0
+        },
+        {
+          "id": "unminified-javascript",
+          "title": "Minify JavaScript",
+          "score": 0
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0
+        },
+        {
+          "id": "robots-txt",
+          "title": "robots.txt is not valid",
+          "score": 0
+        },
+        {
+          "id": "lcp-discovery-insight",
+          "title": "LCP request discovery",
+          "score": 0
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        }
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-28T20:45:55.140Z",
+  "note": "Raw Lighthouse reports live in baseline/lighthouse/ (git-ignored). This digest is the committed evidence."
+}
