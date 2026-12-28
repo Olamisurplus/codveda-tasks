@@ -33,4 +33,4 @@ function resolveTaskTwoUrl() {
 
 export const TASK_TWO_URL = resolveTaskTwoUrl();
 
-export const TASK_TWO_LABEL = "Task 2 — Explore Developers";
+export const TASK_TWO_LABEL = "Explore Developers";

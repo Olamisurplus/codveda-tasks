@@ -107,9 +107,11 @@ profiles**. Heading: “Discover Developers Around the World”.
 
 **Reaching Task 2 from Task 1**
 
-Task 1's Home page ends with a **project showcase band**: a two-column card with
-the Explore Developers copy, a decorative preview of the Task 2 screen and an
-**Open the project** button (the footer repeats the link on every page). The URL is resolved at runtime by
+Task 1's Home page ends with a **directory band** for “Explore Developers” —
+written as one of SkillBridge's own features (mentors and graduates, live
+profiles), with a decorative preview of the directory and an **Explore
+developers** button. The footer repeats a plain **Explore Developers** link.
+No task numbers or badges appear in the UI. The URL is resolved at runtime by
 `Task 1/src/lib/taskTwo.js`: `VITE_TASK2_URL` if set, otherwise the Task 2 dev
 server on `http://localhost:5174` when Task 1 runs on `:5173`, otherwise the
 sibling `../Task 2/` folder. Run both projects to click through locally.

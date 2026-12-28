@@ -92,8 +92,8 @@ export default function Footer() {
 
         <div className="foot__base">
           <p>&copy; {new Date().getFullYear()} SkillBridge. Internship project — not a real business.</p>
-          <a className="foot__taskLink" href={TASK_TWO_URL}>
-            Task 2 — Explore Developers
+          <a className="foot__directory" href={TASK_TWO_URL}>
+            Explore Developers
             <Arrow size={14} />
           </a>
           <p className="foot__meta">React · React Router · Context API · Vite</p>

@@ -157,8 +157,8 @@ Task 1/
     ├── lib/taskTwo.js          # resolves the Intermediate Task 2 URL
     ├── components/
     │   ├── NavBar.jsx          # sticky nav, drawer, theme toggle, saved counter
-    │   ├── Footer.jsx          # link columns, socials, Task 2 link
-    │   ├── ProjectShowcase.jsx # Task 2 showcase: copy + preview + link out
+    │   ├── Footer.jsx          # link columns, socials, directory link
+    │   ├── ProjectShowcase.jsx # “Explore Developers” directory band
     │   ├── Brand.jsx           # bridge mark, dark + light tones
     │   ├── CourseCard.jsx      # artwork, meta, price, save toggle
     │   ├── CategoryCard.jsx
@@ -171,33 +171,26 @@ Task 1/
         ├── Contact.jsx
         └── NotFound.jsx
 ```
+
 ---
 
-## Hand-off to Task 2 (the “Open the project” card)
+## Talent directory — “Explore Developers”
 
-Intermediate **Task 2 — Explore Developers** is a separate React app with its
-own dev server, so Task 1 links to it instead of importing it.
+The Home page has a **directory band** after the learner stories and before the
+closing call to action. It is written and designed as **part of SkillBridge**,
+not as a separate project:
 
-On the Home page, after the learner stories and before the closing call to
-action, there is a **project showcase band**:
-
-- Two-column white card on the page surface — copy on the left, a decorative
-  preview of the Task 2 interface on the right
-- Left: eyebrow “Built inside SkillBridge”, the title **Explore Developers** with
-  a `Task 2` badge, a paragraph about live GitHub data, three ticked feature
-  points, and the primary **Open the project** button (new tab, so this site
-  stays open while you review it) with a small note about its dev server
-- Right: a navy mock of the Task 2 screen — window dots, the brand mark, a
-  search field showing a query with a blinking caret, two profile rows, a
-  shimmering skeleton row and a green “Live results from api.github.com”
-  footnote. Purely decorative (`aria-hidden`), so it stays honest: no fake
-  developer data is announced to a screen reader
-- Responsive: the preview stacks under the copy below 900px, and the button goes
-  full width below 480px
-- Fits the SkillBridge story — “every course ends in something you can show” —
-  rather than sitting in the middle of the hero
-
-The footer also carries a **Task 2 — Explore Developers** link on every page.
+- **Left:** eyebrow “The SkillBridge directory”, the title **Explore Developers**,
+  a paragraph about the mentors and graduates behind the courses, three ✓ points
+  (everyone in one place · profiles synced with GitHub · search by name,
+  technology or city) and the primary **Explore developers** button, which opens
+  the directory in a new tab so this site stays open
+- **Right:** a navy mock of the directory — window dots, brand mark, a search
+  field showing `react` with a blinking caret, two profile rows, a shimmering
+  skeleton row and a green “Live profiles from GitHub” footnote. Decorative only
+  (`aria-hidden`), so no fake profiles are announced
+- No task numbers, badges or dev-server notes appear anywhere in the UI — the
+  footer simply repeats an **Explore Developers** link on every page
 
 ### How the URL is resolved
 
@@ -221,7 +214,7 @@ cd "INTERMEDIATE LEVEL/Task 1" && npm run dev     # http://localhost:5173
 cd "INTERMEDIATE LEVEL/Task 2" && npm run dev     # http://localhost:5174
 ```
 
-Then open <http://localhost:5173> and click **Open Task 2**.
+Then open <http://localhost:5173> and click **Explore developers**.
 
 For a deployment, set the environment variable before building:
 

@@ -1,13 +1,10 @@
 import { Arrow, Search, Tick, Users } from "./Icons.jsx";
-import { TASK_TWO_LABEL, TASK_TWO_URL } from "../lib/taskTwo.js";
+import { TASK_TWO_URL } from "../lib/taskTwo.js";
 
 /**
- * Student-showcase band: the SkillBridge story is "every course ends in
- * something you can show", so the Intermediate Task 2 app is presented as a
- * finished project — with a decorative preview and a link that opens it.
- *
- * Task 2 is a separate Vite app, so this is a plain link (new tab), not a
- * router navigation.
+ * SkillBridge talent directory — presented as a feature of this product, not as
+ * a separate project. The directory itself runs as its own app (see
+ * src/lib/taskTwo.js), so the call to action is a plain link in a new tab.
  */
 export default function ProjectShowcase() {
   return (
@@ -15,31 +12,28 @@ export default function ProjectShowcase() {
       <div className="shell">
         <div className="showcase__card">
           <div className="showcase__copy">
-            <p className="showcase__eyebrow">Built inside SkillBridge</p>
+            <p className="showcase__eyebrow">The SkillBridge directory</p>
 
-            <div className="showcase__heading">
-              <h2 className="showcase__title" id="showcase-title">
-                Explore Developers
-              </h2>
-              <span className="showcase__badge">Task 2</span>
-            </div>
+            <h2 className="showcase__title" id="showcase-title">
+              Explore Developers
+            </h2>
 
             <p className="showcase__text">
-              Every course here ends in something you can show. This one is a
-              live GitHub directory: type a name, a username or a technology and
-              browse real profiles — avatar, bio, location, repositories and
-              followers, pulled straight from the GitHub REST API.
+              Meet the people who take our courses and the mentors who teach
+              them. Search by name, skill or city and open a live profile —
+              avatar, bio, location, repositories and followers, kept in sync
+              with GitHub.
             </p>
 
             <ul className="showcase__points">
               <li>
-                <Tick size={15} /> Live GitHub data — no sample records
+                <Tick size={15} /> Mentors, graduates and alumni in one place
               </li>
               <li>
-                <Tick size={15} /> Debounced search, skeletons, rate-limit handling
+                <Tick size={15} /> Profiles synced with GitHub — nothing made up
               </li>
               <li>
-                <Tick size={15} /> React, Vite and plain CSS
+                <Tick size={15} /> Search by name, technology or city
               </li>
             </ul>
 
@@ -49,18 +43,16 @@ export default function ProjectShowcase() {
                 href={TASK_TWO_URL}
                 target="_blank"
                 rel="noreferrer"
-                title={`Open ${TASK_TWO_LABEL}`}
+                title="Explore developers on SkillBridge"
               >
-                Open the project
+                Explore developers
                 <Arrow size={16} />
               </a>
-              <p className="showcase__note">
-                Opens in a new tab · its own dev server on port 5174
-              </p>
+              <p className="showcase__note">Opens in a new tab</p>
             </div>
           </div>
 
-          {/* Decorative preview of the Task 2 interface — not real data. */}
+          {/* Decorative preview of the directory — not real data. */}
           <div className="showcase__preview" aria-hidden="true">
             <div className="mini">
               <div className="mini__bar">
@@ -105,7 +97,7 @@ export default function ProjectShowcase() {
 
               <p className="mini__foot">
                 <span className="mini__dot" />
-                Live results from api.github.com
+                Live profiles from GitHub
               </p>
             </div>
           </div>
