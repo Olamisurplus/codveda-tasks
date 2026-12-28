@@ -1,6 +1,5 @@
 /* ==========================================================================
-   TaskFlow — Simple Counter (Task 3)
-   Codveda Frontend Internship · Basic Level · Task 3
+   Simple Counter
 
    A deliberately small script: one piece of state, three buttons, one render
    function. Vanilla JavaScript only.
