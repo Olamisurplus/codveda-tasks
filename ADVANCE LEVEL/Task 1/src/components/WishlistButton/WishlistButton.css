@@ -1,0 +1,70 @@
+.sg-wishlist {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0;
+  font-family: var(--sg-font);
+  font-size: var(--sg-text-sm);
+  font-weight: var(--sg-weight-semibold);
+  color: var(--sg-muted-strong);
+  background: var(--sg-white);
+  border: 1px solid var(--sg-border-control);
+  border-radius: var(--sg-radius-pill);
+  cursor: pointer;
+  transition: color var(--sg-duration) var(--sg-ease),
+    border-color var(--sg-duration) var(--sg-ease),
+    background-color var(--sg-duration) var(--sg-ease),
+    transform var(--sg-duration-fast) var(--sg-ease);
+}
+
+.sg-wishlist:hover {
+  color: var(--sg-danger-text);
+  background: var(--sg-danger-soft);
+  border-color: var(--sg-danger-soft-border);
+}
+
+.sg-wishlist:active {
+  transform: scale(0.97);
+}
+
+.sg-wishlist:focus-visible {
+  outline: none;
+  box-shadow: var(--sg-shadow-focus);
+}
+
+.sg-wishlist.is-active {
+  color: var(--sg-danger-text);
+  background: var(--sg-danger-soft);
+  border-color: var(--sg-danger-soft-border);
+}
+
+.sg-wishlist.is-active svg {
+  fill: currentColor;
+}
+
+.sg-wishlist--labelled {
+  padding: 0 var(--sg-space-4);
+}
+
+.sg-wishlist--sm {
+  min-width: 2rem;
+  min-height: 2rem;
+  font-size: var(--sg-text-xs);
+}
+
+.sg-wishlist--lg {
+  min-width: 3rem;
+  min-height: 3rem;
+}
+
+.sg-wishlist--ghost {
+  background: transparent;
+  border-color: transparent;
+}
+
+.sg-wishlist--ghost:hover {
+  background: var(--sg-danger-soft);
+}

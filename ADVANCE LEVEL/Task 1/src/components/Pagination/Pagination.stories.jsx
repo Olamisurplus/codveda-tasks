@@ -3,7 +3,7 @@ import { useState } from "react";
 import Pagination from "./Pagination.jsx";
 
 export default {
-  title: "Components/Pagination",
+  title: "Components/Navigation/Pagination",
   component: Pagination,
   tags: ["autodocs"],
   parameters: {
@@ -11,7 +11,7 @@ export default {
     docs: {
       description: {
         component:
-          "Page navigation inside a `<nav>` landmark. The current page is marked with `aria-current=\"page\"` (not colour alone), every control is a real button, and the Previous / Next buttons disable at the ends instead of disappearing.\n\nOn narrow viewports the Previous / Next words are hidden visually but stay available to screen readers.",
+          "Catalogue pagination inside a `<nav aria-label=\"Pagination\">`. The active page uses `aria-current=\"page\"` (not colour alone), every control is a real button, and Previous / Next are disabled at the ends instead of disappearing so the row never shifts.\n\nBelow 560px the Previous / Next words are hidden visually but stay in the accessible name.",
       },
     },
   },
@@ -19,35 +19,26 @@ export default {
   argTypes: {
     page: { control: { type: "number", min: 1 } },
     pageCount: { control: { type: "number", min: 1 } },
-    siblingCount: { control: { type: "number", min: 0, max: 3 }, description: "How many pages to show either side of the current one." },
+    siblingCount: { control: { type: "number", min: 0, max: 3 } },
     showFirstLast: { control: "boolean" },
     onChange: { action: "page changed" },
   },
 };
 
-export const Default = {
-  render: (args) => {
-    const [page, setPage] = useState(args.page);
-    return <Pagination {...args} page={page} onChange={setPage} />;
-  },
+const Controlled = (args) => {
+  const [page, setPage] = useState(args.page);
+  return <Pagination {...args} page={page} onChange={setPage} />;
 };
 
-export const WithFirstLast = {
-  args: { page: 6, pageCount: 24, showFirstLast: true },
-  render: (args) => {
-    const [page, setPage] = useState(args.page);
-    return <Pagination {...args} page={page} onChange={setPage} />;
-  },
-};
+export const Default = { render: Controlled };
 
-export const FewPages = {
-  args: { page: 2, pageCount: 4 },
-  render: (args) => {
-    const [page, setPage] = useState(args.page);
-    return <Pagination {...args} page={page} onChange={setPage} />;
-  },
-  parameters: { docs: { description: { story: "With five or fewer pages there is no ellipsis — every page is shown." } } },
-};
+export const WithFirstLast = { args: { page: 7, pageCount: 24, showFirstLast: true }, render: Controlled };
+
+export const FewPages = { args: { page: 2, pageCount: 4 }, render: Controlled };
+
+export const FirstPage = { args: { page: 1, pageCount: 12 }, render: Controlled };
+
+export const LastPage = { args: { page: 12, pageCount: 12 }, render: Controlled };
 
 export const SiblingCounts = {
   render: () => {
@@ -60,35 +51,4 @@ export const SiblingCounts = {
       </div>
     );
   },
-};
-
-export const FirstPage = {
-  args: { page: 1, pageCount: 12 },
-  render: (args) => {
-    const [page, setPage] = useState(args.page);
-    return <Pagination {...args} page={page} onChange={setPage} />;
-  },
-  parameters: { docs: { description: { story: "On page 1 the Previous control is disabled, not hidden — the layout does not shift." } } },
-};
-
-export const LastPage = {
-  args: { page: 12, pageCount: 12 },
-  render: (args) => {
-    const [page, setPage] = useState(args.page);
-    return <Pagination {...args} page={page} onChange={setPage} />;
-  },
-};
-
-export const Interactive = {
-  args: { page: 1, pageCount: 8 },
-  render: (args) => {
-    const [page, setPage] = useState(1);
-    return (
-      <div style={{ display: "grid", gap: 12, fontFamily: "Inter, sans-serif" }}>
-        <Pagination {...args} page={page} onChange={setPage} />
-        <p style={{ margin: 0, fontSize: 13, color: "var(--dn-muted-strong)" }}>Now showing page {page} of {args.pageCount}</p>
-      </div>
-    );
-  },
-  parameters: { docs: { description: { story: "Each control is keyboard reachable; the disabled ends are skipped by Tab." } } },
 };

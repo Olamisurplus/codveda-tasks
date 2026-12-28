@@ -1,82 +1,81 @@
-.dn-progress {
+.sg-progress {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
   width: 100%;
-  font-family: var(--dn-font);
+  font-family: var(--sg-font);
 }
 
-.dn-progress__head {
+.sg-progress__head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--dn-space-3);
+  gap: var(--sg-space-3);
 }
 
-.dn-progress__label {
-  font-size: var(--dn-text-sm);
-  font-weight: var(--dn-weight-semibold);
-  color: var(--dn-text);
+.sg-progress__label {
+  font-size: var(--sg-text-sm);
+  font-weight: var(--sg-weight-semibold);
+  color: var(--sg-text);
 }
 
-.dn-progress__value {
-  font-size: var(--dn-text-xs);
-  font-weight: var(--dn-weight-semibold);
-  color: var(--dn-muted-strong);
+.sg-progress__value {
+  font-size: var(--sg-text-xs);
+  font-weight: var(--sg-weight-semibold);
+  color: var(--sg-muted-strong);
   font-variant-numeric: tabular-nums;
 }
 
-.dn-progress__track {
+.sg-progress__track {
   position: relative;
   width: 100%;
   overflow: hidden;
-  background: var(--dn-track);
-  border-radius: var(--dn-radius-pill);
+  background: #e7ecf3;
+  border-radius: var(--sg-radius-pill);
 }
 
-.dn-progress--sm .dn-progress__track {
+.sg-progress--sm .sg-progress__track {
   height: 5px;
 }
 
-.dn-progress--md .dn-progress__track {
+.sg-progress--md .sg-progress__track {
   height: 9px;
 }
 
-.dn-progress--lg .dn-progress__track {
+.sg-progress--lg .sg-progress__track {
   height: 14px;
 }
 
-.dn-progress__bar {
+.sg-progress__bar {
   height: 100%;
   border-radius: inherit;
-  background: var(--dn-blue);
-  /* Keeps the fill edge visible even for the lighter warning hue. */
-  box-shadow: inset 0 0 0 1px rgba(16, 27, 53, 0.14);
-  transition: width var(--dn-duration-slow) var(--dn-ease);
+  background: var(--sg-secondary);
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.12);
+  transition: width var(--sg-duration-slow) var(--sg-ease);
 }
 
-.dn-progress__track--success .dn-progress__bar {
-  background: var(--dn-success);
+.sg-progress__track--primary .sg-progress__bar {
+  background: var(--sg-primary);
 }
 
-.dn-progress__track--warning .dn-progress__bar {
-  background: var(--dn-warning);
+.sg-progress__track--accent .sg-progress__bar {
+  background: var(--sg-accent);
 }
 
-.dn-progress__track--danger .dn-progress__bar {
-  background: var(--dn-danger);
+.sg-progress__track--success .sg-progress__bar {
+  background: var(--sg-success-strong);
 }
 
-.dn-progress__track--navy .dn-progress__bar {
-  background: var(--dn-navy);
+.sg-progress__track--danger .sg-progress__bar {
+  background: var(--sg-danger-strong);
 }
 
-.dn-progress__track--indeterminate .dn-progress__bar {
+.sg-progress__track--indeterminate .sg-progress__bar {
   width: 40%;
-  animation: dnProgress 1.3s var(--dn-ease) infinite;
+  animation: sgProgress 1.3s var(--sg-ease) infinite;
 }
 
-@keyframes dnProgress {
+@keyframes sgProgress {
   0% {
     transform: translateX(-100%);
   }
@@ -86,11 +85,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dn-progress__bar {
+  .sg-progress__bar {
     transition: none;
   }
 
-  .dn-progress__track--indeterminate .dn-progress__bar {
+  .sg-progress__track--indeterminate .sg-progress__bar {
     width: 100%;
     opacity: 0.6;
     animation: none;

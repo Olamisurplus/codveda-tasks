@@ -1,0 +1,32 @@
+.sg-checkout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  width: 100%;
+  font-family: var(--sg-font);
+}
+
+.sg-checkout .sg-btn__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sg-space-4);
+  width: 100%;
+}
+
+.sg-checkout__text {
+  font-weight: var(--sg-weight-semibold);
+}
+
+.sg-checkout__amount {
+  font-variant-numeric: tabular-nums;
+  padding-left: var(--sg-space-3);
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.sg-checkout__note {
+  margin: 0;
+  font-size: var(--sg-text-xs);
+  color: var(--sg-muted-strong);
+  text-align: center;
+}

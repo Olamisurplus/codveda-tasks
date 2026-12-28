@@ -1,7 +1,7 @@
 import Checkbox from "./Checkbox.jsx";
 
 export default {
-  title: "Components/Form/Checkbox",
+  title: "Components/Forms & feedback/Checkbox",
   component: Checkbox,
   tags: ["autodocs"],
   parameters: {
@@ -9,59 +9,56 @@ export default {
     docs: {
       description: {
         component:
-          "Checkbox wrapped around a real `<input type=\"checkbox\">`. The native input is visually hidden but still the focus target, so Space toggles it and the label is clickable.\n\n`indeterminate` mirrors the DOM property React cannot set through props — use it for \"some but not all\" parent rows, alongside `aria-checked=\"mixed\"` semantics provided natively.",
+          "Checkbox wrapped around a real `<input type=\"checkbox\">`. The native input is visually hidden but still the focus target, so Space toggles it and the label is clickable.\n\n`indeterminate` mirrors the DOM property React cannot set through props — use it for \"some but not all\" parent filters. Group related boxes in a `<fieldset>` with a `<legend>`.",
       },
     },
   },
-  args: { label: "Email me about product updates" },
+  args: { label: "Email me order updates", description: "Delivery windows, delays and receipts." },
   argTypes: {
     label: { control: "text" },
     description: { control: "text" },
-    indeterminate: { control: "boolean" },
-    disabled: { control: "boolean" },
     checked: { control: "boolean" },
     defaultChecked: { control: "boolean" },
+    indeterminate: { control: "boolean" },
+    disabled: { control: "boolean" },
+    onChange: { action: "changed" },
   },
 };
 
 export const Default = {};
 
+export const Checked = { args: { label: "In stock only", defaultChecked: true } };
+
 export const WithDescription = {
-  args: {
-    label: "Two-factor authentication",
-    description: "Require a one-time code in addition to your password.",
-    defaultChecked: true,
-  },
+  args: { label: "Save these details for next time", description: "Speeds up checkout on this device." },
 };
 
-export const Checked = { args: { label: "Sync settings across devices", defaultChecked: true } };
-
 export const Indeterminate = {
-  args: { label: "Select all components", indeterminate: true },
-  parameters: { docs: { description: { story: "Indeterminate is a visual state only — set it together with `checked={false}` and expose the meaning in nearby text." } } },
+  args: { label: "Brands (some selected)", indeterminate: true },
+  parameters: { docs: { description: { story: "Indeterminate is visual only — pair it with checked={false} and make the partial state clear in the surrounding copy." } } },
 };
 
 export const Disabled = {
   render: () => (
     <div style={{ display: "grid", gap: 12 }}>
-      <Checkbox label="Unchecked and disabled" disabled />
-      <Checkbox label="Checked and disabled" disabled defaultChecked />
+      <Checkbox label="Available" disabled />
+      <Checkbox label="Unavailable" disabled defaultChecked />
+      <Checkbox label="Gift wrap (+$8)" description="Not available for pre-orders." disabled />
     </div>
   ),
 };
 
-export const Group = {
+export const FilterGroup = {
   render: () => (
-    <fieldset style={{ border: 0, padding: 0, margin: 0, display: "grid", gap: 12, fontFamily: "Inter, sans-serif" }}>
-      <legend style={{ fontWeight: 600, marginBottom: 10, color: "var(--dn-navy)" }}>Notifications</legend>
-      <Checkbox label="Comments" defaultChecked />
-      <Checkbox label="Mentions" defaultChecked />
-      <Checkbox label="Weekly digest" />
+    <fieldset style={{ border: 0, padding: 0, margin: 0, display: "grid", gap: 12, fontFamily: "var(--sg-font)" }}>
+      <legend style={{ fontWeight: 600, marginBottom: 10, color: "var(--sg-text)" }}>Availability</legend>
+      <Checkbox label="In stock only" defaultChecked />
+      <Checkbox label="On sale" />
+      <Checkbox label="Include pre-orders" description="Ships in 2–3 weeks." />
+      <Checkbox label="Show discontinued" disabled />
     </fieldset>
   ),
-  parameters: { docs: { description: { story: "Wrap related checkboxes in a `<fieldset>` with a `<legend>` so the group has a shared accessible name." } } },
+  parameters: { docs: { description: { story: "A fieldset and legend give the group a shared accessible name." } } },
 };
 
-export const Interactive = {
-  args: { label: "Toggle me with Space" },
-};
+export const Interactive = { args: { label: "Toggle me with Space" } };

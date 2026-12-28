@@ -1,63 +1,62 @@
-.dn-tooltip {
+.sg-tooltip {
   position: relative;
   display: inline-flex;
 }
 
-.dn-tooltip__bubble {
+.sg-tooltip__bubble {
   position: absolute;
-  z-index: var(--dn-z-tooltip);
-  max-width: 15rem;
-  padding: 0.4rem 0.6rem;
-  font-family: var(--dn-font);
-  font-size: var(--dn-text-xs);
-  font-weight: var(--dn-weight-medium);
+  z-index: var(--sg-z-tooltip);
+  max-width: 16rem;
+  padding: 0.4rem 0.65rem;
+  font-family: var(--sg-font);
+  font-size: var(--sg-text-xs);
+  font-weight: var(--sg-weight-medium);
   line-height: 1.45;
-  color: var(--dn-text-on-brand);
+  color: var(--sg-white);
   text-align: center;
   white-space: normal;
-  background: var(--dn-navy);
-  border-radius: var(--dn-radius-xs);
-  box-shadow: var(--dn-shadow-md);
+  background: var(--sg-primary);
+  border-radius: var(--sg-radius-xs);
+  box-shadow: var(--sg-shadow-md);
   opacity: 0;
   pointer-events: none;
   transform: translateY(2px);
-  transition: opacity var(--dn-duration-fast) var(--dn-ease),
-    transform var(--dn-duration-fast) var(--dn-ease);
+  transition: opacity var(--sg-duration-fast) var(--sg-ease),
+    transform var(--sg-duration-fast) var(--sg-ease);
 }
 
-.dn-tooltip__bubble[data-open="true"] {
+.sg-tooltip__bubble[data-open="true"] {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* positioning */
-.dn-tooltip--top .dn-tooltip__bubble {
+.sg-tooltip--top .sg-tooltip__bubble {
   bottom: calc(100% + 8px);
   left: 50%;
   translate: -50% 0;
 }
 
-.dn-tooltip--bottom .dn-tooltip__bubble {
+.sg-tooltip--bottom .sg-tooltip__bubble {
   top: calc(100% + 8px);
   left: 50%;
   translate: -50% 0;
 }
 
-.dn-tooltip--left .dn-tooltip__bubble {
+.sg-tooltip--left .sg-tooltip__bubble {
   top: 50%;
   right: calc(100% + 8px);
   translate: 0 -50%;
 }
 
-.dn-tooltip--right .dn-tooltip__bubble {
+.sg-tooltip--right .sg-tooltip__bubble {
   top: 50%;
   left: calc(100% + 8px);
   translate: 0 -50%;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dn-tooltip__bubble {
-    transition: opacity var(--dn-duration-fast) linear;
+  .sg-tooltip__bubble {
+    transition: opacity var(--sg-duration-fast) linear;
     transform: none;
   }
 }

@@ -15,7 +15,7 @@ INTERMEDIATE LEVEL/
 ├── Task 2/           # SkillBridge — Explore Developers (GitHub REST API)
 └── Task 3/           # SkillBridge — Learning Dashboard (Bootstrap 5.3)
 ADVANCE LEVEL/
-└── Task 1/           # DevNest UI — React component library (Vite + Storybook)
+└── Task 1/           # surplus Gd UI — gadget storefront component library (Vite + Storybook)
 ```
 
 ## BASIC LEVEL
@@ -203,44 +203,61 @@ Full documentation: `INTERMEDIATE LEVEL/Task 3/README.md`.
 
 ## ADVANCE LEVEL
 
-### Task 1 — DevNest UI, a reusable React component library
+### Task 1 — surplus Gd UI, a reusable component library for a premium gadget store
 
-A themeable component library built with **React 18, Vite, plain CSS and Storybook**, plus a demo
-site that showcases every component in context.
+A component library for **surplus Gd**, a premium electronics retailer (phones,
+laptops, audio, smartwatches, gaming and accessories). Built with **React 18,
+Vite, plain CSS custom properties and Storybook 8**, with a showcase page that
+puts every component in a real storefront context.
 
-- **17 components**, all prop-driven rather than static markup: Button; TextInput, EmailInput,
-  PasswordInput, Textarea, Checkbox, Select; Navbar, Card, Pagination; Alert, Modal, Spinner,
-  ProgressBar, Badge; Avatar, Tooltip
-- **Design tokens** in one file (`src/styles/tokens.css`) — navy `#101B35`, blue `#3563E9`,
-  secondary blue `#6287F5`, background `#F7F8FC`, text `#1C2740`, muted `#75819A`, success
-  `#16A36A`, warning `#E9A23B`, danger `#DC4C4C`, Inter + JetBrains Mono, plus spacing, radii,
-  shadows and motion. 95 custom properties; no component hard-codes a colour, and a scoped
-  `data-dn-theme` block shows how to re-theme the library
-- **Storybook** on `:6006` — Introduction and Design tokens pages, then every component with
-  autodocs (description + prop table) and stories for default, variants, sizes, disabled,
-  error/loading and interactive states; 129 entries, ordered in a clean sidebar
-- **Accessibility**: semantic HTML first, ARIA only where native semantics fall short, keyboard
-  support throughout, modal focus trap with Escape and focus restore, labelled inputs,
-  `aria-current` / `aria-invalid` / `aria-live` states and visible focus rings. 53 measured contrast
-  pairs pass WCAG AA — the brand muted `#75819A` is reserved for large text, with `#5B6780` for
-  small copy, and filled danger/success buttons use darker `-strong` tints
-- **Demo site** on `:5176`: branding and intro, scroll-spy sidebar navigation, and sections for
-  buttons, forms, cards and badges, alerts and modals, avatars and tooltips, progress and paging,
-  and the token reference — responsive from phone to desktop
-- **npm-ready but not published**: `package.json` declares `main` / `module` / `exports` / `files` /
-  `sideEffects` / React peer deps, `src/index.js` exports every component, and `npm run build:lib`
-  produces `dist/devnest-ui.js`, `devnest-ui.umd.cjs` and `devnest-ui.css`. Nothing is uploaded to
+- **27 components**, all prop-driven and composable — Navigation: `Navbar`,
+  `SearchBar`, `Breadcrumbs`, `Pagination`; Product: `ProductCard`,
+  `ProductImageGallery`, `ProductPrice`, `DiscountBadge`, `ProductRating`,
+  `StockStatus`, `AddToCartButton`, `QuantitySelector`; Shopping: `CartItem`,
+  `CartSummary`, `WishlistButton`, `CheckoutButton`, `OrderStatusBadge`; Forms &
+  feedback: `InputField`, `SelectField`, `Checkbox`, `FormButton`, `Alert`,
+  `Toast` (+ `ToastProvider` / `useToast`), `Modal`, `Tooltip`, `LoadingSpinner`,
+  `ProgressBar`
+- **Exact brand palette** in one token file (`src/styles/tokens.css`): primary
+  `#172554`, secondary `#2563EB`, accent `#F59E0B`, background `#F8FAFC`, white
+  `#FFFFFF`, text `#0F172A`, muted `#64748B`, success `#16A34A`, danger
+  `#DC2626` — plus type scale (Manrope / Inter / JetBrains Mono), spacing, radii,
+  shadows, motion and z-index. 100+ custom properties, a scoped
+  `data-sg-theme="midnight"` example, and no component hard-codes a colour
+- **Showcase page** on `:5177` — brand intro, scroll-spy sidebar, and sections for
+  navigation, product cards, product detail, cart and checkout, forms, feedback
+  and the token reference; live cart and wishlist state, a validating address
+  form and five working modals, all with realistic gadget products and prices
+- **Storybook** on `:6007` — Introduction, a Design tokens reference, then every
+  component with autodocs (description + generated prop table) and **161 stories**
+  covering default appearance, variants, sizes, disabled states, edge cases and
+  interactive behaviour
+- **Accessibility**: semantic HTML first with ARIA only where HTML falls short;
+  modal focus trap + scroll lock + focus restore; `Escape` closes modal, tooltip
+  and mobile nav; gallery thumbnails respond to Arrow / Home / End;
+  `aria-current`, `aria-pressed`, `aria-invalid`, `aria-busy` and permanent
+  `aria-live` regions for toasts and cart feedback; descriptive image alt text
+  throughout; `prefers-reduced-motion` honoured. **61 measured contrast pairs
+  pass WCAG AA**, including `--sg-border-control #8494A8` (3.1:1) for form
+  boundaries per WCAG 1.4.11, and `-strong` success/danger tints for filled
+  buttons so white text never sits on a 3:1 brand hue
+- **npm-ready but not published**: package name `surplus-gd-ui`, `main` / `module`
+  / `exports` (JS, `styles.css`, `tokens.css`), `files`, `sideEffects`, React 18/19
+  peer deps and a `prepublishOnly` guard. `npm run build:lib` produces
+  `dist/surplus-gd-ui.js` (58 kB), `dist/surplus-gd-ui.umd.cjs` (38 kB),
+  `dist/surplus-gd-ui.css` (52 kB) and `dist/tokens.css`. Nothing is uploaded to
   any registry
-- Verified with a 154-assertion jsdom behaviour suite (props, labels, focus trap, Escape handling,
-  focus restore, ARIA values, validation) and a contrast/token audit; demo, library and Storybook
-  builds all succeed with no console errors. Not deployed
+- Verified with a **395-assertion jsdom suite** (every story renders; props,
+  labels, focus trap, Escape handling, focus restore, keyboard gallery, clamping,
+  live-region announcements) plus a **61-check CSS/contrast/class audit**; demo,
+  library and Storybook builds all succeed with no console errors. Not deployed
 
 ```bash
 cd "ADVANCE LEVEL/Task 1"
 npm install
-npm run dev            # http://localhost:5176
-npm run storybook      # http://localhost:6006
-npm run build:lib      # distributable in dist/
+npm run dev            # showcase      → http://localhost:5177
+npm run storybook      # documentation → http://localhost:6007
+npm run build:lib      # distributable → dist/
 ```
 
 Full documentation: `ADVANCE LEVEL/Task 1/README.md`.

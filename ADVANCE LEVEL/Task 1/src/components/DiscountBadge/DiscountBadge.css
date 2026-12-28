@@ -1,0 +1,49 @@
+.sg-discount {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.55rem;
+  font-family: var(--sg-font);
+  font-size: var(--sg-text-xs);
+  font-weight: var(--sg-weight-bold);
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  border: 1px solid transparent;
+  border-radius: var(--sg-radius-pill);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sg-discount--sm {
+  padding: 0.1rem 0.45rem;
+  font-size: var(--sg-text-2xs);
+}
+
+.sg-discount--lg {
+  padding: 0.3rem 0.7rem;
+  font-size: var(--sg-text-sm);
+}
+
+.sg-discount--accent {
+  color: var(--sg-primary);
+  background: var(--sg-accent);
+  border-color: var(--sg-accent);
+}
+
+.sg-discount--danger {
+  color: var(--sg-white);
+  background: var(--sg-danger-strong);
+  border-color: var(--sg-danger-strong);
+}
+
+.sg-discount--subtle {
+  color: var(--sg-accent-text);
+  background: var(--sg-accent-soft);
+  border-color: var(--sg-accent-soft-border);
+}
+
+.sg-discount--outline {
+  color: var(--sg-primary);
+  background: transparent;
+  border-color: var(--sg-primary-soft-border);
+}

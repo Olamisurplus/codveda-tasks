@@ -1,15 +1,5 @@
-import { useState } from "react";
-
-import Avatar from "../Avatar/Avatar.jsx";
-import Button from "../Button/Button.jsx";
 import Navbar from "./Navbar.jsx";
-
-const links = [
-  { label: "Overview", href: "#overview" },
-  { label: "Components", href: "#components" },
-  { label: "Tokens", href: "#tokens" },
-  { label: "Changelog", href: "#changelog" },
-];
+import SearchBar from "../SearchBar/SearchBar.jsx";
 
 const Brand = () => (
   <>
@@ -18,23 +8,28 @@ const Brand = () => (
       style={{
         display: "grid",
         placeItems: "center",
-        width: 26,
-        height: 26,
-        borderRadius: 8,
-        background: "var(--dn-blue)",
-        color: "var(--dn-text-on-brand)",
-        fontSize: 13,
-        fontWeight: 800,
+        width: 28,
+        height: 28,
+        borderRadius: 9,
+        background: "linear-gradient(140deg, var(--sg-primary), var(--sg-secondary))",
       }}
     >
-      D
+      <span style={{ width: 9, height: 9, borderRadius: "50%", background: "var(--sg-accent)" }} />
     </span>
-    DevNest
+    surplus <span style={{ color: "var(--sg-secondary)" }}>Gd</span>
   </>
 );
 
+const links = [
+  { label: "New in", href: "#new" },
+  { label: "Phones", href: "#phones" },
+  { label: "Laptops", href: "#laptops" },
+  { label: "Audio", href: "#audio" },
+  { label: "Offers", href: "#offers", badge: "-40%" },
+];
+
 export default {
-  title: "Components/Navbar",
+  title: "Components/Navigation/Navbar",
   component: Navbar,
   tags: ["autodocs"],
   parameters: {
@@ -42,16 +37,25 @@ export default {
     docs: {
       description: {
         component:
-          "Responsive top navigation. Links live in one `<ul>` for every breakpoint, and the mobile toggle is a real button with `aria-expanded` / `aria-controls`. `Escape` closes the panel while focus stays on the toggle.\n\nThe bar is a `<header>` containing a `<nav aria-label=\"Main\">`, so it shows up in the screen-reader landmark list. Mark the current page with `activeHref` — it becomes `aria-current=\"page\"`.",
+          "Storefront header for surplus Gd. It carries the promo strip, the brand, an optional inline `SearchBar` slot, category links and the cart / wishlist actions.\n\nLinks live in one `<ul>` for every breakpoint, and the mobile toggle is a real button with `aria-expanded` / `aria-controls`. `Escape` closes the panel, and choosing a link collapses it again. The current category is marked with `activeHref` → `aria-current=\"page\"`.",
       },
     },
   },
-  args: { brand: <Brand />, links, activeHref: "#components", sticky: false, variant: "light" },
+  args: {
+    brand: <Brand />,
+    links,
+    activeHref: "#phones",
+    announcement: "Free next-day delivery over $500 · 14-day returns",
+    sticky: false,
+    variant: "light",
+  },
   argTypes: {
     brand: { control: false },
     links: { control: "object" },
     activeHref: { control: "text" },
-    actions: { control: false },
+    actions: { control: false, description: "Cart / wishlist controls." },
+    search: { control: false, description: "SearchBar slot, shown inline on desktop." },
+    announcement: { control: "text", description: "Promo strip above the bar. Pass null to remove." },
     sticky: { control: "boolean" },
     variant: { control: "inline-radio", options: ["light", "dark"] },
   },
@@ -62,81 +66,80 @@ export const Default = {
     <Navbar
       {...args}
       brand={<Brand />}
-      actions={
-        <>
-          <Button variant="ghost" size="sm">Sign in</Button>
-          <Button size="sm">Get started</Button>
-        </>
-      }
+      actions={<span style={{ fontWeight: 600, fontSize: 14, color: "var(--sg-secondary-hover)" }}>Cart (2)</span>}
     />
   ),
+};
+
+export const WithSearch = {
+  render: (args) => (
+    <Navbar
+      {...args}
+      brand={<Brand />}
+      search={<SearchBar value="" onChange={() => {}} size="sm" placeholder="Search phones, laptops, audio…" />}
+      actions={<span style={{ fontWeight: 600, fontSize: 14, color: "var(--sg-secondary-hover)" }}>Cart (2)</span>}
+    />
+  ),
+  parameters: { docs: { description: { story: "The header search slot sits between the brand and the links; it becomes full width in the mobile panel." } } },
 };
 
 export const Dark = {
+  args: { variant: "dark", announcement: null },
   render: (args) => (
     <Navbar
       {...args}
-      variant="dark"
       brand={<Brand />}
-      actions={<Button size="sm" variant="secondary">Get started</Button>}
+      actions={<span style={{ fontWeight: 600, fontSize: 14, color: "var(--sg-accent)" }}>Sign in</span>}
     />
   ),
 };
 
-export const WithAvatarActions = {
+export const NoAnnouncement = {
+  args: { announcement: null, activeHref: "#audio" },
   render: (args) => (
     <Navbar
       {...args}
       brand={<Brand />}
-      actions={
-        <>
-          <Button variant="outline" size="sm">Docs</Button>
-          <Avatar name="Adeola Balogun" size="sm" status="online" />
-        </>
-      }
+      actions={<span style={{ fontWeight: 600, fontSize: 14, color: "var(--sg-secondary-hover)" }}>Cart (0)</span>}
     />
   ),
 };
 
 export const Sticky = {
-  args: { sticky: true },
+  args: { sticky: true, announcement: null },
   render: (args) => (
     <div>
-      <Navbar {...args} brand={<Brand />} actions={<Button size="sm">Get started</Button>} />
-      <div style={{ display: "grid", gap: 16, padding: 24, fontFamily: "Inter, sans-serif" }}>
-        {Array.from({ length: 12 }, (_, index) => (
-          <p key={index} style={{ margin: 0, color: "var(--dn-text-secondary)" }}>
-            Scroll the page — the bar stays pinned to the top. Paragraph {index + 1}.
+      <Navbar
+        {...args}
+        brand={<Brand />}
+        actions={<span style={{ fontWeight: 600, fontSize: 14, color: "var(--sg-secondary-hover)" }}>Cart (2)</span>}
+      />
+      <div style={{ padding: 24, display: "grid", gap: 14, fontFamily: "var(--sg-font)", color: "var(--sg-neutral-text)" }}>
+        {Array.from({ length: 10 }, (_, index) => (
+          <p key={index} style={{ margin: 0 }}>
+            Scroll — the header stays pinned. Paragraph {index + 1}.
           </p>
         ))}
       </div>
     </div>
   ),
-  parameters: { layout: "fullscreen", docs: { description: { story: "`sticky` pins the bar to the top of the viewport with a subtle blur behind it." } } },
+  parameters: { docs: { description: { story: "`sticky` pins the bar with a light blur so product imagery scrolls underneath it." } } },
 };
 
 export const Responsive = {
-  render: (args) => {
-    const [active, setActive] = useState("#components");
-    return (
-      <div>
-        <Navbar
-          {...args}
-          brand={<Brand />}
-          activeHref={active}
-          links={links.map((link) => ({ ...link, onClick: () => setActive(link.href) }))}
-          actions={
-            <>
-              <Button variant="ghost" size="sm">Sign in</Button>
-              <Button size="sm">Get started</Button>
-            </>
-          }
-        />
-        <div style={{ padding: 24, fontFamily: "Inter, sans-serif", color: "var(--dn-text-secondary)" }}>
-          <p>Narrow the preview below 760px, then use the menu button.</p>
-        </div>
-      </div>
-    );
+  render: (args) => (
+    <Navbar
+      {...args}
+      brand={<Brand />}
+      search={<SearchBar value="" onChange={() => {}} size="sm" />}
+      actions={<span style={{ fontWeight: 600, fontSize: 14, color: "var(--sg-secondary-hover)" }}>Cart (2)</span>}
+    />
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story: "Below 900px the links collapse into the menu panel. Tab to the toggle, press Space to open, Escape to close.",
+      },
+    },
   },
-  parameters: { docs: { description: { story: "The mobile panel opens with the toggle, closes on Escape, and collapses again after a link is chosen." } } },
 };

@@ -1,16 +1,16 @@
 /* Documentation surface only — not part of the published package. */
 body {
-  font-family: var(--dn-font);
-  color: var(--dn-text);
+  font-family: var(--sg-font);
+  color: var(--sg-text);
 }
 
 .sb-show-main {
-  background: var(--dn-bg);
+  background: var(--sg-bg);
 }
 
 .docs-story,
 .sbdocs-wrapper {
-  font-family: var(--dn-font);
+  font-family: var(--sg-font);
 }
 
 .docs-story {
@@ -20,11 +20,11 @@ body {
 .sbdocs h1,
 .sbdocs h2,
 .sbdocs h3 {
-  font-family: var(--dn-font);
+  font-family: var(--sg-font-display);
   letter-spacing: -0.02em;
-  color: var(--dn-navy);
+  color: var(--sg-primary);
 }
 
 .sbdocs code {
-  font-family: var(--dn-font-mono);
+  font-family: var(--sg-font-mono);
 }

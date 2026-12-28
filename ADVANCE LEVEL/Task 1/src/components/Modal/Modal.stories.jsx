@@ -1,123 +1,122 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 
-import Button from "../Button/Button.jsx";
-import TextInput from "../TextInput/TextInput.jsx";
 import Modal from "./Modal.jsx";
+import FormButton from "../FormButton/FormButton.jsx";
+import InputField from "../InputField/InputField.jsx";
+import ProductImageGallery from "../ProductImageGallery/ProductImageGallery.jsx";
+import { FEATURED } from "../../data/products.js";
 
 export default {
-  title: "Components/Modal",
+  title: "Components/Forms & feedback/Modal",
   component: Modal,
   tags: ["autodocs"],
   parameters: {
-    layout: "centered",
+    layout: "fullscreen",
     docs: {
       description: {
         component:
-          "Dialog with a full keyboard contract:\n\n- Focus moves into the panel on open and is trapped there (Tab / Shift+Tab cycle).\n- `Escape` and the close button dismiss it.\n- Focus returns to the element that opened it.\n- Background scroll is locked while it is open.\n- `aria-modal=\"true\"` plus `aria-labelledby` / `aria-describedby` give it a name and hide the rest of the page from assistive tech.\n\nIt renders through a portal, so no parent `overflow: hidden` can clip it.",
+          "Dialog built on a portal with a full focus trap: focus moves to `initialFocusRef` (or the first focusable child) on open, Tab / Shift+Tab cycle inside the panel, `Escape` closes, and focus returns to the element that opened it. Background scroll is locked and restored.\n\nThe panel is labelled by its `title` (`aria-labelledby`) and described by `description`, with `aria-modal=\"true\"`. Sizes: `sm` 400px · `md` 520px · `lg` 720px · `full` (mobile sheet).",
       },
     },
   },
-  args: { title: "Create a project", description: "Projects group components, docs and releases.", size: "md", showClose: true, closeOnBackdrop: true },
+  args: { open: true, title: "Quick view", description: "Nova X9 Pro · 512GB Titanium Blue", size: "md", closeOnBackdrop: true, showClose: true },
   argTypes: {
     open: { control: "boolean" },
     title: { control: "text" },
     description: { control: "text" },
-    size: { control: "inline-radio", options: ["sm", "md", "lg"] },
+    size: { control: "inline-radio", options: ["sm", "md", "lg", "full"] },
+    closeOnBackdrop: { control: "boolean" },
     showClose: { control: "boolean" },
-    closeOnBackdrop: { control: "boolean", description: "Backdrop click closes the dialog. Escape always works." },
-    onClose: { action: "closed" },
     footer: { control: false },
+    onClose: { action: "closed" },
   },
 };
 
-function Demo(props) {
-  const [open, setOpen] = useState(false);
-  const openerRef = useRef(null);
+const mockOnClose = () => {};
 
+export const Default = {
+  args: { onClose: mockOnClose },
+  render: (args) => (
+    <div>
+      <p style={{ fontFamily: "var(--sg-font)", fontSize: 14, color: "var(--sg-muted-strong)", maxWidth: 460 }}>
+        The dialog is already open below. Press Tab to cycle inside it, then Escape to close.
+      </p>
+      <Modal {...args} onClose={mockOnClose}>
+        <ProductImageGallery images={FEATURED.images} activeIndex={0} onChange={() => {}} onZoom={() => {}} />
+      </Modal>
+    </div>
+  ),
+};
+
+const QuickViewDemo = () => {
+  const [open, setOpen] = useState(false);
   return (
-    <>
-      <Button ref={openerRef} onClick={() => setOpen(true)}>
-        Open dialog
-      </Button>
+    <div style={{ fontFamily: "var(--sg-font)" }}>
+      <FormButton type="button" onClick={() => setOpen(true)}>Quick view</FormButton>
       <Modal
-        {...props}
         open={open}
-        onClose={() => {
-          setOpen(false);
-          props.onClose?.();
-        }}
+        onClose={() => setOpen(false)}
+        title="Quick view"
+        description="Nova X9 Pro · 512GB Titanium Blue"
         footer={
           <>
-            <Button variant="ghost" onClick={() => setOpen(false)}>
-              Cancel
-            </Button>
-            <Button onClick={() => setOpen(false)}>Create project</Button>
+            <FormButton type="button" variant="ghost" onClick={() => setOpen(false)}>Close</FormButton>
+            <FormButton type="button" onClick={() => setOpen(false)}>Add to cart</FormButton>
           </>
         }
       >
-        <div style={{ display: "grid", gap: 16 }}>
-          <TextInput label="Project name" placeholder="DevNest UI" required />
-          <TextInput label="Repository" placeholder="acme/devnest-ui" hint="Paste the Git URL or owner/name." />
-        </div>
+        <p style={{ margin: "0 0 16px", fontFamily: "var(--sg-font)" }}>
+          Focus moves into the dialog on open and returns to this button when it closes.
+        </p>
+        <InputField label="Quantity" type="number" defaultValue="1" hint="Maximum 3 per order." />
       </Modal>
-    </>
+    </div>
   );
-}
-
-export const Default = {
-  render: (args) => <Demo {...args} />,
 };
 
-export const Small = {
-  render: (args) => <Demo {...args} size="sm" title="Delete component?" description="This cannot be undone." />,
+export const Interactive = {
+  render: () => <QuickViewDemo />,
+  parameters: { docs: { description: { story: "Open it, tab to the last control, then press Tab once more — focus wraps to the first control inside the dialog." } } },
+};
+
+export const Confirmation = {
+  render: () => (
+    <Modal
+      open
+      onClose={mockOnClose}
+      size="sm"
+      title="Remove from cart?"
+      description="Nova X9 Pro will be removed from your basket."
+      footer={
+        <>
+          <FormButton type="button" variant="ghost">Cancel</FormButton>
+          <FormButton type="button" variant="danger">Remove item</FormButton>
+        </>
+      }
+    >
+      <p style={{ margin: 0, fontFamily: "var(--sg-font)" }}>This cannot be undone, but you can add it back at any time.</p>
+    </Modal>
+  ),
 };
 
 export const Large = {
-  render: (args) => <Demo {...args} size="lg" title="Publish release" description="Publishing is permanent — the version number cannot be reused." />,
-};
-
-export const LongContent = {
+  args: { size: "lg", onClose: mockOnClose, title: "Delivery & returns", description: "Everything you need to know before you order." },
   render: (args) => (
-    <Demo {...args} title="Terms of use" size="md">
-      <div style={{ display: "grid", gap: 12 }}>
-        {Array.from({ length: 8 }, (_, index) => (
-          <p key={index} style={{ margin: 0 }}>
-            {index + 1}. DevNest UI is provided as-is for evaluation and internal products. You are responsible
-            for accessibility testing in your own application context.
-          </p>
-        ))}
-      </div>
-    </Demo>
+    <Modal {...args}>
+      <ul style={{ margin: 0, paddingLeft: 20, fontFamily: "var(--sg-font)", display: "grid", gap: 8 }}>
+        <li>Free next-day delivery on orders over $500.</li>
+        <li>14-day returns, no restocking fee.</li>
+        <li>Two-year surplus Gd warranty on all devices.</li>
+      </ul>
+    </Modal>
   ),
-  parameters: { docs: { description: { story: "The body scrolls while the header and footer stay put, so the actions never leave the screen." } } },
 };
 
-export const NoCloseButton = {
-  render: (args) => <Demo {...args} title="Confirm your email" showClose={false} description="You must act before continuing." />,
-  parameters: { docs: { description: { story: "`showClose={false}` suits blocking confirmations; Escape still closes it unless the product genuinely needs to block." } } },
-};
-
-export const Sizes = {
-  render: () => {
-    const [open, setOpen] = useState(null);
-    return (
-      <>
-        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-          <Button variant="outline" onClick={() => setOpen("sm")}>Small</Button>
-          <Button variant="outline" onClick={() => setOpen("md")}>Medium</Button>
-          <Button variant="outline" onClick={() => setOpen("lg")}>Large</Button>
-        </div>
-        <Modal
-          open={open !== null}
-          onClose={() => setOpen(null)}
-          size={open || "md"}
-          title={`${open} dialog`}
-          description="Resize the viewport — below 560px the dialog becomes a bottom sheet."
-        >
-          <p style={{ margin: 0 }}>Tab through the close button and the footer actions to see the focus loop.</p>
-        </Modal>
-      </>
-    );
-  },
-  parameters: { docs: { description: { story: "Three widths. On narrow screens every size becomes a full-width bottom sheet." } } },
+export const WithoutCloseButton = {
+  args: { size: "sm", showClose: false, closeOnBackdrop: false, onClose: mockOnClose, title: "Confirm your email", description: "Required before checkout." },
+  render: (args) => (
+    <Modal {...args} footer={<FormButton type="button">Send the link again</FormButton>}>
+      <p style={{ margin: 0, fontFamily: "var(--sg-font)" }}>We cannot close this until you confirm — a deliberate use of a modal without an escape hatch.</p>
+    </Modal>
+  ),
 };

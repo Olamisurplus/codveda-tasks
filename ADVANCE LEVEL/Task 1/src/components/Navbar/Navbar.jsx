@@ -6,26 +6,28 @@ import "../../styles/tokens.css";
 import "./Navbar.css";
 
 /**
- * Top navigation bar.
+ * Storefront header. Links live in one <ul> for every breakpoint, and the mobile
+ * toggle is a real button with aria-expanded / aria-controls. Escape closes the
+ * panel and collapses it again after a link is chosen.
  *
- * The mobile menu is the same <ul> the desktop layout uses, so links exist in
- * one place in the DOM. The toggle is a real button with aria-expanded and
- * aria-controls; Escape closes the panel and returns focus to the toggle.
+ * Pass `announcement` for the promo strip and `search` for a SearchBar slot.
  */
 export default function Navbar({
   brand,
   brandHref = "/",
   links = [],
   actions = null,
+  search = null,
+  announcement = null,
   activeHref,
-  sticky = false,
+  sticky = true,
   variant = "light",
   label = "Main",
   className,
   ...rest
 }) {
   const [open, setOpen] = useState(false);
-  const menuId = `dn-navbar-menu-${useId().replace(/[:]/g, "")}`;
+  const menuId = `sg-navbar-menu-${useId().replace(/:/g, "")}`;
 
   useEffect(() => {
     if (!open) return undefined;
@@ -39,48 +41,48 @@ export default function Navbar({
   return (
     <header
       className={cx(
-        "dn-navbar",
-        `dn-navbar--${variant}`,
-        sticky && "dn-navbar--sticky",
-        open && "dn-navbar--open",
+        "sg-navbar",
+        `sg-navbar--${variant}`,
+        sticky && "sg-navbar--sticky",
+        open && "sg-navbar--open",
         className
       )}
       {...rest}
     >
-      <div className="dn-navbar__inner">
-        <a className="dn-navbar__brand" href={brandHref}>
+      {announcement ? <div className="sg-navbar__announcement">{announcement}</div> : null}
+
+      <div className="sg-navbar__inner">
+        <a className="sg-navbar__brand" href={brandHref}>
           {brand}
         </a>
 
         <button
           type="button"
-          className="dn-navbar__toggle"
+          className="sg-navbar__toggle"
           aria-expanded={open}
           aria-controls={menuId}
           onClick={() => setOpen((value) => !value)}
         >
           {open ? <Close size={18} /> : <Menu size={18} />}
-          <span className="dn-srOnly">{open ? "Close menu" : "Open menu"}</span>
+          <span className="sg-srOnly">{open ? "Close menu" : "Open menu"}</span>
         </button>
 
         <nav
-          className="dn-navbar__nav"
+          className="sg-navbar__nav"
           id={menuId}
           aria-label={label}
           data-open={open ? "true" : "false"}
         >
+          {search ? <div className="sg-navbar__search">{search}</div> : null}
+
           {links.length ? (
-            <ul className="dn-navbar__links">
+            <ul className="sg-navbar__links">
               {links.map((link) => {
-                const isActive =
-                  link.active !== undefined ? link.active : link.href === activeHref;
+                const isActive = link.active !== undefined ? link.active : link.href === activeHref;
                 return (
-                  <li key={link.href + link.label}>
+                  <li key={`${link.href}-${link.label}`}>
                     <a
-                      className={cx(
-                        "dn-navbar__link",
-                        isActive && "dn-navbar__link--active"
-                      )}
+                      className={cx("sg-navbar__link", isActive && "sg-navbar__link--active")}
                       href={link.href}
                       aria-current={isActive ? "page" : undefined}
                       onClick={(event) => {
@@ -89,6 +91,7 @@ export default function Navbar({
                       }}
                     >
                       {link.label}
+                      {link.badge ? <span className="sg-navbar__pill">{link.badge}</span> : null}
                     </a>
                   </li>
                 );
@@ -97,7 +100,7 @@ export default function Navbar({
           ) : null}
 
           {actions ? (
-            <div className="dn-navbar__actions" onClick={() => setOpen(false)}>
+            <div className="sg-navbar__actions" onClick={() => setOpen(false)}>
               {actions}
             </div>
           ) : null}
