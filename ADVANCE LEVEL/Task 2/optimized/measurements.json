@@ -1,0 +1,303 @@
+{
+  "project": "/home/user/codveda-tasks/ADVANCE LEVEL/Task 2/app",
+  "generatedAt": "2026-12-29T09:23:41.753Z",
+  "source": {
+    "files": 164,
+    "sourceBytes": 354187,
+    "sourceLines": 11918,
+    "byExtension": {
+      "(none)": {
+        "files": 2,
+        "bytes": 1102,
+        "lines": 0
+      },
+      ".js": {
+        "files": 36,
+        "bytes": 16885,
+        "lines": 490
+      },
+      ".css": {
+        "files": 35,
+        "bytes": 95325,
+        "lines": 4481
+      },
+      ".lock": {
+        "files": 1,
+        "bytes": 544,
+        "lines": 0
+      },
+      ".md": {
+        "files": 1,
+        "bytes": 13622,
+        "lines": 0
+      },
+      ".html": {
+        "files": 1,
+        "bytes": 1315,
+        "lines": 0
+      },
+      ".json": {
+        "files": 3,
+        "bytes": 154028,
+        "lines": 0
+      },
+      ".svg": {
+        "files": 10,
+        "bytes": 11398,
+        "lines": 0
+      },
+      ".mjs": {
+        "files": 1,
+        "bytes": 595,
+        "lines": 14
+      },
+      ".py": {
+        "files": 1,
+        "bytes": 5335,
+        "lines": 0
+      },
+      ".jsx": {
+        "files": 72,
+        "bytes": 234746,
+        "lines": 6782
+      },
+      ".mdx": {
+        "files": 1,
+        "bytes": 6636,
+        "lines": 151
+      }
+    },
+    "byFolder": {
+      "(root)": {
+        "files": 8,
+        "bytes": 171792
+      },
+      ".storybook": {
+        "files": 4,
+        "bytes": 2068
+      },
+      "public": {
+        "files": 2,
+        "bytes": 2460
+      },
+      "scripts": {
+        "files": 2,
+        "bytes": 5930
+      },
+      "src": {
+        "files": 148,
+        "bytes": 359281
+      }
+    }
+  },
+  "package": {
+    "name": "surplus-gd-ui",
+    "version": "0.1.0",
+    "dependencies": {},
+    "peerDependencies": {
+      "react": "^18.0.0 || ^19.0.0",
+      "react-dom": "^18.0.0 || ^19.0.0"
+    },
+    "devDependencies": {
+      "@storybook/addon-essentials": "8.6.20",
+      "@storybook/react-vite": "8.6.20",
+      "@vitejs/plugin-react": "^4.3.4",
+      "react": "^18.3.1",
+      "react-dom": "^18.3.1",
+      "storybook": "8.6.20",
+      "vite": "^6.0.5"
+    },
+    "scripts": {
+      "dev": "vite",
+      "build": "vite build",
+      "build:lib": "vite build --config vite.lib.config.js && node scripts/copy-tokens.mjs",
+      "preview": "vite preview",
+      "storybook": "storybook dev -p 6007 --host 0.0.0.0 --no-open",
+      "build-storybook": "storybook build",
+      "prepublishOnly": "npm run build:lib"
+    }
+  },
+  "builds": {
+    "demo": {
+      "Alert-BHNQjIhX.css": {
+        "bytes": 1529,
+        "gzip": 540
+      },
+      "Alert-Dw6ff2V7.js": {
+        "bytes": 935,
+        "gzip": 495
+      },
+      "CartSection-C3yrQqkz.css": {
+        "bytes": 2220,
+        "gzip": 582
+      },
+      "CartSection-C4ATohQ-.js": {
+        "bytes": 4443,
+        "gzip": 1736
+      },
+      "FeedbackSection-DHNXIbHZ.js": {
+        "bytes": 5004,
+        "gzip": 1736
+      },
+      "FormsSection-59g1MiWk.css": {
+        "bytes": 1963,
+        "gzip": 655
+      },
+      "FormsSection-BVi6RLSS.js": {
+        "bytes": 8599,
+        "gzip": 2904
+      },
+      "Modals-7IJkql9t.css": {
+        "bytes": 2642,
+        "gzip": 900
+      },
+      "Modals-C8cmBCE-.js": {
+        "bytes": 6194,
+        "gzip": 2440
+      },
+      "OrderStatusBadge-6QyN24XR.js": {
+        "bytes": 3283,
+        "gzip": 1349
+      },
+      "OrderStatusBadge-DMeD3X6C.css": {
+        "bytes": 4371,
+        "gzip": 1165
+      },
+      "ProductDetailSection-B-JMjTkA.js": {
+        "bytes": 6118,
+        "gzip": 2360
+      },
+      "ProductDetailSection-C__K8RSW.css": {
+        "bytes": 2954,
+        "gzip": 928
+      },
+      "ProgressBar-Doe_XKfG.js": {
+        "bytes": 1083,
+        "gzip": 556
+      },
+      "ProgressBar-q_3s_WoJ.css": {
+        "bytes": 1571,
+        "gzip": 580
+      },
+      "QuantitySelector-B3M5-q1x.css": {
+        "bytes": 2028,
+        "gzip": 684
+      },
+      "QuantitySelector-DxdxCkBA.js": {
+        "bytes": 1249,
+        "gzip": 588
+      },
+      "TokensSection-NR6qZNoK.js": {
+        "bytes": 3705,
+        "gzip": 1531
+      },
+      "index-DSe8hzT8.js": {
+        "bytes": 188696,
+        "gzip": 60301
+      }
+    },
+    "demoIndex": {
+      "bytes": 57625,
+      "gzip": 9977
+    },
+    "library": null
+  },
+  "images": {
+    "count": 9,
+    "totalBytes": 9904,
+    "files": [
+      {
+        "file": "src/assets/products/phone-front.svg",
+        "bytes": 1494,
+        "gzip": 510,
+        "format": "svg",
+        "intrinsic": "viewBox 0 0 400 400",
+        "referencedBy": 1
+      },
+      {
+        "file": "src/assets/products/phone-back.svg",
+        "bytes": 1189,
+        "gzip": 491,
+        "format": "svg",
+        "intrinsic": "viewBox 0 0 400 400",
+        "referencedBy": 1
+      },
+      {
+        "file": "src/assets/products/powerbank.svg",
+        "bytes": 1141,
+        "gzip": 544,
+        "format": "svg",
+        "intrinsic": "viewBox 0 0 400 400",
+        "referencedBy": 1
+      },
+      {
+        "file": "src/assets/products/watch.svg",
+        "bytes": 1137,
+        "gzip": 513,
+        "format": "svg",
+        "intrinsic": "viewBox 0 0 400 400",
+        "referencedBy": 1
+      },
+      {
+        "file": "src/assets/products/laptop.svg",
+        "bytes": 1108,
+        "gzip": 467,
+        "format": "svg",
+        "intrinsic": "viewBox 0 0 400 400",
+        "referencedBy": 1
+      },
+      {
+        "file": "src/assets/products/controller.svg",
+        "bytes": 1005,
+        "gzip": 517,
+        "format": "svg",
+        "intrinsic": "viewBox 0 0 400 400",
+        "referencedBy": 1
+      },
+      {
+        "file": "src/assets/products/headphones.svg",
+        "bytes": 997,
+        "gzip": 440,
+        "format": "svg",
+        "intrinsic": "viewBox 0 0 400 400",
+        "referencedBy": 1
+      },
+      {
+        "file": "src/assets/products/phone-angle.svg",
+        "bytes": 919,
+        "gzip": 432,
+        "format": "svg",
+        "intrinsic": "viewBox 0 0 400 400",
+        "referencedBy": 1
+      },
+      {
+        "file": "src/assets/products/earbuds.svg",
+        "bytes": 914,
+        "gzip": 466,
+        "format": "svg",
+        "intrinsic": "viewBox 0 0 400 400",
+        "referencedBy": 1
+      }
+    ]
+  },
+  "delivery": {
+    "imgTagsInSource": 7,
+    "withLoadingLazy": 2,
+    "withLoadingEager": 1,
+    "withWidthHeight": 6,
+    "withDecodingAsync": 4,
+    "withFetchPriority": 5,
+    "withSrcSet": 0,
+    "dynamicImports": 6,
+    "reactLazy": 6,
+    "useMemoOrCallback": 17,
+    "reactMemo": 9,
+    "intersectionObservers": 3
+  },
+  "deployment": {
+    "configsFound": [
+      "public/_headers",
+      "vercel.json"
+    ]
+  }
+}

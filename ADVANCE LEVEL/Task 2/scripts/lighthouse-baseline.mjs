@@ -13,6 +13,11 @@
  *   node scripts/lighthouse-baseline.mjs http://127.0.0.1:4180/ --label production
  *   node scripts/lighthouse-baseline.mjs http://127.0.0.1:5177/ --label dev-server
  *   node scripts/lighthouse-baseline.mjs http://127.0.0.1:4180/ --only mobile
+ *   node scripts/lighthouse-baseline.mjs http://127.0.0.1:4182/ --label optimized-1 --only mobile --out optimized
+ *
+ * `--out <dir>` writes the digest somewhere other than `baseline/`, which is how
+ * the optimization pass keeps its before/after evidence side by side without
+ * ever overwriting the original baseline.
  *
  * Environment:
  *   CHROME_PATH        Chrome/Chromium binary (skips Lighthouse auto-discovery)
@@ -28,7 +33,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const OUT_DIR = resolve(HERE, "..", "baseline");
+const OUT_DIR = resolve(HERE, "..", process.env.LH_OUT || "baseline");
 const RAW_DIR = join(OUT_DIR, "lighthouse");
 const SUMMARY = join(OUT_DIR, "lighthouse-summary.json");
 
@@ -58,18 +63,20 @@ const OPPORTUNITY_IDS = [
 ];
 
 function parseArgs(argv) {
-  const args = { url: null, label: "production", only: null };
+  const args = { url: null, label: "production", only: null, out: null };
   for (let i = 2; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "--label") args.label = argv[++i];
     else if (arg === "--only") args.only = argv[++i];
+    else if (arg === "--out") args.out = argv[++i];
     else if (!args.url) args.url = arg;
   }
   return args;
 }
 
 function runLighthouse(url, preset, label) {
-  const outPath = join(RAW_DIR, label + "-" + preset + ".json");
+  const outPath = join(process.env.LH_OUT ? join(resolve(HERE, "..", process.env.LH_OUT), "lighthouse") : RAW_DIR, label + "-" + preset + ".json");
+  mkdirSync(dirname(outPath), { recursive: true });
   const chromeFlags = process.env.LIGHTHOUSE_FLAGS || "--headless --no-sandbox --disable-dev-shm-usage";
   const cli = [
     "--yes",
@@ -142,14 +149,20 @@ function digest(path, preset, url) {
 
 const args = parseArgs(process.argv);
 if (!args.url) {
-  console.error("Usage: node scripts/lighthouse-baseline.mjs <url> [--label production] [--only mobile|desktop]");
+  console.error(
+    "Usage: node scripts/lighthouse-baseline.mjs <url> [--label production] [--only mobile|desktop] [--out baseline|optimized]"
+  );
   process.exit(1);
 }
+if (args.out) process.env.LH_OUT = args.out;
 
-mkdirSync(RAW_DIR, { recursive: true });
+const OUT_DIR_FINAL = resolve(HERE, "..", process.env.LH_OUT || "baseline");
+const RAW_DIR_FINAL = join(OUT_DIR_FINAL, "lighthouse");
+const SUMMARY_FINAL = join(OUT_DIR_FINAL, "lighthouse-summary.json");
+mkdirSync(RAW_DIR_FINAL, { recursive: true });
 const presets = args.only ? [args.only] : ["mobile", "desktop"];
 
-const summary = existsSync(SUMMARY) ? JSON.parse(readFileSync(SUMMARY, "utf8")) : { runs: [] };
+const summary = existsSync(SUMMARY_FINAL) ? JSON.parse(readFileSync(SUMMARY_FINAL, "utf8")) : { runs: [] };
 summary.runs = summary.runs.filter((run) => !(run.label === args.label && presets.includes(run.preset)));
 
 for (const preset of presets) {
@@ -164,6 +177,7 @@ for (const preset of presets) {
 }
 
 summary.generatedAt = new Date().toISOString();
-summary.note = "Raw Lighthouse reports live in baseline/lighthouse/ (git-ignored). This digest is the committed evidence.";
-writeFileSync(SUMMARY, JSON.stringify(summary, null, 2) + "\n");
-console.log("\nWrote " + SUMMARY);
+summary.note =
+  "Raw Lighthouse reports live in <out>/lighthouse/ (git-ignored). This digest is the committed evidence.";
+writeFileSync(SUMMARY_FINAL, JSON.stringify(summary, null, 2) + "\n");
+console.log("\nWrote " + SUMMARY_FINAL);

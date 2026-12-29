@@ -1,0 +1,113 @@
+.sg-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sg-space-3);
+  width: min(23rem, calc(100vw - 2rem));
+  padding: var(--sg-space-3) var(--sg-space-4);
+  font-family: var(--sg-font);
+  font-size: var(--sg-text-md);
+  color: var(--sg-text);
+  background: var(--sg-surface);
+  border: 1px solid var(--sg-line);
+  border-left: 4px solid var(--sg-secondary);
+  border-radius: var(--sg-radius-md);
+  box-shadow: var(--sg-shadow-lg);
+  animation: sgToastIn var(--sg-duration-slow) var(--sg-ease);
+}
+
+.sg-toast__icon {
+  flex: none;
+  display: inline-flex;
+  margin-top: 1px;
+}
+
+.sg-toast__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sg-toast__title {
+  margin: 0;
+  font-size: var(--sg-text-md);
+  font-weight: var(--sg-weight-semibold);
+}
+
+.sg-toast__content {
+  margin: 0.1rem 0 0;
+  font-size: var(--sg-text-sm);
+  line-height: var(--sg-leading-snug);
+  color: var(--sg-neutral-text);
+}
+
+.sg-toast__action {
+  margin-top: var(--sg-space-2);
+}
+
+.sg-toast__close {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin: -0.15rem -0.3rem 0 0;
+  color: var(--sg-muted-strong);
+  background: transparent;
+  border: 0;
+  border-radius: var(--sg-radius-xs);
+  cursor: pointer;
+}
+
+.sg-toast__close:hover {
+  color: var(--sg-text);
+  background: var(--sg-neutral-soft);
+}
+
+.sg-toast__close:focus-visible {
+  outline: none;
+  box-shadow: var(--sg-shadow-focus);
+}
+
+.sg-toast--success {
+  border-left-color: var(--sg-success-strong);
+}
+
+.sg-toast--success .sg-toast__icon {
+  color: var(--sg-success-text);
+}
+
+.sg-toast--error {
+  border-left-color: var(--sg-danger-strong);
+}
+
+.sg-toast--error .sg-toast__icon {
+  color: var(--sg-danger-text);
+}
+
+.sg-toast--warning {
+  border-left-color: var(--sg-accent);
+}
+
+.sg-toast--warning .sg-toast__icon {
+  color: var(--sg-accent-text);
+}
+
+.sg-toast--info {
+  border-left-color: var(--sg-secondary);
+}
+
+.sg-toast--info .sg-toast__icon {
+  color: var(--sg-info-text);
+}
+
+@keyframes sgToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-toast {
+    animation: none;
+  }
+}

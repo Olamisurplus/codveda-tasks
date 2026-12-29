@@ -1,0 +1,67 @@
+.sg-spinner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sg-space-2);
+  vertical-align: middle;
+}
+
+.sg-spinner__ring {
+  display: block;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: sgSpin 0.72s linear infinite;
+}
+
+.sg-spinner--primary {
+  color: var(--sg-secondary);
+}
+
+.sg-spinner--accent {
+  color: var(--sg-accent-text);
+}
+
+.sg-spinner--muted {
+  color: var(--sg-muted-strong);
+}
+
+.sg-spinner--inverse,
+.sg-spinner--inherit {
+  color: currentColor;
+}
+
+.sg-spinner--inline {
+  gap: 0;
+}
+
+/* full-panel blocking state */
+.sg-spinnerOverlay {
+  display: grid;
+  place-items: center;
+  padding: var(--sg-space-7);
+  background: rgba(248, 250, 252, 0.82);
+  border-radius: var(--sg-radius-lg);
+}
+
+.sg-spinnerOverlay__card {
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-3);
+  padding: var(--sg-space-4) var(--sg-space-5);
+  background: var(--sg-surface);
+  border: 1px solid var(--sg-line);
+  border-radius: var(--sg-radius-md);
+  box-shadow: var(--sg-shadow-md);
+}
+
+@keyframes sgSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-spinner__ring {
+    animation-duration: 1.6s;
+  }
+}

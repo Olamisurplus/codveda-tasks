@@ -1,0 +1,8 @@
+.sg-select option {
+  color: var(--sg-text);
+  background: var(--sg-white);
+}
+
+.sg-select::-ms-expand {
+  display: none;
+}

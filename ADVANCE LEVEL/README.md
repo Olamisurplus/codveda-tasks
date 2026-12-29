@@ -37,3 +37,40 @@ npm run build:lib      # library       → dist/
   with demo, library and Storybook builds all green.
 
 Full documentation: [`Task 1/README.md`](Task%201/README.md).
+
+## Task 2 — Performance optimization
+
+A two-step performance task on the Task 1 storefront, kept entirely inside
+`Task 2/` so Task 1 stays a clean reference.
+
+1. **Audit** (`Task 2/AUDIT.md`) — production build measured with Lighthouse 13
+   (mobile + desktop), a static asset inventory, and seven bottleneck areas with
+   P0–P3 recommendations.
+2. **Optimisation** (`Task 2/app/`, `Task 2/OPTIMIZATION-REPORT.md`) — the audit's
+   fixes applied to a copy of the app, then re-measured under identical
+   conditions (same server, browser, throttling, four mobile runs).
+
+```bash
+cd "Task 2/app"
+npm ci
+npm run dev          # optimised showcase → http://localhost:5177
+npm run build        # production build     → dist-demo/
+npm run serve:dist   # serve it as prod      → http://localhost:4182
+```
+
+| | Baseline | Optimised (median of 4) |
+| --- | --- | --- |
+| Mobile performance / accessibility | 99 / 97 | **100 / 100** |
+| LCP · TBT · transfer | 1.48 s · 114 ms · 80 KiB | **0.76 s · 58 ms · 71.6 KiB** |
+| Desktop performance / accessibility | 100 / 97 | **100 / 100** |
+
+What changed, in the five areas the task asked for: intrinsic image dimensions,
+`decoding`, hero `preload`/`fetchpriority`, lazy loading and a measured SVG-vs-WebP
+decision; lazy code-split sections with a viewport-gated `DeferredSection` plus
+`memo`/`useCallback`; CSS split along the same lines and the entry stylesheet inlined;
+a shared caching policy (`public/_headers`, `vercel.json`, audit server); and both
+colour-contrast failures fixed without removing content. A computed-style diff across
+395 element signatures confirms the visual design is unchanged apart from those two
+colour fixes.
+
+Full evidence: [`Task 2/OPTIMIZATION-REPORT.md`](Task%202/OPTIMIZATION-REPORT.md).

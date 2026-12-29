@@ -15,7 +15,8 @@ INTERMEDIATE LEVEL/
 ├── Task 2/           # SkillBridge — Explore Developers (GitHub REST API)
 └── Task 3/           # SkillBridge — Learning Dashboard (Bootstrap 5.3)
 ADVANCE LEVEL/
-└── Task 1/           # surplus Gd UI — gadget storefront component library (Vite + Storybook)
+├── Task 1/           # surplus Gd UI — gadget storefront component library (Vite + Storybook)
+└── Task 2/           # performance optimisation of surplus Gd (audit + optimised app + report)
 ```
 
 ## BASIC LEVEL
@@ -261,3 +262,37 @@ npm run build:lib      # distributable → dist/
 ```
 
 Full documentation: `ADVANCE LEVEL/Task 1/README.md`.
+
+### Task 2 — Performance optimisation of surplus Gd
+
+A two-step performance task on the Task 1 storefront. **Step 1** audited the production
+build (Lighthouse, asset inventory, seven bottleneck areas). **Step 2** applied the fixes to a
+copy of the app in `ADVANCE LEVEL/Task 2/app/` — Task 1 is untouched — and re-measured under
+identical conditions.
+
+- **Images**: intrinsic `width`/`height` on every shipped image, `decoding="async"`,
+  `fetchpriority="high"` + `<link rel="preload">` for the LCP hero, lazy loading below the fold,
+  bundler-fingerprinted artwork, and a measured decision to keep SVG over WebP (rasterising the
+  vector art is 1.6×–11× larger)
+- **JavaScript**: five showcase sections and the dialog stack split into lazy chunks behind a
+  viewport-gated `DeferredSection`, deep imports instead of the barrel, `React.memo` +
+  `useCallback` only where they pay off
+- **CSS**: CSS follows the code split, the entry stylesheet is inlined into the HTML (no
+  render-blocking request), cascade order preserved
+- **Caching**: `public/_headers` + `vercel.json` + the local audit server share one policy —
+  immutable for fingerprinted output, `no-cache` for HTML only
+- **Accessibility**: both colour-contrast failures fixed with contrast-derived ink, no content
+  removed
+
+Mobile Lighthouse, median of 4 runs: **100 / 100 / 100 / 100**, LCP **1.48 s → 0.76 s**,
+TBT **114 ms → 58 ms**, transfer **81 848 B → 73 347 B**. Desktop: **100 / 100 / 100 / 100**,
+LCP 428 ms → 208 ms. Design verified unchanged by an element-by-element computed-style diff
+(395 signatures, only the two intended colour changes).
+
+```bash
+cd "ADVANCE LEVEL/Task 2/app"
+npm ci && npm run build && npm run serve:dist   # optimised build on :4182
+```
+
+Full evidence: `ADVANCE LEVEL/Task 2/OPTIMIZATION-REPORT.md` and
+`ADVANCE LEVEL/Task 2/optimized/`. Not published, not deployed.
