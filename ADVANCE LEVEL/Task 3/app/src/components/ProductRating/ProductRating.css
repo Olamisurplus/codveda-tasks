@@ -1,0 +1,69 @@
+.sg-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sg-space-2);
+  font-family: var(--sg-font);
+}
+
+.sg-rating__stars {
+  position: relative;
+  display: inline-flex;
+  line-height: 0;
+  vertical-align: middle;
+}
+
+.sg-rating__layer {
+  display: inline-flex;
+  gap: 1px;
+}
+
+.sg-rating__layer--empty {
+  color: #cbd5e1;
+}
+
+.sg-rating__layer--filled {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  color: var(--sg-accent);
+  white-space: nowrap;
+}
+
+.sg-rating__value {
+  font-size: var(--sg-text-sm);
+  font-weight: var(--sg-weight-semibold);
+  color: var(--sg-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.sg-rating__reviews {
+  padding: 0;
+  font-family: inherit;
+  font-size: var(--sg-text-xs);
+  color: var(--sg-secondary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+span.sg-rating__reviews {
+  color: var(--sg-muted-strong);
+  text-decoration: none;
+  cursor: default;
+}
+
+.sg-rating__reviews:focus-visible {
+  outline: none;
+  border-radius: 4px;
+  box-shadow: var(--sg-shadow-focus);
+}
+
+.sg-rating--sm .sg-rating__value {
+  font-size: var(--sg-text-xs);
+}
+
+.sg-rating--lg .sg-rating__value {
+  font-size: var(--sg-text-md);
+}

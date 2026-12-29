@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Wireless earbuds in a charging case">
+  <defs>
+    <linearGradient id="caseG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="200" cy="310" rx="104" ry="14" fill="#0f172a" opacity="0.12"/>
+  <rect x="128" y="150" width="144" height="132" rx="40" fill="url(#caseG)" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M128 196h144" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="200" cy="238" r="5" fill="#22c55e"/>
+  <g>
+    <circle cx="182" cy="112" r="20" fill="#0f172a"/>
+    <path d="M182 132c-6 16-10 28-10 40 0 8 12 8 12 0 0-10 4-22 8-34z" fill="#0f172a"/>
+    <circle cx="222" cy="112" r="20" fill="#1e293b"/>
+    <path d="M222 132c6 16 10 28 10 40 0 8-12 8-12 0 0-10-4-22-8-34z" fill="#1e293b"/>
+  </g>
+</svg>

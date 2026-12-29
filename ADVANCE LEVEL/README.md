@@ -79,3 +79,42 @@ colour-contrast failures fixed without removing content. A computed-style diff a
 colour fixes.
 
 Full evidence: [`Task 2/OPTIMIZATION-REPORT.md`](Task%202/OPTIMIZATION-REPORT.md).
+
+## Task 3 — Advanced animations (GSAP)
+
+A motion layer for the same storefront, kept inside `Task 3/` so Tasks 1 and 2 stay
+clean references. **GSAP 3.15** with **ScrollTrigger**, orchestrated through a small
+React layer (`gsap.context` per component, `useLayoutEffect`, revert on unmount).
+
+```bash
+cd "Task 3/app"
+npm ci
+npm run dev              # showcase            → http://localhost:5188
+npm run build && npm run serve:dist   # production build on :4188
+npm run test:animations  # 27 browser checks (desktop, mobile, reduced motion)
+npm run measure          # build + 3× mobile + desktop Lighthouse → ../optimized/
+npm run storybook        # component docs      → http://localhost:6088
+```
+
+- **Entrance** — one hero timeline: eyebrow → headline → description → buttons → stats,
+  with the image, badge, glow and highlight strip overlapping so it reads as one movement.
+- **Scroll** — ScrollTrigger reveals for section headings, panels, staggered product
+  grids and the buy box; `once: true`, no pinning, no scroll-jacking.
+- **Hover / focus / press** — card lift with image zoom, nav underline sweep, press
+  feedback — one delegated listener set for the whole page, and keyboard focus gets the
+  same treatment as the mouse.
+- **Feedback** — add-to-cart ring plus the product artwork flying into the cart counter,
+  wishlist heart pop, dialog and toast entrances, search dropdown, mobile menu stagger.
+- **Accessibility** — every animation is skipped under `prefers-reduced-motion`
+  (or `?motion=off`); state changes are still announced by `aria-pressed` and live regions.
+
+| | Task 2 (no motion) | Task 3 (motion layer) |
+| --- | --- | --- |
+| Mobile performance · a11y (Lighthouse 13, ×3) | 100 · 100 | **99–100 · 100** (LCP 0.75 s, TBT 64–96 ms, CLS 0) |
+| Desktop performance · a11y | 100 · 100 | **100 · 100** |
+| Entry JS (gzip) | 60.4 kB | 109.8 kB (GSAP 46.4 kB of it) |
+| Design parity vs Task 2 | — | text and heights identical, 395 signatures, 12 diffs (invisible hover underline) |
+
+Ports: Task 3 uses **5188 / 4188 / 6088** so it can never collide with Task 1 (5177) or
+Task 2 (5178). Full write-up:
+[`Task 3/ANIMATION-REPORT.md`](Task%203/ANIMATION-REPORT.md).
