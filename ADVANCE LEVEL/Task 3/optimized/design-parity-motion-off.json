@@ -1,10 +1,10 @@
 {
   "desktop": {
-    "comparedSignatures": 395,
+    "comparedSignatures": 397,
     "beforeHeight": 9087,
     "afterHeight": 9087,
     "textEqual": true,
-    "diffCount": 12,
+    "diffCount": 14,
     "diffs": [
       {
         "key": "a.sg-navbar__link",
@@ -89,15 +89,27 @@
         "prop": "background-image",
         "before": "none",
         "after": "linear-gradient(rgb(29, 78, 216), rgb(29, 78, 216))"
+      },
+      {
+        "key": "div.demo-progress",
+        "kind": "count",
+        "before": 0,
+        "after": 1
+      },
+      {
+        "key": "span.demo-progress__bar",
+        "kind": "count",
+        "before": 0,
+        "after": 1
       }
     ]
   },
   "mobile": {
-    "comparedSignatures": 395,
+    "comparedSignatures": 397,
     "beforeHeight": 18004,
     "afterHeight": 18004,
     "textEqual": true,
-    "diffCount": 12,
+    "diffCount": 14,
     "diffs": [
       {
         "key": "a.sg-navbar__link",
@@ -182,6 +194,18 @@
         "prop": "background-image",
         "before": "none",
         "after": "linear-gradient(rgb(29, 78, 216), rgb(29, 78, 216))"
+      },
+      {
+        "key": "div.demo-progress",
+        "kind": "count",
+        "before": 0,
+        "after": 1
+      },
+      {
+        "key": "span.demo-progress__bar",
+        "kind": "count",
+        "before": 0,
+        "after": 1
       }
     ]
   }

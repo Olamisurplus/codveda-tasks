@@ -100,6 +100,8 @@ npm run storybook        # component docs      → http://localhost:6088
   with the image, badge, glow and highlight strip overlapping so it reads as one movement.
 - **Scroll** — ScrollTrigger reveals for section headings, panels, staggered product
   grids and the buy box; `once: true`, no pinning, no scroll-jacking.
+- **Scroll-linked** — a gradient reading-progress bar, scrubbed hero parallax, and the
+  hero stats counting up as they come into view.
 - **Hover / focus / press** — card lift with image zoom, nav underline sweep, press
   feedback — one delegated listener set for the whole page, and keyboard focus gets the
   same treatment as the mouse.
@@ -110,10 +112,10 @@ npm run storybook        # component docs      → http://localhost:6088
 
 | | Task 2 (no motion) | Task 3 (motion layer) |
 | --- | --- | --- |
-| Mobile performance · a11y (Lighthouse 13, ×3) | 100 · 100 | **99–100 · 100** (LCP 0.75 s, TBT 64–96 ms, CLS 0) |
+| Mobile performance · a11y (Lighthouse 13, ×5) | 100 · 100 | **median 99 · 100** (LCP 0.75 s, CLS 0; 100 with motion skipped) |
 | Desktop performance · a11y | 100 · 100 | **100 · 100** |
 | Entry JS (gzip) | 60.4 kB | 109.8 kB (GSAP 46.4 kB of it) |
-| Design parity vs Task 2 | — | text and heights identical, 395 signatures, 12 diffs (invisible hover underline) |
+| Design parity vs Task 2 | — | text and heights identical, 397 signatures, 14 diffs (hover underline + the new progress bar) |
 
 Ports: Task 3 uses **5188 / 4188 / 6088** so it can never collide with Task 1 (5177) or
 Task 2 (5178). Full write-up:

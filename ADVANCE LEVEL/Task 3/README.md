@@ -9,10 +9,10 @@ respects `prefers-reduced-motion`, and keeps the Lighthouse score Task 2 earned.
 
 | | Result |
 | --- | --- |
-| Mobile Lighthouse (Lighthouse 13, ×3, production build) | **99 · 100 · 99 performance** (median 99) · **100 a11y · 100 best-practices · 100 SEO** — LCP 0.75 s, TBT 64–96 ms, CLS 0 |
+| Mobile Lighthouse (Lighthouse 13, ×5, production build) | **median 99** (99 · 100 · 100 · 99 · 97) · **100 a11y · 100 best-practices · 100 SEO** — LCP 0.75 s, CLS 0; the same build with motion skipped scores **100 · 100** |
 | Desktop Lighthouse | **100 · 100 · 100 · 100** |
-| Animation suite (`npm run test:animations`) | **27/27** — desktop, mobile touch, reduced motion |
-| Design parity with Task 2 | text and page height identical, 395 signatures compared, 12 diffs (an invisible 0 %-wide hover underline) |
+| Animation suite (`npm run test:animations`) | **33/33** — desktop, mobile touch, reduced motion |
+| Design parity with Task 2 | text and page height identical, 397 signatures compared, 14 diffs (12 = an invisible hover underline, 2 = the new progress bar) |
 
 Full write-up: [`ANIMATION-REPORT.md`](ANIMATION-REPORT.md).
 
@@ -51,6 +51,10 @@ reads as a single movement.
 up, the product grid staggers card by card, and the product-detail buy box arrives with its heading.
 Reveals run once — nothing is re-hidden when you scroll back.
 
+**Scroll-linked (scrubbed).** A 3 px gradient reading-progress bar fills along the top edge, the hero
+artwork and its glow drift at different speeds as the hero leaves the viewport, and the hero's four
+figures (28 components · 90+ tokens · 150+ stories · 0 runtime deps) count up as they come into view.
+
 **On hover / focus.** Product cards lift 4 px while the artwork zooms to 1.05; nav links sweep an
 underline; the highlight strip lifts; buttons give a small press “give”. All of it is delegated from
 one listener set on the page root, and keyboard focus gets exactly the same lift as the mouse.
@@ -71,7 +75,7 @@ Task 3/
 ├── app/                         # the app (copy of Task 2 + src/motion/)
 │   └── src/motion/              # gsapSetup, hooks, timelines, micro-interactions, motion.css
 ├── tests/
-│   ├── animation-suite.mjs      # 27 browser checks (desktop / mobile / reduced motion)
+│   ├── animation-suite.mjs      # 33 browser checks (desktop / mobile / reduced motion)
 │   ├── capture-shots.mjs        # regenerates screenshots/
 │   ├── design-parity.mjs        # computed-style diff against Task 2
 │   └── results/                 # last suite run (evidence)

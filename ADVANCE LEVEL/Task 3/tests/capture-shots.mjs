@@ -38,6 +38,13 @@ try {
   await wait(1600);
   await desktop.screenshot({ path: resolve(OUT, "02-hero-settled.png") });
 
+  /* Scroll-linked layer: reading progress at the top edge, hero artwork drifted. */
+  await desktop.evaluate(() => window.scrollTo(0, 520));
+  await wait(700);
+  await desktop.screenshot({ path: resolve(OUT, "09-scroll-progress-parallax.png") });
+  await desktop.evaluate(() => window.scrollTo(0, 0));
+  await wait(600);
+
   /* Hover on a product card. */
   await desktop.evaluate(() => document.querySelector("#product-cards")?.scrollIntoView({ block: "start" }));
   await wait(1200);
