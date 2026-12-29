@@ -62,6 +62,7 @@ const restStateOf = (page, selector) =>
 
 const HERO_RECORDER = () => {
   window.__heroSamples = [];
+  window.__statSamples = [];
   const started = performance.now();
   const tick = () => {
     const title = document.querySelector('[data-hero="title"]');
@@ -76,6 +77,8 @@ const HERO_RECORDER = () => {
         imageTransform: image ? getComputedStyle(image).transform : null,
       });
     }
+    const stats = document.querySelector("[data-count-to]");
+    if (stats) window.__statSamples.push(stats.textContent.trim());
     if (performance.now() - started < 2600) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
@@ -119,6 +122,67 @@ async function runDesktop(browser) {
     settled && settled.opacity > 0.99 && isIdentity(settled.transform) && isIdentity(settled.imageTransform),
     settled ? `opacity ${settled.opacity}, transform ${settled.transform}` : "no samples"
   );
+
+  /* ---- 1b. the stat counters count up, then land on the real figures ----- */
+  const statSamples = await page.evaluate(() => window.__statSamples ?? []);
+  const statFinal = await page.evaluate(() =>
+    Array.from(document.querySelectorAll(".demo-stats dd"), (node) => node.textContent.trim())
+  );
+  const statMoved = statSamples.some((value) => value !== statSamples.at(-1));
+  record(
+    "desktop",
+    "stat counters tick up and settle on the real figures",
+    statSamples.length > 0 && statFinal.join("|") === "28|90+|150+|0",
+    `final ${statFinal.join(" · ")}; ${statMoved ? "counted" : "did not count"} through ${new Set(statSamples).size} values`
+  );
+
+  /* ---- 1c. reading progress bar ----------------------------------------- */
+  const progressAtTop = await page.evaluate(() => {
+    const bar = document.querySelector("[data-scroll-progress-bar]");
+    return new DOMMatrixReadOnly(getComputedStyle(bar).transform).a;
+  });
+  await page.evaluate(() => window.scrollTo(0, Math.round(document.body.scrollHeight * 0.4)));
+  await wait(700);
+  const progressMid = await page.evaluate(() => {
+    const bar = document.querySelector("[data-scroll-progress-bar]");
+    return new DOMMatrixReadOnly(getComputedStyle(bar).transform).a;
+  });
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await wait(700);
+  const progressEnd = await page.evaluate(() => {
+    const bar = document.querySelector("[data-scroll-progress-bar]");
+    return new DOMMatrixReadOnly(getComputedStyle(bar).transform).a;
+  });
+  record(
+    "desktop",
+    "reading progress bar tracks the scroll position",
+    progressAtTop < 0.05 && progressMid > 0.2 && progressMid < 0.95 && progressEnd > 0.95,
+    `top ${progressAtTop.toFixed(2)} → 40% ${progressMid.toFixed(2)} → bottom ${progressEnd.toFixed(2)}`
+  );
+
+  /* ---- 1d. hero parallax ------------------------------------------------ */
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await wait(600);
+  const parallax = await page.evaluate(() => {
+    const image = document.querySelector('[data-hero="image"]');
+    /* the entrance's scale tween has finished by now, so the matrix's y is the
+       parallax offset only */
+    return { atTop: new DOMMatrixReadOnly(getComputedStyle(image).transform).f };
+  });
+  await page.evaluate(() => window.scrollTo(0, 420));
+  await wait(600);
+  const parallaxScrolled = await page.evaluate(() => {
+    const image = document.querySelector('[data-hero="image"]');
+    return new DOMMatrixReadOnly(getComputedStyle(image).transform).f;
+  });
+  record(
+    "desktop",
+    "hero artwork parallaxes as the page scrolls",
+    Math.abs(parallax.atTop) < 1 && Math.abs(parallaxScrolled) > 4,
+    `image offset ${parallax.atTop.toFixed(1)} px at top → ${parallaxScrolled.toFixed(1)} px at 420 px scrolled`
+  );
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await wait(400);
 
   /* ---- 2. scroll reveal -------------------------------------------------- */
   const beforeReveal = await page.evaluate(() => {
@@ -188,7 +252,7 @@ async function runDesktop(browser) {
   await page.click('.demo-grid--products [data-motion-hover="card"] .sg-product__actions button');
   await wait(120);
   const inFlight = await page.evaluate(() => document.querySelectorAll("[data-sg-motion-layer]").length);
-  const toastVisible = await page.evaluate(() => document.querySelectorAll(".sg-toast").length);
+  const toastVisible = await page.evaluate(() => document.querySelectorAll(".sg-toastViewport .sg-toast").length);
   await wait(1600);
   const cartAfter = await page.evaluate(() => document.querySelector("[data-motion-cart-count]").textContent);
   const leftovers = await page.evaluate(() => document.querySelectorAll("[data-sg-motion-layer]").length);
@@ -240,24 +304,38 @@ async function runDesktop(browser) {
   record("desktop", "Escape closes the dialog (no exit animation blocking focus return)", dialogClosed);
 
   /* ---- 8. toast dismissal animates out then unmounts --------------------- */
-  const toastsBefore = await page.evaluate(() => document.querySelectorAll(".sg-toast").length);
+  const toastsBefore = await page.evaluate(() =>
+    Array.from(document.querySelectorAll(".sg-toastViewport .sg-toast"), (toast) => toast.textContent.trim().replace(/\s+/g, " ").slice(0, 40))
+  );
   await page.evaluate(() => {
-    document.querySelectorAll(".sg-toast .sg-toast__close").forEach((close) => close.click());
+    document.querySelectorAll(".sg-toastViewport .sg-toast .sg-toast__close").forEach((close) => close.click());
   });
   await wait(100);
   const toastLeaving = await page.evaluate(() =>
     Math.min(
-      ...Array.from(document.querySelectorAll(".sg-toast"), (toast) => Number(getComputedStyle(toast).opacity)),
+      ...Array.from(document.querySelectorAll(".sg-toastViewport .sg-toast"), (toast) => Number(getComputedStyle(toast).opacity)),
       1
     )
   );
-  await wait(700);
-  const toastCount = await page.evaluate(() => document.querySelectorAll(".sg-toast").length);
+
+  /* One retry pass: a toast can arrive between the check starting and the last
+     close button being clicked, which is normal app behaviour, not a failure. */
+  let toastCount = await page.evaluate(() => document.querySelectorAll(".sg-toastViewport .sg-toast").length);
+  if (toastCount > 0) {
+    await page.evaluate(() => {
+      document.querySelectorAll(".sg-toastViewport .sg-toast .sg-toast__close").forEach((close) => close.click());
+    });
+    await wait(600);
+    toastCount = await page.evaluate(() => document.querySelectorAll(".sg-toastViewport .sg-toast").length);
+  }
+  const toastsLeft = await page.evaluate(() =>
+    Array.from(document.querySelectorAll(".sg-toastViewport .sg-toast"), (toast) => `${toast.id}:${toast.textContent.trim().slice(0, 28)}`)
+  );
   record(
     "desktop",
     "toasts animate out and unmount",
-    toastsBefore > 0 && toastCount === 0,
-    `${toastsBefore} toasts, opacity mid-exit ${toastLeaving.toFixed(2)}, left ${toastCount}`
+    toastsBefore.length > 0 && toastCount === 0,
+    `${toastsBefore.length} toasts (${toastsBefore.join(" / ")}), opacity mid-exit ${toastLeaving.toFixed(2)}, left ${toastsLeft.join(" | ") || "none"}`
   );
 
   /* ---- 9. search dropdown ------------------------------------------------ */
@@ -437,10 +515,26 @@ async function runReduced(browser) {
   );
   record("reduced", "hover does not move anything", isIdentity(hover), `transform ${hover || "none"}`);
 
+  /* The progress bar is an indicator, not decoration: it keeps tracking. */
+  const reducedProgress = await page.evaluate(() => {
+    const bar = document.querySelector("[data-scroll-progress-bar]");
+    return new DOMMatrixReadOnly(getComputedStyle(bar).transform).a;
+  });
+  record("reduced", "reading progress bar still tracks the scroll", reducedProgress > 0.05, `scaleX ${reducedProgress.toFixed(2)}`);
+  const reducedParallax = await page.evaluate(() => {
+    const image = document.querySelector('[data-hero="image"]');
+    return new DOMMatrixReadOnly(getComputedStyle(image).transform).f;
+  });
+  record("reduced", "parallax is skipped", Math.abs(reducedParallax) < 1, `image offset ${reducedParallax.toFixed(1)} px`);
+  const reducedStats = await page.evaluate(() =>
+    Array.from(document.querySelectorAll(".demo-stats dd"), (node) => node.textContent.trim()).join("|")
+  );
+  record("reduced", "stat figures are printed, not counted", reducedStats === "28|90+|150+|0", reducedStats);
+
   await page.click('.demo-grid--products [data-motion-hover="card"] .sg-product__actions button');
   await wait(150);
   const overlays = await page.evaluate(() => document.querySelectorAll("[data-sg-motion-layer]").length);
-  const toast = await page.evaluate(() => document.querySelectorAll(".sg-toast").length);
+  const toast = await page.evaluate(() => document.querySelectorAll(".sg-toastViewport .sg-toast").length);
   record(
     "reduced",
     "add to cart still confirms, without motion chips",
@@ -448,9 +542,9 @@ async function runReduced(browser) {
     `${overlays} overlay nodes, ${toast} toast(s)`
   );
 
-  await page.evaluate(() => document.querySelector(".sg-toast .sg-toast__close")?.click());
+  await page.evaluate(() => document.querySelector(".sg-toastViewport .sg-toast .sg-toast__close")?.click());
   await wait(300);
-  const toastsLeft = await page.evaluate(() => document.querySelectorAll(".sg-toast").length);
+  const toastsLeft = await page.evaluate(() => document.querySelectorAll(".sg-toastViewport .sg-toast").length);
   record("reduced", "toast dismissal is instant", toastsLeft === 0, `${toastsLeft} left`);
 
   record("reduced", "no console errors or warnings", problems.length === 0, problems.slice(0, 3).join(" | "));

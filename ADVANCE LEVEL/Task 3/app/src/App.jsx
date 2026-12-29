@@ -18,13 +18,16 @@ import { FEATURED, HEADPHONES, LAPTOP, PRODUCTS, SEARCH_SUGGESTIONS, WATCH } fro
 import { HERO_IMAGE, HERO_IMAGE_SIZE } from "./assets/products/index.js";
 import DeferredSection from "./demo/DeferredSection.jsx";
 import ProductGrid from "./demo/ProductGrid.jsx";
+import ScrollProgress from "./demo/ScrollProgress.jsx";
 import { CheckCircle, ChevronRight, Package, Shield, Truck } from "./lib/icons.jsx";
 import { Panel, SectionHeading } from "./sections/SectionKit.jsx";
 import {
   buildCartConfirmationTimeline,
   burst,
   flyToCart,
+  useCountUp,
   useHeroEntrance,
+  useHeroParallax,
   useHoverMotion,
 } from "./motion/index.js";
 import "./styles/demo.css";
@@ -67,7 +70,9 @@ function Showcase() {
      listeners for either. */
   const pageRef = useRef(null);
   useHeroEntrance(pageRef);
+  useHeroParallax(pageRef);
   useHoverMotion(pageRef);
+  useCountUp(pageRef);
 
   /* ---------------- storefront state ---------------- */
   const [cart, setCart] = useState([{ id: FEATURED.id, quantity: 1 }, { id: HEADPHONES.id, quantity: 1 }]);
@@ -219,6 +224,8 @@ function Showcase() {
 
   return (
     <div className="demo">
+      <ScrollProgress />
+
       <a className="demo-skip" href="#main">
         Skip to content
       </a>
@@ -346,15 +353,15 @@ function Showcase() {
               <dl className="demo-stats">
                 <div data-hero="stat">
                   <dt>Components</dt>
-                  <dd>28</dd>
+                  <dd data-count-to="28">28</dd>
                 </div>
                 <div data-hero="stat">
                   <dt>Tokens</dt>
-                  <dd>90+</dd>
+                  <dd data-count-to="90">90+</dd>
                 </div>
                 <div data-hero="stat">
                   <dt>Stories</dt>
-                  <dd>150+</dd>
+                  <dd data-count-to="150">150+</dd>
                 </div>
                 <div data-hero="stat">
                   <dt>Runtime deps</dt>

@@ -7,12 +7,13 @@ movement, and the evidence below shows the design and the Lighthouse numbers sur
 - Library: **GSAP 3.15.1** + **ScrollTrigger** (one registered plugin, one ticker, one instance)
 - Anchored to `prefers-reduced-motion`, removable at runtime (`?motion=off`), and cleaned up on unmount
   through `gsap.context()`
-- Mobile Lighthouse after the layer: **99 · 100 · 99** across three runs (LCP **753–758 ms**, TBT
-  64–96 ms, CLS **0**), desktop **100 · 100 · 100 · 100** — Task 2 measured 100 with LCP 757 ms and
-  TBT 58 ms, so the layer costs ~20 ms of main-thread time and nothing else
-- Animation suite: **27/27 checks** in a real Chromium on desktop, mobile (touch) and with reduced motion
-- Design parity with Task 2: **text identical, page height identical (9087 / 18004 px), 395 element
-  signatures compared, 12 diffs — all of them the invisible 0 %-wide nav underline that GSAP animates**
+- Mobile Lighthouse after the layer: **median 99** across five runs (99 · 100 · 100 · 99 · 97), LCP
+  **752–759 ms**, CLS **0**; the same build with the choreography skipped (`?motion=off`) measures
+  **100 · 100** — so the layer costs main-thread time (TBT), and nothing else. Desktop **100**
+- Animation suite: **33/33 checks** in a real Chromium on desktop, mobile (touch) and with reduced motion
+- Design parity with Task 2: **text identical, page height identical (9087 / 18004 px), 397 element
+  signatures compared, 14 diffs — 12 are the invisible 0 %-wide nav underline, 2 are the new progress
+  bar nodes this task adds on purpose**
 
 ---
 
@@ -22,6 +23,7 @@ movement, and the evidence below shows the design and the Lighthouse numbers sur
 | --- | --- | --- |
 | Page entrance animation for the hero | `motion/timelines.js` → `buildHeroTimeline()`, driven by `useHeroEntrance()` | ✅ one timeline: eyebrow → headline → description → buttons → stats, with the image, badge, glow and highlight strip overlapping |
 | Scroll-triggered reveals (ScrollTrigger) | `motion/useScrollReveal.js` | ✅ section headings, panels, product grid (staggered), buy box, highlight strip |
+| Scroll-linked (scrubbed) motion | `useHeroParallax`, `demo/ScrollProgress`, `useCountUp` | ✅ hero parallax, reading-progress bar, counter tick-up |
 | Hover interactions | `motion/useHoverMotion.js` (delegated) | ✅ card lift + image zoom, nav-link underline sweep, strip lift, button press “give”, focus parity |
 | Interactive feedback | `motion/microInteractions.js` | ✅ add-to-cart ring + fly-to-cart chip + counter pop, wishlist heart pop + ring, dialog entrance, toast in/out, search dropdown, mobile menu |
 | Timeline sequencing | `timelines.js` | ✅ hero entrance and the order-confirmation timeline (`buildCartConfirmationTimeline`) |
@@ -41,6 +43,9 @@ src/motion/
 ├── useHeroEntrance.js    plays the entrance once per mount
 ├── useScrollReveal.js    ref in → staggered reveal of [data-reveal-item] children on scroll
 ├── useHoverMotion.js     one delegated listener set for cards, lifts, links and presses
+├── useHeroParallax.js    scrubbed parallax for the hero artwork and glow
+├── useCountUp.js         counts [data-count-to] figures up when they scroll in
+├── ../demo/ScrollProgress.jsx   scrubbed reading-progress bar along the top edge
 ├── microInteractions.js  burst(), press(), pop(), flyToCart(), enterPanel(), enterList()
 ├── motion.css            the three rules GSAP cannot express (nav underline, hover hints)
 └── index.js              public surface, re-exported by the library entry point
@@ -96,7 +101,25 @@ the page skips to the finished state instead of animating off-screen content.
 | Product-detail buy box | `top 88%` | `y 24` |
 
 `once: true` — content is never re-hidden when scrolling back up, so the page cannot “flicker” while
-the visitor reads it. Nothing is pinned, scrubbed or scroll-jacked.
+the visitor reads it. Nothing is pinned and nothing hijacks the scroll wheel.
+
+### 3.2b Scroll-linked (scrubbed) motion
+
+Three pieces follow the scroll position continuously instead of firing once:
+
+| Piece | Implementation | Motion | Measured |
+| --- | --- | --- | --- |
+| Reading progress bar | `demo/ScrollProgress.jsx` → one `scaleX` tween scrubbed against the document | 3 px gradient bar (`primary → secondary → accent`) filling left to right, 0.35 s smoothing | `0.00` at top → **0.45** at 40 % → **1.00** at the bottom |
+| Hero parallax | `useHeroParallax.js` → `yPercent` scrubbed on `top top → bottom top` | artwork drifts **+14 %** and the amber glow **+60 %** as the hero leaves | image offset `0.0 px` at top → **21 px** after 420 px of scroll |
+| Stat counters | `useCountUp.js` on `[data-count-to]` | 28 / 90+ / 150+ tick up over ~1 s when they enter the viewport, tabular figures so nothing reflows | counts through 27 intermediate values, lands on `28 · 90+ · 150+ · 0` |
+
+The parallax is transform-only and is clipped by the hero card's `overflow: hidden`, so it cannot cause
+layout shift (CLS stays **0**). It also deliberately animates *different properties* from the entrance
+timeline — `scale` vs `yPercent` — so the two tweens can share an element without fighting.
+
+The progress bar is a position indicator, like a scrollbar, so it keeps tracking under
+`prefers-reduced-motion`; only its smoothing is dropped. The counters and the parallax are skipped
+entirely.
 
 ### 3.3 Hover, focus and press (`useHoverMotion`)
 
@@ -141,6 +164,8 @@ motion:
 | Hero entrance | not created — the page is fully visible on the first frame (verified: **0 non-resting frames of 150**) |
 | Scroll reveals | not created — content is never hidden, nothing to “reveal” |
 | Hover lift / image zoom / press / rings / fly-to-cart | skipped (`microInteractions` and `useHoverMotion` both no-op) |
+| Hero parallax, stat counters | skipped — the artwork sits still and the figures are printed as written (`28 · 90+ · 150+ · 0`) |
+| Reading progress bar | **kept** — it is an indicator, not decoration; only the 0.35 s smoothing is dropped |
 | Dialog, toast, dropdown entrances | skipped; toasts are removed immediately |
 | State feedback | unchanged — label swap, `aria-pressed`, `aria-live` announcements, toast text |
 
@@ -168,13 +193,15 @@ be demonstrated, screenshotted or measured without touching system settings.
 | Build | Runs | Perf | A11y / BP / SEO | FCP | LCP | TBT | CLS | Transfer |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Task 2 (no motion) | 4 mobile | 100 · 98 · 100 · 100 | 100 | 613 ms | 757 ms | 58 ms | 0 | 73 KiB |
-| **Task 3 (motion layer)** | 3 mobile | **99 · 100 · 99** | 100 | 604–628 ms | **753–758 ms** | **64–96 ms** | **0** | 120 KiB |
-| Task 3 desktop | 1 | **100** | 100 | 168 ms | 206 ms | 5 ms | 0 | 120 KiB |
+| **Task 3 (motion layer, final build)** | 5 mobile | 99 · 100 · 100 · 99 · 97 — **median 99** | 100 | 604–628 ms | **752–759 ms** | **79–202 ms** | **0** | 120 KiB |
+| Same build, `?motion=off` | 2 mobile | **100 · 100** | 100 | 610 ms | 754–759 ms | **30–41 ms** | 0 | 120 KiB |
+| Task 3 desktop | 1 | **100** | 100 | 168 ms | 216 ms | 0 ms | 0 | 120 KiB |
 
-An earlier batch of three runs on the same build measured **100 · 100 · 100** with TBT 60–90 ms; the
-spread between batches is ordinary Lighthouse TBT variance (Task 2 saw 98–100 for one build), and no
-run in either batch dropped below 99. Raw runs and audits:
-[`optimized/lighthouse-summary.json`](optimized/lighthouse-summary.json).
+Read the TBT column as the price of the layer: 30–41 ms with the choreography skipped, 79–202 ms with
+it running, on a sandbox whose Lighthouse TBT has swung 44–202 ms for identical builds all session
+(Task 2 recorded 58 ms median but individual runs of 44 ms and 168 ms). LCP and CLS are untouched:
+**752–759 ms and 0**, the same as Task 2. The score median is 99, and every individual run stayed at
+97 or above. Raw runs and audits: [`optimized/lighthouse-summary.json`](optimized/lighthouse-summary.json).
 
 Cost of the layer, stated plainly: the entry chunk grows from **60.4 kB → 109.8 kB gzip**, of which
 GSAP core is 28.4 kB, ScrollTrigger 18.0 kB and the motion module ~3.5 kB. Main-thread bootup is 0.3 s
@@ -218,34 +245,42 @@ Result of the committed run — [`tests/results/animation-suite.json`](tests/res
 
 | Group | Checks | Result |
 | --- | --- | --- |
-| desktop 1350×940 | 18 | ✅ 18/18 |
+| desktop 1350×940 | 21 | ✅ 21/21 |
 | mobile 390×844 (touch) | 3 | ✅ 3/3 |
-| `prefers-reduced-motion: reduce` | 6 | ✅ 6/6 |
+| `prefers-reduced-motion: reduce` | 9 | ✅ 9/9 |
 
 What the desktop pass asserts, with the measured values from the last run:
 
 1. hero entrance moves the headline and image — 67 moving frames, first at 152 ms
 2. hero settles at the resting layout — `opacity 1`, `matrix(1,0,0,1,0,0)`
-3. product grid staggers in — card opacity `0 → 1/1/1/1`
-4. card hover lifts and zooms — `translate(0px, -4px)`, image `scale(1.05)`
-5. hover returns to rest — card `y 0.00 px`, image `scale 1.000`
-6. nav underline sweeps — `background-size 100% 1.5px`
-7. add to cart launches the fly chip — 3 overlay nodes in flight
-8. add to cart toasts and updates the counter — `2 → 3`
-9. overlays clean themselves up — 0 left behind
-10. wishlist pops the heart and flips `aria-pressed` — `false → true`, `scale(1.32)`
-11. dialog fades in and settles — `opacity 0.64 → 1`
-12. `Escape` closes it without an exit animation blocking focus
-13. toasts animate out and unmount — 2 toasts, mid-exit opacity 0.88, 0 left
-14. search suggestions animate in — 4 suggestions
-15. keyboard focus raises a card like hover
-16. 14 `Tab` presses move focus 14 times
-17. scrolling loads all 5 lazy sections
-18. no console errors or warnings
+3. stat counters tick up — 27 intermediate values, landing on `28 · 90+ · 150+ · 0`
+4. reading progress bar — `0.00` at top, `0.45` at 40 %, `1.00` at the bottom
+5. hero parallax — image `0.0 px` at top, `21.3 px` after 420 px of scroll
+6. product grid staggers in — card opacity `0 → 1/1/1/1`
+7. card hover lifts and zooms — `translate(0px, -4px)`, image `scale(1.05)`
+8. hover returns to rest — card `y 0.00 px`, image `scale 1.000`
+9. nav underline sweeps — `background-size 100% 1.5px`
+10. add to cart launches the fly chip — 3 overlay nodes in flight
+11. add to cart toasts and updates the counter — `2 → 3`
+12. overlays clean themselves up — 0 left behind
+13. wishlist pops the heart and flips `aria-pressed` — `false → true`, `scale(1.32)`
+14. dialog fades in and settles — `opacity 0.58 → 1`
+15. `Escape` closes it without an exit animation blocking focus
+16. live toasts animate out and unmount — mid-exit opacity 0.89, 0 left
+17. search suggestions animate in — 4 suggestions
+18. keyboard focus raises a card like hover
+19. 14 `Tab` presses move focus 14 times
+20. scrolling loads all 5 lazy sections
+21. no console errors or warnings
 
-Mobile adds: a touch tap leaves no stuck hover; the mobile menu staggers `0.78/0.54/0.15/0.00 → 1/1/1/1`.
-Reduced motion adds: hero visible on the first frame, reveals skipped, hover inert, no motion chips on
+Mobile adds: a touch tap leaves no stuck hover; the mobile menu staggers `0.78/0.52/0.13/0.00 → 1/1/1/1`.
+Reduced motion adds: hero visible on the first frame, reveals skipped, hover inert, **progress bar still
+tracks (`scaleX 0.19`), parallax gone (`0.0 px`), figures printed not counted**, no motion chips on
 add-to-cart but the toast still fires, instant toast dismissal.
+
+The suite scopes its toast assertions to the provider's live region (`.sg-toastViewport`) — the
+“Feedback & overlays” section renders static `Toast` specimens, which are not notifications and are not
+supposed to dismiss.
 
 ### 6.2 Design parity with Task 2 — `tests/design-parity.mjs`
 
@@ -255,11 +290,12 @@ node tests/design-parity.mjs http://127.0.0.1:4182/ "http://127.0.0.1:4188/?moti
 
 | View | Element signatures | Page height | Text | Style diffs |
 | --- | --- | --- | --- | --- |
-| desktop | 395 | 9087 → 9087 px | identical | 12 |
-| mobile | 395 | 18004 → 18004 px | identical | 12 |
+| desktop | 397 | 9087 → 9087 px | identical | 14 |
+| mobile | 397 | 18004 → 18004 px | identical | 14 |
 
-All 12 diffs are `background-image` on `.sg-navbar__link` — the gradient that GSAP stretches into the
-hover underline, painted at `background-size: 0 % 1.5px`, therefore invisible at rest.
+Twelve of the diffs are `background-image` on `.sg-navbar__link` — the gradient that GSAP stretches into
+the hover underline, painted at `background-size: 0 % 1.5px`, therefore invisible at rest. The other two
+are the progress bar's wrapper and fill, which are new UI this task adds deliberately (`count 0 → 1`).
 
 ### 6.3 Visual evidence — `screenshots/`
 
@@ -272,6 +308,7 @@ hover underline, painted at `background-size: 0 % 1.5px`, therefore invisible at
 | `05-add-to-cart-toast.png` | “Added to cart” toast, counter at 3, button in its added state |
 | `06-dialog-entrance.png` | cart dialog mid-entrance |
 | `07-mobile-hero.png`, `08-mobile-menu.png` | mobile hero and the staggered drawer |
+| `09-scroll-progress-parallax.png` | the progress bar part-filled at the top edge with the hero artwork drifted out of view |
 
 ### 6.4 Builds
 
@@ -294,6 +331,9 @@ layer active, which is also how each component's animation is documented.
 | `app/src/motion/useHeroEntrance.js` | plays the entrance |
 | `app/src/motion/useScrollReveal.js` | ScrollTrigger reveal hook |
 | `app/src/motion/useHoverMotion.js` | delegated hover / focus / press |
+| `app/src/motion/useHeroParallax.js` | scrubbed hero parallax |
+| `app/src/motion/useCountUp.js` | counter tick-up |
+| `app/src/demo/ScrollProgress.jsx` | reading-progress bar |
 | `app/src/motion/microInteractions.js` | burst, press, pop, fly-to-cart, panel & list entrances |
 | `app/src/motion/motion.css` | nav underline + hover hints |
 | `app/src/motion/index.js` | public surface |
@@ -311,7 +351,8 @@ layer active, which is also how each component's animation is documented.
 
 | File | Change |
 | --- | --- |
-| `src/App.jsx` | page ref + `useHeroEntrance` + `useHoverMotion`, hero/strip `data-hero` markers, `data-motion-*` on the toolbar and CTAs, fly-to-cart + ring in `addToCart`, confirmation timeline in `handleCheckout` |
+| `src/App.jsx` | page ref + `useHeroEntrance` / `useHeroParallax` / `useHoverMotion` / `useCountUp`, `<ScrollProgress />`, hero/strip `data-hero` markers, `data-count-to` on the stats, `data-motion-*` on the toolbar and CTAs, fly-to-cart + ring in `addToCart`, confirmation timeline in `handleCheckout` |
+| `src/styles/demo.css` | progress bar styles |
 | `src/sections/SectionKit.jsx` | `SectionHeading` and `Panel` reveal themselves |
 | `src/sections/ProductDetailSection.jsx` | buy box reveal |
 | `src/demo/ProductGrid.jsx` | grid reveal + forwards the click event to `addToCart` |
@@ -341,8 +382,9 @@ untouched, and the package is **not published and not deployed**.
   have to delay that, and it would also fight the focus trap.
 - **Hover is ignored for touch pointers.** A tap that scrolls must not leave a card mid-lift; the suite
   asserts this on a real touch viewport.
-- **No scroll-jacking, pinning or scrub-through-everything.** Reveals are `once`, short, and never
-  block input.
+- **No scroll-jacking and no pinning.** Reveals are `once` and short; the only scrubbed motion is the
+  hero parallax (inside an overflow-hidden card) and the progress bar, both of which leave the scroll
+  position entirely under the visitor's control.
 - **The hero image never fades.** LCP is a hard budget here (Task 2 delivered 0.8 s); a scale settle
   reads as an entrance without hiding the largest paint.
 - **`forced-reflow-insight`** is the one new sub-1 audit: ScrollTrigger measures the document once when

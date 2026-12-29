@@ -13,9 +13,10 @@ A React component library for **surplus Gd** — a premium gadget retailer cover
 Live showcase: `npm run dev` → http://localhost:5188 · Storybook: `npm run storybook` → http://localhost:6088
 
 > **Motion layer (Task 3).** The components animate with GSAP + ScrollTrigger: hero entrance,
-> scroll reveals, hover and press feedback, add-to-cart flight, wishlist pop, dialogs, toasts and
-> dropdowns. Everything is skipped under `prefers-reduced-motion` (or `?motion=off`). Implementation
-> and test evidence: [`../ANIMATION-REPORT.md`](../ANIMATION-REPORT.md).
+> scroll reveals, a scrubbed reading-progress bar, hero parallax, counting stats, hover and press
+> feedback, add-to-cart flight, wishlist pop, dialogs, toasts and dropdowns. Everything except the
+> progress indicator is skipped under `prefers-reduced-motion` (or `?motion=off`). Implementation and
+> test evidence: [`../ANIMATION-REPORT.md`](../ANIMATION-REPORT.md).
 
 > **Measuring performance?** Only a *production build* counts: `npm run measure` builds, serves on
 > :4188 with the real cache policy and runs Lighthouse for you. The dev server (:5188) and

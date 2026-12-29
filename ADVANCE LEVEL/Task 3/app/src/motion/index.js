@@ -7,5 +7,7 @@ export { default as useMotionScope } from "./useMotionScope.js";
 export { default as useScrollReveal } from "./useScrollReveal.js";
 export { default as useHeroEntrance } from "./useHeroEntrance.js";
 export { default as useHoverMotion } from "./useHoverMotion.js";
+export { default as useHeroParallax } from "./useHeroParallax.js";
+export { default as useCountUp } from "./useCountUp.js";
 export { buildHeroTimeline, buildCartConfirmationTimeline, replay } from "./timelines.js";
 export { burst, pop, press, flyToCart, enterPanel, enterList } from "./microInteractions.js";

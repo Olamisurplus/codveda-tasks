@@ -1,16 +1,16 @@
 {
   "url": "http://127.0.0.1:4188/",
-  "ranAt": "2026-12-29T11:03:02.272Z",
+  "ranAt": "2026-12-29T11:23:59.897Z",
   "chrome": "/tmp/chromium",
-  "total": 27,
-  "passed": 27,
+  "total": 33,
+  "passed": 33,
   "failed": 0,
   "results": [
     {
       "group": "desktop",
       "name": "hero entrance animates the headline and product image",
       "pass": true,
-      "detail": "67 moving frames, first at 165 ms"
+      "detail": "67 moving frames, first at 162 ms"
     },
     {
       "group": "desktop",
@@ -20,15 +20,33 @@
     },
     {
       "group": "desktop",
+      "name": "stat counters tick up and settle on the real figures",
+      "pass": true,
+      "detail": "final 28 · 90+ · 150+ · 0; counted through 26 values"
+    },
+    {
+      "group": "desktop",
+      "name": "reading progress bar tracks the scroll position",
+      "pass": true,
+      "detail": "top 0.00 → 40% 0.45 → bottom 1.00"
+    },
+    {
+      "group": "desktop",
+      "name": "hero artwork parallaxes as the page scrolls",
+      "pass": true,
+      "detail": "image offset 0.0 px at top → 21.3 px at 420 px scrolled"
+    },
+    {
+      "group": "desktop",
       "name": "product grid staggers in on scroll",
       "pass": true,
-      "detail": "opacity before 0, after 1/1/1/1"
+      "detail": "opacity before 1, after 1/1/1/1"
     },
     {
       "group": "desktop",
       "name": "card hover lifts the tile and zooms the product image",
       "pass": true,
-      "detail": "card translate(0px, -4px), image translate3d(0px, 0px, 0px) scale(1.05, 1.05)"
+      "detail": "card translate(0px, -4px), image translate3d(0px, 0px, 0px) scale(1.0499, 1.0499)"
     },
     {
       "group": "desktop",
@@ -64,13 +82,13 @@
       "group": "desktop",
       "name": "wishlist toggle pops the heart and flips aria-pressed",
       "pass": true,
-      "detail": "aria-pressed false → true, icon transform translate3d(0px, 0px, 0px) scale(1.3189, 1.3189)"
+      "detail": "aria-pressed false → true, icon transform translate3d(0px, 0px, 0px) scale(1.2918, 1.2918)"
     },
     {
       "group": "desktop",
       "name": "cart dialog fades in and settles",
       "pass": true,
-      "detail": "start 0.6361|translate3d(0px, 6.5495px, 0px) scale(0.9945, 0.9945) → 1"
+      "detail": "start 0.7263|translate3d(0px, 4.9275px, 0px) scale(0.9959, 0.9959) → 1"
     },
     {
       "group": "desktop",
@@ -82,7 +100,7 @@
       "group": "desktop",
       "name": "toasts animate out and unmount",
       "pass": true,
-      "detail": "2 toasts, opacity mid-exit 0.80, left 0"
+      "detail": "2 toasts (Added to cartNova X9 Pro 5G · 512GB · 1  / Saved to wishlistNova X9 Pro 5G · 512GB), opacity mid-exit 0.89, left none"
     },
     {
       "group": "desktop",
@@ -124,7 +142,7 @@
       "group": "mobile",
       "name": "mobile menu items stagger in and settle",
       "pass": true,
-      "detail": "start 0.80/0.56/0.19/0.00/0.00 → 1.00/1.00/1.00/1.00/1.00"
+      "detail": "start 0.77/0.51/0.11/0.00/0.00 → 1.00/1.00/1.00/1.00/1.00"
     },
     {
       "group": "mobile",
@@ -136,7 +154,7 @@
       "group": "reduced",
       "name": "hero is fully visible on the first frame",
       "pass": true,
-      "detail": "0 non-resting frames of 150"
+      "detail": "0 non-resting frames of 151"
     },
     {
       "group": "reduced",
@@ -149,6 +167,24 @@
       "name": "hover does not move anything",
       "pass": true,
       "detail": "transform none"
+    },
+    {
+      "group": "reduced",
+      "name": "reading progress bar still tracks the scroll",
+      "pass": true,
+      "detail": "scaleX 0.19"
+    },
+    {
+      "group": "reduced",
+      "name": "parallax is skipped",
+      "pass": true,
+      "detail": "image offset 0.0 px"
+    },
+    {
+      "group": "reduced",
+      "name": "stat figures are printed, not counted",
+      "pass": true,
+      "detail": "28|90+|150+|0"
     },
     {
       "group": "reduced",
