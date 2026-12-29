@@ -1,0 +1,37 @@
+/* Motion layer — the few rules that GSAP cannot express on its own.
+   Everything else is animated inline by GSAP; nothing here runs unless the
+   matching data attribute is present. */
+
+/* Nav links draw their own underline. The CSS underline is the resting state
+   *and* the reduced-motion fallback; GSAP tweens background-size on top of it
+   for pointer and keyboard focus. */
+[data-motion-hover="link"] {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1.5px;
+}
+
+[data-motion-hover="link"]:hover,
+[data-motion-hover="link"]:focus-visible {
+  background-size: 100% 1.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No choreography: no underline sweep, no lift, no image zoom. */
+  [data-motion-hover="link"] {
+    background-size: 0% 1.5px;
+  }
+
+  [data-motion-hover="link"]:hover,
+  [data-motion-hover="link"]:focus-visible {
+    background-size: 100% 1.5px;
+    transition: none;
+  }
+}
+
+/* Hover targets keep their box; GSAP only moves them on the GPU. */
+[data-motion-hover="card"],
+[data-motion-hover="lift"] {
+  backface-visibility: hidden;
+}

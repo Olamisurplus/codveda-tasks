@@ -16,7 +16,8 @@ INTERMEDIATE LEVEL/
 └── Task 3/           # SkillBridge — Learning Dashboard (Bootstrap 5.3)
 ADVANCE LEVEL/
 ├── Task 1/           # surplus Gd UI — gadget storefront component library (Vite + Storybook)
-└── Task 2/           # performance optimisation of surplus Gd (audit + optimised app + report)
+├── Task 2/           # performance optimisation of surplus Gd (audit + optimised app + report)
+└── Task 3/           # advanced animations for surplus Gd (GSAP + ScrollTrigger motion layer)
 ```
 
 ## BASIC LEVEL

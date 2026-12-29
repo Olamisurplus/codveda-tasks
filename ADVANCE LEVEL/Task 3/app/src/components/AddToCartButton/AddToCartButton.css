@@ -1,0 +1,5 @@
+/* AddToCartButton composes .sg-btn; only the confirmation state needs extra
+   treatment so the change is visible without relying on colour alone. */
+.sg-btn[aria-busy="true"] .sg-btn__spinner {
+  margin-right: 0.15rem;
+}

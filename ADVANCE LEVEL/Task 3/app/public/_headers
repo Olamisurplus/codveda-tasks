@@ -1,0 +1,27 @@
+# Deployment caching policy (Netlify / Cloudflare Pages syntax).
+# Mirrored by app/vercel.json and by scripts/serve-dist.mjs for local runs.
+#
+# Netlify applies the FIRST matching rule that sets a given header, so the
+# catch-all comes last and the specific rules above it win.
+
+# Fingerprinted bundles: the URL changes whenever the bytes do.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff
+
+# Versioned hero artwork (nova-x9-hero.v1.svg): same guarantee, explicit name.
+/hero/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The HTML entry point is the only mutable response, so it always revalidates.
+/index.html
+  Cache-Control: no-cache
+
+/
+  Cache-Control: no-cache
+
+# Anything else (docs, sitemaps, social images added later) stays short-lived.
+/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

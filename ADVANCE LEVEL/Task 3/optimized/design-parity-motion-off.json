@@ -1,0 +1,188 @@
+{
+  "desktop": {
+    "comparedSignatures": 395,
+    "beforeHeight": 9087,
+    "afterHeight": 9087,
+    "textEqual": true,
+    "diffCount": 12,
+    "diffs": [
+      {
+        "key": "a.sg-navbar__link",
+        "index": 0,
+        "prop": "background-image",
+        "before": "none",
+        "after": "linear-gradient(rgb(71, 85, 105), rgb(71, 85, 105))"
+      },
+      {
+        "key": "a.sg-navbar__link",
+        "index": 1,
+        "prop": "background-image",
+        "before": "none",
+        "after": "linear-gradient(rgb(71, 85, 105), rgb(71, 85, 105))"
+      },
+      {
+        "key": "a.sg-navbar__link",
+        "index": 2,
+        "prop": "background-image",
+        "before": "none",
+        "after": "linear-gradient(rgb(71, 85, 105), rgb(71, 85, 105))"
+      },
+      {
+        "key": "a.sg-navbar__link",
+        "index": 3,
+        "prop": "background-image",
+        "before": "none",
+        "after": "linear-gradient(rgb(71, 85, 105), rgb(71, 85, 105))"
+      },
+      {
+        "key": "a.sg-navbar__link",
+        "index": 4,
+        "prop": "background-image",
+        "before": "none",
+        "after": "linear-gradient(rgb(71, 85, 105), rgb(71, 85, 105))"
+      },
+      {
+        "key": "a.sg-navbar__link",
+        "index": 5,
+        "prop": "background-image",
+        "before": "none",
+        "after": "linear-gradient(rgb(71, 85, 105), rgb(71, 85, 105))"
+      },
+      {
+        "key": "a.sg-navbar__link",
+        "index": 6,
+        "prop": "background-image",
+        "before": "none",
+        "after": "linear-gradient(rgb(71, 85, 105), rgb(71, 85, 105))"
+      },
+      {
+        "key": "a.sg-navbar__link",
+        "index": 7,
+        "prop": "background-image",
+        "before": "none",
+        "after": "linear-gradient(rgb(71, 85, 105), rgb(71, 85, 105))"
+      },
+      {
+        "key": "a.sg-navbar__link",
+        "index": 8,
+        "prop": "background-image",
+        "before": "none",
+        "after": "linear-gradient(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.82))"
+      },
+      {
+        "key": "a.sg-navbar__link",
+        "index": 9,
+        "prop": "background-image",
+        "before": "none",
+        "after": "linear-gradient(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.82))"
+      },
+      {
+        "key": "a.sg-navbar__link",
+        "index": 10,
+        "prop": "background-image",
+        "before": "none",
+        "after": "linear-gradient(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.82))"
+      },
+      {
+        "key": "a.sg-navbar__link.sg-navbar__link--active",
+        "index": 0,
+        "prop": "background-image",
+        "before": "none",
+        "after": "linear-gradient(rgb(29, 78, 216), rgb(29, 78, 216))"
+      }
+    ]
+  },
+  "mobile": {
+    "comparedSignatures": 395,
+    "beforeHeight": 18004,
+    "afterHeight": 18004,
+    "textEqual": true,
+    "diffCount": 12,
+    "diffs": [
+      {
+        "key": "a.sg-navbar__link",
+        "index": 0,
+        "prop": "background-image",
+        "before": "none",
+        "after": "linear-gradient(rgb(71, 85, 105), rgb(71, 85, 105))"
+      },
+      {
+        "key": "a.sg-navbar__link",
+        "index": 1,
+        "prop": "background-image",
+        "before": "none",
+        "after": "linear-gradient(rgb(71, 85, 105), rgb(71, 85, 105))"
+      },
+      {
+        "key": "a.sg-navbar__link",
+        "index": 2,
+        "prop": "background-image",
+        "before": "none",
+        "after": "linear-gradient(rgb(71, 85, 105), rgb(71, 85, 105))"
+      },
+      {
+        "key": "a.sg-navbar__link",
+        "index": 3,
+        "prop": "background-image",
+        "before": "none",
+        "after": "linear-gradient(rgb(71, 85, 105), rgb(71, 85, 105))"
+      },
+      {
+        "key": "a.sg-navbar__link",
+        "index": 4,
+        "prop": "background-image",
+        "before": "none",
+        "after": "linear-gradient(rgb(71, 85, 105), rgb(71, 85, 105))"
+      },
+      {
+        "key": "a.sg-navbar__link",
+        "index": 5,
+        "prop": "background-image",
+        "before": "none",
+        "after": "linear-gradient(rgb(71, 85, 105), rgb(71, 85, 105))"
+      },
+      {
+        "key": "a.sg-navbar__link",
+        "index": 6,
+        "prop": "background-image",
+        "before": "none",
+        "after": "linear-gradient(rgb(71, 85, 105), rgb(71, 85, 105))"
+      },
+      {
+        "key": "a.sg-navbar__link",
+        "index": 7,
+        "prop": "background-image",
+        "before": "none",
+        "after": "linear-gradient(rgb(71, 85, 105), rgb(71, 85, 105))"
+      },
+      {
+        "key": "a.sg-navbar__link",
+        "index": 8,
+        "prop": "background-image",
+        "before": "none",
+        "after": "linear-gradient(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.82))"
+      },
+      {
+        "key": "a.sg-navbar__link",
+        "index": 9,
+        "prop": "background-image",
+        "before": "none",
+        "after": "linear-gradient(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.82))"
+      },
+      {
+        "key": "a.sg-navbar__link",
+        "index": 10,
+        "prop": "background-image",
+        "before": "none",
+        "after": "linear-gradient(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.82))"
+      },
+      {
+        "key": "a.sg-navbar__link.sg-navbar__link--active",
+        "index": 0,
+        "prop": "background-image",
+        "before": "none",
+        "after": "linear-gradient(rgb(29, 78, 216), rgb(29, 78, 216))"
+      }
+    ]
+  }
+}

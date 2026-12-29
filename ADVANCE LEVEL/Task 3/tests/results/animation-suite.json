@@ -1,0 +1,172 @@
+{
+  "url": "http://127.0.0.1:4188/",
+  "ranAt": "2026-12-29T11:03:02.272Z",
+  "chrome": "/tmp/chromium",
+  "total": 27,
+  "passed": 27,
+  "failed": 0,
+  "results": [
+    {
+      "group": "desktop",
+      "name": "hero entrance animates the headline and product image",
+      "pass": true,
+      "detail": "67 moving frames, first at 165 ms"
+    },
+    {
+      "group": "desktop",
+      "name": "hero settles at the resting layout (no leftover transforms)",
+      "pass": true,
+      "detail": "opacity 1, transform matrix(1, 0, 0, 1, 0, 0)"
+    },
+    {
+      "group": "desktop",
+      "name": "product grid staggers in on scroll",
+      "pass": true,
+      "detail": "opacity before 0, after 1/1/1/1"
+    },
+    {
+      "group": "desktop",
+      "name": "card hover lifts the tile and zooms the product image",
+      "pass": true,
+      "detail": "card translate(0px, -4px), image translate3d(0px, 0px, 0px) scale(1.05, 1.05)"
+    },
+    {
+      "group": "desktop",
+      "name": "hover returns to rest on pointer out",
+      "pass": true,
+      "detail": "card y 0.00 px, image scale 1.000"
+    },
+    {
+      "group": "desktop",
+      "name": "nav link underline sweeps in on hover",
+      "pass": true,
+      "detail": "background-size 100% 1.5px"
+    },
+    {
+      "group": "desktop",
+      "name": "add to cart launches the fly-to-cart chip",
+      "pass": true,
+      "detail": "3 overlay node(s) in flight"
+    },
+    {
+      "group": "desktop",
+      "name": "add to cart raises a toast and updates the counter",
+      "pass": true,
+      "detail": "2 → 3"
+    },
+    {
+      "group": "desktop",
+      "name": "motion overlay nodes clean themselves up",
+      "pass": true,
+      "detail": "0 left behind"
+    },
+    {
+      "group": "desktop",
+      "name": "wishlist toggle pops the heart and flips aria-pressed",
+      "pass": true,
+      "detail": "aria-pressed false → true, icon transform translate3d(0px, 0px, 0px) scale(1.3189, 1.3189)"
+    },
+    {
+      "group": "desktop",
+      "name": "cart dialog fades in and settles",
+      "pass": true,
+      "detail": "start 0.6361|translate3d(0px, 6.5495px, 0px) scale(0.9945, 0.9945) → 1"
+    },
+    {
+      "group": "desktop",
+      "name": "Escape closes the dialog (no exit animation blocking focus return)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "desktop",
+      "name": "toasts animate out and unmount",
+      "pass": true,
+      "detail": "2 toasts, opacity mid-exit 0.80, left 0"
+    },
+    {
+      "group": "desktop",
+      "name": "search suggestions animate in",
+      "pass": true,
+      "detail": "4 suggestions, opacity 1 → 1"
+    },
+    {
+      "group": "desktop",
+      "name": "keyboard focus raises the card like hover does",
+      "pass": true,
+      "detail": "transform translate(0px, -4px)"
+    },
+    {
+      "group": "desktop",
+      "name": "keyboard tab order still walks the page",
+      "pass": true,
+      "detail": "14/14 presses moved focus: a.demo-skip → a.sg-navbar__brand → input.sg-search__input → button.sg-search__submit …"
+    },
+    {
+      "group": "desktop",
+      "name": "scrolling loads every lazy section",
+      "pass": true,
+      "detail": "5 of 5 sections loaded"
+    },
+    {
+      "group": "desktop",
+      "name": "no console errors or warnings",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "mobile",
+      "name": "touch does not leave a card stuck in hover",
+      "pass": true,
+      "detail": "card offset 0.00 px (translate(0px, 0px))"
+    },
+    {
+      "group": "mobile",
+      "name": "mobile menu items stagger in and settle",
+      "pass": true,
+      "detail": "start 0.80/0.56/0.19/0.00/0.00 → 1.00/1.00/1.00/1.00/1.00"
+    },
+    {
+      "group": "mobile",
+      "name": "no console errors or warnings",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "reduced",
+      "name": "hero is fully visible on the first frame",
+      "pass": true,
+      "detail": "0 non-resting frames of 150"
+    },
+    {
+      "group": "reduced",
+      "name": "scroll reveal is skipped (content never hidden)",
+      "pass": true,
+      "detail": "4 cards at opacity 1"
+    },
+    {
+      "group": "reduced",
+      "name": "hover does not move anything",
+      "pass": true,
+      "detail": "transform none"
+    },
+    {
+      "group": "reduced",
+      "name": "add to cart still confirms, without motion chips",
+      "pass": true,
+      "detail": "0 overlay nodes, 1 toast(s)"
+    },
+    {
+      "group": "reduced",
+      "name": "toast dismissal is instant",
+      "pass": true,
+      "detail": "0 left"
+    },
+    {
+      "group": "reduced",
+      "name": "no console errors or warnings",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

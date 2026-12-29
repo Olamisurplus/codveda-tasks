@@ -1,0 +1,114 @@
+/* ==========================================================================
+   InputField — single-line text input built on InputBase.
+   Field scaffolding (label, hint, error, srOnly) lives in styles/forms.css;
+   the control surface and its adornments live here.
+   ========================================================================== */
+
+.sg-input {
+  width: 100%;
+  min-height: var(--sg-control-height-md);
+  padding: 0.55rem var(--sg-space-3);
+  font-family: var(--sg-font);
+  font-size: var(--sg-text-md);
+  line-height: var(--sg-leading-snug);
+  color: var(--sg-text);
+  background: var(--sg-white);
+  border: 1px solid var(--sg-border-control);
+  border-radius: var(--sg-radius-sm);
+  transition: border-color var(--sg-duration) var(--sg-ease),
+    box-shadow var(--sg-duration) var(--sg-ease);
+}
+
+.sg-input::placeholder {
+  color: var(--sg-muted);
+}
+
+.sg-input:hover:not(:disabled) {
+  border-color: var(--sg-secondary);
+}
+
+.sg-input:focus {
+  outline: none;
+  border-color: var(--sg-secondary);
+  box-shadow: var(--sg-shadow-focus);
+}
+
+.sg-input:disabled {
+  color: var(--sg-muted-strong);
+  background: var(--sg-surface-sunken);
+  cursor: not-allowed;
+}
+
+.sg-input--invalid {
+  border-color: var(--sg-danger);
+}
+
+.sg-input--invalid:focus {
+  box-shadow: var(--sg-shadow-danger-focus);
+}
+
+.sg-input--sm {
+  min-height: var(--sg-control-height-sm);
+  padding: 0.35rem var(--sg-space-2);
+  font-size: var(--sg-text-sm);
+}
+
+.sg-input--lg {
+  min-height: var(--sg-control-height-lg);
+  padding: 0.7rem var(--sg-space-4);
+  font-size: var(--sg-text-lg);
+}
+
+.sg-input--withLeading {
+  padding-left: 2.5rem;
+}
+
+.sg-input--withTrailing {
+  padding-right: 2.75rem;
+}
+
+.sg-controlWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sg-controlWrap__leading,
+.sg-controlWrap__trailing {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  color: var(--sg-muted-strong);
+}
+
+.sg-controlWrap__leading {
+  left: 0.75rem;
+  pointer-events: none;
+}
+
+.sg-controlWrap__trailing {
+  right: 0.6rem;
+}
+
+.sg-inputAction {
+  display: inline-grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  color: var(--sg-muted-strong);
+  background: transparent;
+  border: 0;
+  border-radius: var(--sg-radius-xs);
+  cursor: pointer;
+}
+
+.sg-inputAction:hover {
+  color: var(--sg-text);
+  background: var(--sg-neutral-soft);
+}
+
+.sg-inputAction:focus-visible {
+  outline: none;
+  box-shadow: var(--sg-shadow-focus);
+}

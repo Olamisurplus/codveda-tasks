@@ -1,0 +1,129 @@
+import cx from "../../lib/cx.js";
+import { ChevronLeft, ChevronRight } from "../../lib/icons.jsx";
+import "../../styles/tokens.css";
+import "./Pagination.css";
+
+/* Build a page list with at most one ellipsis on each side of the current page. */
+function buildPages(page, pageCount, siblingCount) {
+  const totalToShow = siblingCount * 2 + 5;
+  if (pageCount <= totalToShow) {
+    return Array.from({ length: pageCount }, (_, index) => index + 1);
+  }
+
+  const left = Math.max(page - siblingCount, 1);
+  const right = Math.min(page + siblingCount, pageCount);
+  const pages = [1];
+
+  if (left > 2) pages.push("start-ellipsis");
+  for (let index = Math.max(left, 2); index <= Math.min(right, pageCount - 1); index += 1) {
+    pages.push(index);
+  }
+  if (right < pageCount - 1) pages.push("end-ellipsis");
+  pages.push(pageCount);
+
+  return pages;
+}
+
+/**
+ * Catalogue pagination. A <nav> landmark, real buttons, `aria-current="page"` on
+ * the active page, and Previous / Next disabled (not hidden) at the ends so the
+ * layout never jumps. Pair it with a result count in the page copy.
+ */
+export default function Pagination({
+  page = 1,
+  pageCount = 1,
+  onChange,
+  siblingCount = 1,
+  showFirstLast = false,
+  label = "Pagination",
+  className,
+  ...rest
+}) {
+  if (pageCount < 1) return null;
+
+  const pages = buildPages(page, pageCount, siblingCount);
+  const go = (next) => {
+    if (next < 1 || next > pageCount || next === page) return;
+    onChange?.(next);
+  };
+
+  return (
+    <nav className={cx("sg-pagination", className)} aria-label={label} {...rest}>
+      <ul className="sg-pagination__list">
+        {showFirstLast ? (
+          <li>
+            <button
+              type="button"
+              className="sg-pagination__page"
+              onClick={() => go(1)}
+              disabled={page === 1}
+              aria-label="First page"
+            >
+              <ChevronLeft size={14} />
+              <ChevronLeft size={14} style={{ marginLeft: "-7px" }} />
+            </button>
+          </li>
+        ) : null}
+
+        <li>
+          <button
+            type="button"
+            className="sg-pagination__page sg-pagination__page--control"
+            onClick={() => go(page - 1)}
+            disabled={page === 1}
+          >
+            <ChevronLeft size={15} />
+            <span className="sg-pagination__controlText">Previous</span>
+          </button>
+        </li>
+
+        {pages.map((entry) =>
+          typeof entry === "number" ? (
+            <li key={entry}>
+              <button
+                type="button"
+                className={cx("sg-pagination__page", entry === page && "sg-pagination__page--current")}
+                onClick={() => go(entry)}
+                aria-current={entry === page ? "page" : undefined}
+                aria-label={`Page ${entry}`}
+              >
+                {entry}
+              </button>
+            </li>
+          ) : (
+            <li key={entry} aria-hidden="true">
+              <span className="sg-pagination__ellipsis">&hellip;</span>
+            </li>
+          )
+        )}
+
+        <li>
+          <button
+            type="button"
+            className="sg-pagination__page sg-pagination__page--control"
+            onClick={() => go(page + 1)}
+            disabled={page === pageCount}
+          >
+            <span className="sg-pagination__controlText">Next</span>
+            <ChevronRight size={15} />
+          </button>
+        </li>
+
+        {showFirstLast ? (
+          <li>
+            <button
+              type="button"
+              className="sg-pagination__page"
+              onClick={() => go(pageCount)}
+              disabled={page === pageCount}
+              aria-label="Last page"
+            >
+              <ChevronRight size={14} />
+              <ChevronRight size={14} style={{ marginLeft: "-7px" }} />
+            </button>
+          </li>
+        ) : null}
+      </ul>
+    </nav>
+  );
+}

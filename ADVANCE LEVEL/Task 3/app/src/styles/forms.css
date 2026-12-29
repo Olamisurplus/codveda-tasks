@@ -1,0 +1,200 @@
+/* ==========================================================================
+   Shared field scaffolding — label, hint, error, checkbox, select and the
+   visually-hidden helper. Control surfaces (input, select box) live with
+   their components so each file owns what it renders.
+   ========================================================================== */
+
+.sg-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-2);
+  font-family: var(--sg-font);
+}
+
+.sg-label {
+  font-size: var(--sg-text-sm);
+  font-weight: var(--sg-weight-semibold);
+  color: var(--sg-text);
+}
+
+.sg-label__required {
+  margin-left: 0.15rem;
+  color: var(--sg-danger-text);
+}
+
+.sg-label__optional {
+  margin-left: var(--sg-space-2);
+  font-weight: var(--sg-weight-regular);
+  color: var(--sg-muted-strong);
+}
+
+.sg-hint,
+.sg-errorText {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin: 0;
+  font-size: var(--sg-text-xs);
+  line-height: var(--sg-leading-snug);
+}
+
+.sg-hint {
+  color: var(--sg-muted-strong);
+}
+
+.sg-errorText {
+  color: var(--sg-danger-text);
+  font-weight: var(--sg-weight-medium);
+}
+
+.sg-errorText svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+/* checkbox */
+.sg-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sg-space-3);
+  font-family: var(--sg-font);
+}
+
+.sg-checkbox__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sg-checkbox__box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.1rem;
+  color: transparent;
+  background: var(--sg-white);
+  border: 1.5px solid var(--sg-border-control);
+  border-radius: 6px;
+  transition: background-color var(--sg-duration) var(--sg-ease),
+    border-color var(--sg-duration) var(--sg-ease), color var(--sg-duration) var(--sg-ease);
+}
+
+.sg-checkbox__input:checked + .sg-checkbox__box,
+.sg-checkbox__input:indeterminate + .sg-checkbox__box {
+  color: var(--sg-white);
+  background: var(--sg-secondary);
+  border-color: var(--sg-secondary);
+}
+
+.sg-checkbox__input:focus-visible + .sg-checkbox__box {
+  box-shadow: var(--sg-shadow-focus);
+}
+
+.sg-checkbox__input:disabled + .sg-checkbox__box {
+  background: var(--sg-surface-sunken);
+  border-color: var(--sg-line);
+}
+
+.sg-checkbox__label {
+  font-size: var(--sg-text-md);
+  font-weight: var(--sg-weight-medium);
+  color: var(--sg-text);
+  cursor: pointer;
+}
+
+.sg-checkbox__description {
+  margin: 0.15rem 0 0;
+  font-size: var(--sg-text-sm);
+  line-height: var(--sg-leading-snug);
+  color: var(--sg-muted-strong);
+}
+
+.sg-checkbox--disabled .sg-checkbox__label,
+.sg-checkbox--disabled .sg-checkbox__description {
+  color: var(--sg-muted-strong);
+  cursor: not-allowed;
+}
+
+/* select */
+.sg-select {
+  width: 100%;
+  min-height: var(--sg-control-height-md);
+  padding: 0.55rem 2.5rem 0.55rem var(--sg-space-3);
+  font-family: var(--sg-font);
+  font-size: var(--sg-text-md);
+  line-height: var(--sg-leading-snug);
+  color: var(--sg-text);
+  background: var(--sg-white);
+  border: 1px solid var(--sg-border-control);
+  border-radius: var(--sg-radius-sm);
+  appearance: none;
+  cursor: pointer;
+  transition: border-color var(--sg-duration) var(--sg-ease),
+    box-shadow var(--sg-duration) var(--sg-ease);
+}
+
+.sg-select:hover:not(:disabled) {
+  border-color: var(--sg-secondary);
+}
+
+.sg-select:focus {
+  outline: none;
+  border-color: var(--sg-secondary);
+  box-shadow: var(--sg-shadow-focus);
+}
+
+.sg-select:disabled {
+  color: var(--sg-muted-strong);
+  background: var(--sg-surface-sunken);
+  cursor: not-allowed;
+}
+
+.sg-select--invalid {
+  border-color: var(--sg-danger);
+}
+
+.sg-select--sm {
+  min-height: var(--sg-control-height-sm);
+  padding: 0.35rem 2.25rem 0.35rem var(--sg-space-2);
+  font-size: var(--sg-text-sm);
+}
+
+.sg-select--lg {
+  min-height: var(--sg-control-height-lg);
+  padding: 0.7rem 2.75rem 0.7rem var(--sg-space-4);
+  font-size: var(--sg-text-lg);
+}
+
+.sg-select--placeholder {
+  color: var(--sg-muted-strong);
+}
+
+.sg-select__chevron {
+  position: absolute;
+  right: 0.8rem;
+  color: var(--sg-muted-strong);
+  pointer-events: none;
+}
+
+/* visually hidden helper shared across components */
+.sg-srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
