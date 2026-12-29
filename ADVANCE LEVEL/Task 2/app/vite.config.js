@@ -44,15 +44,18 @@ export default defineConfig({
        they get fingerprinted names, immutable caching and per-chunk loading. */
     assetsInlineLimit: 0,
   },
+  /* Separate ports from Task 1 (5177 / 4177 / 6007) on purpose: with
+     `strictPort` the app's dev server fails loudly if the port is taken, and a
+     leftover Task 1 server can never be mistaken for this one while measuring. */
   server: {
     host: true,
-    port: 5177,
+    port: 5178,
     strictPort: true,
     allowedHosts: true,
   },
   preview: {
     host: true,
-    port: 4177,
+    port: 4178,
     strictPort: true,
     allowedHosts: true,
   },

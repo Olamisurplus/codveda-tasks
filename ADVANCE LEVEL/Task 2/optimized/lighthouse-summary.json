@@ -2439,8 +2439,647 @@
           "score": 0
         }
       ]
+    },
+    {
+      "label": "measured-mobile-1",
+      "preset": "mobile",
+      "url": "http://127.0.0.1:4182/",
+      "fetchedAt": "2026-12-29T10:31:08.001Z",
+      "lighthouseVersion": "13.9.1",
+      "formFactor": "mobile",
+      "throttling": "simulate",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "score": 1,
+          "display": "0.6 s",
+          "value": 605.19
+        },
+        "largest-contentful-paint": {
+          "score": 1,
+          "display": "0.8 s",
+          "value": 756.37
+        },
+        "total-blocking-time": {
+          "score": 1,
+          "display": "40 ms",
+          "value": 40.5
+        },
+        "cumulative-layout-shift": {
+          "score": 1,
+          "display": "0",
+          "value": 0
+        },
+        "speed-index": {
+          "score": 1,
+          "display": "0.6 s",
+          "value": 605.19
+        },
+        "interactive": {
+          "score": 1,
+          "display": "1.3 s",
+          "value": 1324.37
+        },
+        "max-potential-fid": {
+          "score": 0.96,
+          "display": "100 ms",
+          "value": 103
+        },
+        "server-response-time": {
+          "score": 1,
+          "display": "Root document took 0 ms",
+          "value": 3
+        },
+        "total-byte-weight": {
+          "score": 1,
+          "display": "Total size was 72 KiB",
+          "value": 73347
+        },
+        "mainthread-work-breakdown": {
+          "score": 1,
+          "display": "0.6 s",
+          "value": 576.08
+        },
+        "unused-javascript": {
+          "score": 0.5,
+          "display": "Est savings of 20 KiB",
+          "value": 0
+        },
+        "unused-css-rules": {
+          "score": 1,
+          "display": null,
+          "value": 0
+        }
+      },
+      "opportunities": {
+        "render-blocking-insight": {
+          "score": 1,
+          "display": null,
+          "value": 0
+        },
+        "lcp-discovery-insight": {
+          "score": 1,
+          "display": null,
+          "value": 0
+        },
+        "cache-insight": {
+          "score": 1,
+          "display": null,
+          "value": 0
+        },
+        "network-dependency-tree-insight": {
+          "score": 0,
+          "display": null,
+          "value": null
+        },
+        "unsized-images": {
+          "score": 1,
+          "display": null,
+          "value": null
+        },
+        "unused-javascript": {
+          "score": 0.5,
+          "display": "Est savings of 20 KiB",
+          "value": 0
+        },
+        "mainthread-work-breakdown": {
+          "score": 1,
+          "display": "0.6 s",
+          "value": 576.08
+        }
+      },
+      "requests": {
+        "count": 5,
+        "byType": {
+          "Document": 1,
+          "Image": 3,
+          "Script": 1
+        },
+        "heaviest": [
+          {
+            "url": "/assets/index-DSe8hzT8.js",
+            "transferSize": 60662
+          },
+          {
+            "url": "/",
+            "transferSize": 10271
+          },
+          {
+            "url": "/hero/nova-x9-hero.v1.svg",
+            "transferSize": 819
+          },
+          {
+            "url": "/assets/phone-front-DIQ7Ff_j.svg",
+            "transferSize": 819
+          },
+          {
+            "url": "/assets/laptop-RcRFxNAK.svg",
+            "transferSize": 776
+          }
+        ]
+      },
+      "failingAudits": [
+        {
+          "id": "max-potential-fid",
+          "title": "Max Potential First Input Delay",
+          "score": 0.96
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "label": "measured-mobile-2",
+      "preset": "mobile",
+      "url": "http://127.0.0.1:4182/",
+      "fetchedAt": "2026-12-29T10:31:16.445Z",
+      "lighthouseVersion": "13.9.1",
+      "formFactor": "mobile",
+      "throttling": "simulate",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "score": 1,
+          "display": "0.6 s",
+          "value": 605.33
+        },
+        "largest-contentful-paint": {
+          "score": 1,
+          "display": "0.8 s",
+          "value": 754.66
+        },
+        "total-blocking-time": {
+          "score": 1,
+          "display": "50 ms",
+          "value": 46
+        },
+        "cumulative-layout-shift": {
+          "score": 1,
+          "display": "0",
+          "value": 0
+        },
+        "speed-index": {
+          "score": 1,
+          "display": "0.6 s",
+          "value": 605.33
+        },
+        "interactive": {
+          "score": 1,
+          "display": "1.4 s",
+          "value": 1393.76
+        },
+        "max-potential-fid": {
+          "score": 0.91,
+          "display": "130 ms",
+          "value": 126
+        },
+        "server-response-time": {
+          "score": 1,
+          "display": "Root document took 0 ms",
+          "value": 2
+        },
+        "total-byte-weight": {
+          "score": 1,
+          "display": "Total size was 72 KiB",
+          "value": 73347
+        },
+        "mainthread-work-breakdown": {
+          "score": 1,
+          "display": "0.5 s",
+          "value": 549.71
+        },
+        "unused-javascript": {
+          "score": 0.5,
+          "display": "Est savings of 20 KiB",
+          "value": 0
+        },
+        "unused-css-rules": {
+          "score": 1,
+          "display": null,
+          "value": 0
+        }
+      },
+      "opportunities": {
+        "render-blocking-insight": {
+          "score": 1,
+          "display": null,
+          "value": 0
+        },
+        "lcp-discovery-insight": {
+          "score": 1,
+          "display": null,
+          "value": 0
+        },
+        "cache-insight": {
+          "score": 1,
+          "display": null,
+          "value": 0
+        },
+        "network-dependency-tree-insight": {
+          "score": 0,
+          "display": null,
+          "value": null
+        },
+        "unsized-images": {
+          "score": 1,
+          "display": null,
+          "value": null
+        },
+        "unused-javascript": {
+          "score": 0.5,
+          "display": "Est savings of 20 KiB",
+          "value": 0
+        },
+        "mainthread-work-breakdown": {
+          "score": 1,
+          "display": "0.5 s",
+          "value": 549.71
+        }
+      },
+      "requests": {
+        "count": 5,
+        "byType": {
+          "Document": 1,
+          "Image": 3,
+          "Script": 1
+        },
+        "heaviest": [
+          {
+            "url": "/assets/index-DSe8hzT8.js",
+            "transferSize": 60662
+          },
+          {
+            "url": "/",
+            "transferSize": 10271
+          },
+          {
+            "url": "/hero/nova-x9-hero.v1.svg",
+            "transferSize": 819
+          },
+          {
+            "url": "/assets/phone-front-DIQ7Ff_j.svg",
+            "transferSize": 819
+          },
+          {
+            "url": "/assets/laptop-RcRFxNAK.svg",
+            "transferSize": 776
+          }
+        ]
+      },
+      "failingAudits": [
+        {
+          "id": "max-potential-fid",
+          "title": "Max Potential First Input Delay",
+          "score": 0.91
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "label": "measured-mobile-3",
+      "preset": "mobile",
+      "url": "http://127.0.0.1:4182/",
+      "fetchedAt": "2026-12-29T10:31:25.292Z",
+      "lighthouseVersion": "13.9.1",
+      "formFactor": "mobile",
+      "throttling": "simulate",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "score": 1,
+          "display": "0.6 s",
+          "value": 609.15
+        },
+        "largest-contentful-paint": {
+          "score": 1,
+          "display": "0.8 s",
+          "value": 760.3
+        },
+        "total-blocking-time": {
+          "score": 1,
+          "display": "40 ms",
+          "value": 44.5
+        },
+        "cumulative-layout-shift": {
+          "score": 1,
+          "display": "0",
+          "value": 0
+        },
+        "speed-index": {
+          "score": 1,
+          "display": "0.6 s",
+          "value": 609.15
+        },
+        "interactive": {
+          "score": 1,
+          "display": "1.4 s",
+          "value": 1371.95
+        },
+        "max-potential-fid": {
+          "score": 0.96,
+          "display": "100 ms",
+          "value": 103
+        },
+        "server-response-time": {
+          "score": 1,
+          "display": "Root document took 0 ms",
+          "value": 3
+        },
+        "total-byte-weight": {
+          "score": 1,
+          "display": "Total size was 72 KiB",
+          "value": 73347
+        },
+        "mainthread-work-breakdown": {
+          "score": 1,
+          "display": "0.6 s",
+          "value": 584.62
+        },
+        "unused-javascript": {
+          "score": 0.5,
+          "display": "Est savings of 20 KiB",
+          "value": 0
+        },
+        "unused-css-rules": {
+          "score": 1,
+          "display": null,
+          "value": 0
+        }
+      },
+      "opportunities": {
+        "render-blocking-insight": {
+          "score": 1,
+          "display": null,
+          "value": 0
+        },
+        "lcp-discovery-insight": {
+          "score": 1,
+          "display": null,
+          "value": 0
+        },
+        "cache-insight": {
+          "score": 1,
+          "display": null,
+          "value": 0
+        },
+        "network-dependency-tree-insight": {
+          "score": 0,
+          "display": null,
+          "value": null
+        },
+        "unsized-images": {
+          "score": 1,
+          "display": null,
+          "value": null
+        },
+        "unused-javascript": {
+          "score": 0.5,
+          "display": "Est savings of 20 KiB",
+          "value": 0
+        },
+        "mainthread-work-breakdown": {
+          "score": 1,
+          "display": "0.6 s",
+          "value": 584.62
+        }
+      },
+      "requests": {
+        "count": 5,
+        "byType": {
+          "Document": 1,
+          "Image": 3,
+          "Script": 1
+        },
+        "heaviest": [
+          {
+            "url": "/assets/index-DSe8hzT8.js",
+            "transferSize": 60662
+          },
+          {
+            "url": "/",
+            "transferSize": 10271
+          },
+          {
+            "url": "/hero/nova-x9-hero.v1.svg",
+            "transferSize": 819
+          },
+          {
+            "url": "/assets/phone-front-DIQ7Ff_j.svg",
+            "transferSize": 819
+          },
+          {
+            "url": "/assets/laptop-RcRFxNAK.svg",
+            "transferSize": 776
+          }
+        ]
+      },
+      "failingAudits": [
+        {
+          "id": "max-potential-fid",
+          "title": "Max Potential First Input Delay",
+          "score": 0.96
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "label": "measured-desktop",
+      "preset": "desktop",
+      "url": "http://127.0.0.1:4182/",
+      "fetchedAt": "2026-12-29T10:31:34.082Z",
+      "lighthouseVersion": "13.9.1",
+      "formFactor": "desktop",
+      "throttling": "simulate",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "score": 1,
+          "display": "0.2 s",
+          "value": 175.98
+        },
+        "largest-contentful-paint": {
+          "score": 1,
+          "display": "0.2 s",
+          "value": 217.96
+        },
+        "total-blocking-time": {
+          "score": 1,
+          "display": "0 ms",
+          "value": 0
+        },
+        "cumulative-layout-shift": {
+          "score": 1,
+          "display": "0",
+          "value": 0
+        },
+        "speed-index": {
+          "score": 1,
+          "display": "0.2 s",
+          "value": 240.49
+        },
+        "interactive": {
+          "score": 1,
+          "display": "0.2 s",
+          "value": 217.96
+        },
+        "max-potential-fid": {
+          "score": 1,
+          "display": "30 ms",
+          "value": 28
+        },
+        "server-response-time": {
+          "score": 1,
+          "display": "Root document took 0 ms",
+          "value": 2
+        },
+        "total-byte-weight": {
+          "score": 1,
+          "display": "Total size was 74 KiB",
+          "value": 75693
+        },
+        "mainthread-work-breakdown": {
+          "score": 1,
+          "display": "0.2 s",
+          "value": 196.22
+        },
+        "unused-javascript": {
+          "score": 0.5,
+          "display": "Est savings of 20 KiB",
+          "value": 0
+        },
+        "unused-css-rules": {
+          "score": 1,
+          "display": null,
+          "value": 0
+        }
+      },
+      "opportunities": {
+        "render-blocking-insight": {
+          "score": 1,
+          "display": null,
+          "value": 0
+        },
+        "lcp-discovery-insight": {
+          "score": 1,
+          "display": null,
+          "value": 0
+        },
+        "cache-insight": {
+          "score": 1,
+          "display": null,
+          "value": 0
+        },
+        "network-dependency-tree-insight": {
+          "score": 0,
+          "display": null,
+          "value": null
+        },
+        "unsized-images": {
+          "score": 1,
+          "display": null,
+          "value": null
+        },
+        "unused-javascript": {
+          "score": 0.5,
+          "display": "Est savings of 20 KiB",
+          "value": 0
+        },
+        "mainthread-work-breakdown": {
+          "score": 1,
+          "display": "0.2 s",
+          "value": 196.22
+        }
+      },
+      "requests": {
+        "count": 8,
+        "byType": {
+          "Document": 1,
+          "Image": 6,
+          "Script": 1
+        },
+        "heaviest": [
+          {
+            "url": "/assets/index-DSe8hzT8.js",
+            "transferSize": 60662
+          },
+          {
+            "url": "/",
+            "transferSize": 10271
+          },
+          {
+            "url": "/assets/watch-B_NX4i-I.svg",
+            "transferSize": 822
+          },
+          {
+            "url": "/hero/nova-x9-hero.v1.svg",
+            "transferSize": 819
+          },
+          {
+            "url": "/assets/phone-front-DIQ7Ff_j.svg",
+            "transferSize": 819
+          }
+        ]
+      },
+      "failingAudits": [
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        }
+      ]
     }
   ],
-  "generatedAt": "2026-12-29T09:23:37.985Z",
+  "generatedAt": "2026-12-29T10:31:40.091Z",
   "note": "Raw Lighthouse reports live in <out>/lighthouse/ (git-ignored). This digest is the committed evidence."
 }

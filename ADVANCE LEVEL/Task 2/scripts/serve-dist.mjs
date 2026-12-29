@@ -28,6 +28,7 @@ const [, , dirArg = "../Task 1/dist-demo", portArg = "4180", ...flags] = process
 const ROOT = resolve(process.cwd(), dirArg);
 const PORT = Number(portArg);
 const GZIP = !flags.includes("--no-gzip");
+let warnedNoGzip = false;
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -95,6 +96,20 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, headers);
     createReadStream(file).pipe(createGzip({ level: 9 })).pipe(res);
     return;
+  }
+
+  /* Loud, once-per-run warning: an uncompressed 188 kB entry chunk costs ~4
+     Lighthouse points (100 → 96). If this fires in a real deployment, the
+     compression is missing in front of the app, not in the build. */
+  if (GZIP && COMPRESSIBLE.has(ext) && !acceptsGzip && !warnedNoGzip) {
+    warnedNoGzip = true;
+    console.warn(
+      "  ⚠ client does not accept gzip — serving " +
+        file.replace(ROOT + "/", "") +
+        " uncompressed (" +
+        stat.size.toLocaleString("en-US") +
+        " B). Production hosts (Netlify/Vercel/nginx) compress by default; a bare static file server does not."
+    );
   }
 
   headers["Content-Length"] = stat.size;

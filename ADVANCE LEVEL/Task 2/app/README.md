@@ -10,7 +10,11 @@ A React component library for **surplus Gd** — a premium gadget retailer cover
 > colour-contrast fixes. See [`../OPTIMIZATION-REPORT.md`](../OPTIMIZATION-REPORT.md) for the
 > before/after evidence. The original, unoptimised app is untouched in Task 1.
 
-Live showcase: `npm run dev` → http://localhost:5177 · Storybook: `npm run storybook` → http://localhost:6007
+Live showcase: `npm run dev` → http://localhost:5178 · Storybook: `npm run storybook` → http://localhost:6008
+
+> **Measuring performance?** Only a *production build* counts: `npm run measure` builds, serves on
+> :4182 with the real cache policy and runs Lighthouse for you. The dev server (:5178) and
+> `npm run preview` are not comparable with the baseline — see [`../REGRESSION-INVESTIGATION.md`](../REGRESSION-INVESTIGATION.md).
 
 ---
 
@@ -31,8 +35,9 @@ Live showcase: `npm run dev` → http://localhost:5177 · Storybook: `npm run st
 
 ```bash
 npm install            # install dependencies (React 18/19 peer)
-npm run dev            # showcase page on :5177
-npm run storybook      # component docs on :6007
+npm run dev            # showcase page on :5178
+npm run storybook      # component docs on :6008
+npm run measure        # build + serve + Lighthouse (3 mobile + desktop)
 npm run build:lib      # library bundle in dist/
 ```
 
@@ -296,12 +301,13 @@ const [open, setOpen] = useState(false);
 
 | Script | Purpose |
 | --- | --- |
-| `npm run dev` | Showcase page — Vite dev server on **5177** |
-| `npm run preview` | Preview the built showcase on **4177** |
+| `npm run dev` | Showcase page — Vite dev server on **5178** (never measure this) |
+| `npm run preview` | Preview the built showcase on **4178** |
+| `npm run measure` | Build, serve on **4182** with production headers, run 3× mobile + desktop Lighthouse into `../optimized/` |
 | `npm run build` | Showcase production build → `dist-demo/` (entry CSS inlined, 10 lazy chunks) |
 | `npm run serve:dist` | Serve `dist-demo/` with gzip + the production cache policy (`node scripts/serve-dist.mjs`) |
 | `npm run build:lib` | Library build (ESM + CJS + CSS) → `dist/` |
-| `npm run storybook` | Storybook dev server on **6007** |
+| `npm run storybook` | Storybook dev server on **6008** |
 | `npm run build-storybook` | Static Storybook → `storybook-static/` |
 | `npm run prepublishOnly` | Runs `build:lib` before publishing (never used here — nothing is published) |
 
@@ -337,7 +343,7 @@ ADVANCE LEVEL/Task 1/
 │   └── index.js              # public API — 28 named exports
 ├── index.html
 ├── package.json
-├── vite.config.js            # demo (5177) / preview (4177)
+├── vite.config.js            # demo (5178) / preview (4178)
 └── vite.lib.config.js        # library build (dist/)
 ```
 

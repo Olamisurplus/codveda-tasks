@@ -291,8 +291,12 @@ LCP 428 ms → 208 ms. Design verified unchanged by an element-by-element comput
 
 ```bash
 cd "ADVANCE LEVEL/Task 2/app"
-npm ci && npm run build && npm run serve:dist   # optimised build on :4182
+npm ci && npm run measure   # build → serve on :4182 → 3× mobile + desktop Lighthouse
 ```
+
+Only a production build is comparable with the baseline: the dev server (`:5178`) and `vite preview`
+(`:4178`) are not. `scripts/lighthouse-baseline.mjs` refuses to measure a dev server, and
+`Task 2/REGRESSION-INVESTIGATION.md` documents the reproduction matrix behind that guard.
 
 Full evidence: `ADVANCE LEVEL/Task 2/OPTIMIZATION-REPORT.md` and
 `ADVANCE LEVEL/Task 2/optimized/`. Not published, not deployed.

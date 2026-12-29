@@ -45,10 +45,11 @@
     "build": "vite build",
     "build:lib": "vite build --config vite.lib.config.js && node scripts/copy-tokens.mjs",
     "preview": "vite preview",
-    "storybook": "storybook dev -p 6007 --host 0.0.0.0 --no-open",
+    "storybook": "storybook dev -p 6008 --host 0.0.0.0 --no-open",
     "build-storybook": "storybook build",
     "prepublishOnly": "npm run build:lib",
-    "serve:dist": "node ../scripts/serve-dist.mjs dist-demo 4182"
+    "serve:dist": "node ../scripts/serve-dist.mjs dist-demo 4182",
+    "measure": "node ../scripts/measure-optimized.mjs"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",
