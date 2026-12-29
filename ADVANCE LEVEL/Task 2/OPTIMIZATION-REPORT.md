@@ -36,6 +36,13 @@ TBT 0, transfer 75 693 B (was 85 495 B), requests 8 (was 10).
 
 ---
 
+> **Errata (post-review).** A reader reproduced "performance 61" locally; investigation showed the
+> measurement was taken against a **Vite dev server** (a stale Task 1 server was holding port 5177), not
+> against the build. The production build re-measured at 100 / 100 / 100 / 100 on the same machine, and
+> nothing in this report changed. The runner now refuses to measure a dev server, the app moved to its
+> own ports (dev 5178, preview 4178, Storybook 6008), and `npm run measure` performs the whole
+> production measurement in one step. Full evidence: [`REGRESSION-INVESTIGATION.md`](REGRESSION-INVESTIGATION.md).
+
 ## 1. How these numbers were produced
 
 The rules from step 1 are unchanged, so the before/after comparison is apples to apples:
@@ -476,6 +483,8 @@ previously real "cannot update a component while rendering a different component
 ```bash
 cd "ADVANCE LEVEL/Task 2/app"
 npm ci
+npm run measure                    # ← one command: build, serve on :4182, 3× mobile + desktop
+                                   #   (equivalent manual route below)
 npm run build                      # → dist-demo/  (HTML with inlined CSS + 10 lazy chunks)
 
 cd ..

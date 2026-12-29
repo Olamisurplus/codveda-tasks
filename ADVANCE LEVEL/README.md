@@ -53,10 +53,15 @@ A two-step performance task on the Task 1 storefront, kept entirely inside
 ```bash
 cd "Task 2/app"
 npm ci
-npm run dev          # optimised showcase → http://localhost:5177
+npm run dev          # optimised showcase  → http://localhost:5178
 npm run build        # production build     → dist-demo/
 npm run serve:dist   # serve it as prod      → http://localhost:4182
+npm run measure      # build + serve + Lighthouse (3× mobile, desktop) → ../optimized/
 ```
+
+Ports differ from Task 1 on purpose (5178 / 4178 / 6008 vs 5177 / 4177 / 6007), so a leftover Task 1
+dev server can never be mistaken for this one. Only the production build is comparable with the
+baseline; see [`Task 2/REGRESSION-INVESTIGATION.md`](Task%202/REGRESSION-INVESTIGATION.md).
 
 | | Baseline | Optimised (median of 4) |
 | --- | --- | --- |

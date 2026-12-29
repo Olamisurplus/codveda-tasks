@@ -19,6 +19,12 @@
  * the optimization pass keeps its before/after evidence side by side without
  * ever overwriting the original baseline.
  *
+ * GUARD: before measuring, the script fetches the URL and refuses to run against
+ * a Vite dev server (unbundled `/@vite/client` + `/src/*.jsx` modules), because a
+ * dev-server score is not comparable with a production one — the documented
+ * baseline is 65 on the dev server versus 99 on the build. Pass
+ * `--allow-dev-server` if you really do want that measurement.
+ *
  * Environment:
  *   CHROME_PATH        Chrome/Chromium binary (skips Lighthouse auto-discovery)
  *   LIGHTHOUSE_FLAGS   extra --chrome-flags, default:
@@ -63,12 +69,13 @@ const OPPORTUNITY_IDS = [
 ];
 
 function parseArgs(argv) {
-  const args = { url: null, label: "production", only: null, out: null };
+  const args = { url: null, label: "production", only: null, out: null, allowDevServer: false };
   for (let i = 2; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "--label") args.label = argv[++i];
     else if (arg === "--only") args.only = argv[++i];
     else if (arg === "--out") args.out = argv[++i];
+    else if (arg === "--allow-dev-server") args.allowDevServer = true;
     else if (!args.url) args.url = arg;
   }
   return args;
@@ -155,6 +162,68 @@ if (!args.url) {
   process.exit(1);
 }
 if (args.out) process.env.LH_OUT = args.out;
+
+/**
+ * Look at what is actually being served before spending a minute on Lighthouse.
+ * A Vite dev server ships `/@vite/client`, react-refresh and dozens of raw
+ * `.jsx` modules; a production build ships one hashed entry script.
+ */
+async function classifyTarget(url) {
+  try {
+    const response = await fetch(url, { redirect: "follow" });
+    const html = await response.text();
+    const moduleScripts = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map((match) => match[1]);
+    const looksLikeDev =
+      /\/@vite\/client|@react-refresh|__vite__/.test(html) ||
+      moduleScripts.some((src) => src.startsWith("/src/") || src.startsWith("/@"));
+    const entry = moduleScripts.find((src) => /\/assets\/.+-[A-Za-z0-9_-]{8}\.js$/.test(src));
+    return {
+      status: response.status,
+      htmlBytes: Buffer.byteLength(html),
+      compressed: (response.headers.get("content-encoding") || "identity"),
+      looksLikeDev,
+      entry,
+      moduleScripts,
+    };
+  } catch (error) {
+    return { error: error.message };
+  }
+}
+
+const target = await classifyTarget(args.url);
+if (target.error) {
+  console.error("Cannot reach " + args.url + " — " + target.error);
+  process.exit(1);
+}
+if (target.status >= 400) {
+  console.error(args.url + " answered HTTP " + target.status + ". Is the server running and pointing at a build?");
+  process.exit(1);
+}
+if (target.looksLikeDev) {
+  console.error("\n✗ " + args.url + " is serving a Vite DEV server, not a production build.");
+  console.error("  Its HTML references " + (target.moduleScripts.slice(0, 3).join(", ") || "/@vite/client or /src/*.jsx") + " …");
+  console.error("  Dev-server scores are not comparable with the baseline (65 vs 99 for the same app)");
+  console.error("  because nothing is bundled, minified or tree-shaken.");
+  console.error("\n  Measure a production build instead:");
+  console.error('    cd "ADVANCE LEVEL/Task 2/app" && npm run build');
+  console.error('    cd "ADVANCE LEVEL/Task 2" && node scripts/serve-dist.mjs app/dist-demo 4182');
+  console.error("    node scripts/lighthouse-baseline.mjs http://127.0.0.1:4182/ --label check --only mobile");
+  console.error("\n  Pass --allow-dev-server to measure it anyway.\n");
+  if (!args.allowDevServer) process.exit(2);
+} else {
+  console.log(
+    "target: production build · entry " +
+      (target.entry || "(no hashed /assets entry found)") +
+      " · HTML " +
+      target.htmlBytes.toLocaleString("en-US") +
+      " B (" +
+      target.compressed +
+      ") · " +
+      target.moduleScripts.length +
+      " module script(s)"
+  );
+  if (!target.entry) console.log("  ⚠ no hashed /assets/*.js entry script — is this really the built app?");
+}
 
 const OUT_DIR_FINAL = resolve(HERE, "..", process.env.LH_OUT || "baseline");
 const RAW_DIR_FINAL = join(OUT_DIR_FINAL, "lighthouse");

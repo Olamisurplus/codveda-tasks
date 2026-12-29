@@ -20,6 +20,7 @@ changed: the optimised application is a copy in [`app/`](app), the baseline evid
 | [`baseline/measurements.json`](baseline/measurements.json) | Committed static inventory (payload sizes, gzip sizes, image weights, lazy-loading and sizing attributes, dependency surface). |
 | [`baseline/README.md`](baseline/README.md) | How the numbers were produced, the exact commands, and the caveats. |
 | [`OPTIMIZATION-REPORT.md`](OPTIMIZATION-REPORT.md) | The step-2 deliverable: what was changed, why, before/after Lighthouse tables, files touched, remaining issues. |
+| [`REGRESSION-INVESTIGATION.md`](REGRESSION-INVESTIGATION.md) | Investigation of the reported "performance dropped to 61": reproduction matrix, root cause (a dev server on the dev port), and the guard that prevents it. |
 | [`app/`](app) | The optimised storefront (copy of Task 1 + the delivery work). Same components, same design. |
 | [`optimized/`](optimized) | Optimised-build evidence: Lighthouse digest (4 mobile + 1 desktop), asset inventory, design-parity diff, image-format probe. |
 | `scripts/` | Tooling: production-like static server, Lighthouse runner, asset inventory, design-parity check, image-format probe. |
@@ -56,13 +57,29 @@ The storefront itself lives in Task 1 and is untouched. To run the **optimised**
 ```bash
 cd "ADVANCE LEVEL/Task 2/app"
 npm ci
-npm run dev        # optimised showcase, dev server → http://localhost:5177
+npm run dev        # optimised showcase, dev server → http://localhost:5178
 npm run build      # production build → app/dist-demo/
-npm run preview    # serve the build          → http://localhost:4177
-npm run storybook  # component docs           → http://localhost:6007
+npm run preview    # serve the build          → http://localhost:4178
+npm run storybook  # component docs           → http://localhost:6008
+npm run measure    # build + serve on :4182 + Lighthouse (3× mobile, desktop) → optimized/
 ```
 
 Serve `app/dist-demo` with `scripts/serve-dist.mjs` (not `vite preview`) whenever you are measuring.
+
+### Only the production build is comparable with the baseline
+
+| Target | Measured mobile score | Comparable? |
+| --- | --- | --- |
+| `serve-dist.mjs app/dist-demo` (:4182, gzip + cache headers) | **100** | ✅ this is the baseline route |
+| same build, no gzip | 96 | close, but note the compression |
+| `npm run preview` (:4178) | 100 perf, SEO 92 (no `robots.txt`) | ⚠ SEO not comparable |
+| `npm run dev` (:5178, Vite dev server) | 96 now / **65 for Task 1's dev server** | ❌ unbundled, not comparable |
+| a stale Task 1 dev server on :5177 | **66** | ❌ this is what a "61" looks like |
+
+`scripts/lighthouse-baseline.mjs` now **refuses** to run against a dev server unless you pass
+`--allow-dev-server`, and prints the target it detected (`entry /assets/index-<hash>.js · HTML … B (gzip)`).
+Details and the full reproduction matrix:
+[`REGRESSION-INVESTIGATION.md`](REGRESSION-INVESTIGATION.md).
 
 The original Task 1 project:
 
