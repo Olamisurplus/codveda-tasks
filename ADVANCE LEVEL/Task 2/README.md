@@ -2,9 +2,16 @@
 
 Performance work on the **surplus Gd** gadget storefront built in `ADVANCE LEVEL/Task 1`.
 
-**Status: step 1 of the task — baseline audit only. Nothing has been optimised yet, and no file in
-Task 1 has been changed.** This folder currently holds the audit, the reproducible measurement
-tooling and the baseline numbers that later optimisations will be compared against.
+**Status: complete — audit (step 1) and optimisation pass (step 2).** No file in Task 1 has been
+changed: the optimised application is a copy in [`app/`](app), the baseline evidence in
+[`baseline/`](baseline) was never overwritten, and every before/after number is in
+[`OPTIMIZATION-REPORT.md`](OPTIMIZATION-REPORT.md).
+
+| | |
+| --- | --- |
+| Baseline, mobile | performance 99 · accessibility 97 · pipes 100/100 — LCP 1.48 s, TBT 114 ms, 80 KiB |
+| Optimised, mobile (median of 4 runs) | **100 · 100 · 100 · 100** — LCP **757 ms**, TBT **58 ms**, 73 347 B |
+| Optimised, desktop | **100 · 100 · 100 · 100** — LCP 208 ms (was 428 ms), 8 requests (was 10) |
 
 | Document | What it covers |
 | --- | --- |
@@ -12,7 +19,10 @@ tooling and the baseline numbers that later optimisations will be compared again
 | [`baseline/lighthouse-summary.json`](baseline/lighthouse-summary.json) | Committed digest of every Lighthouse run (scores, Core Web Vitals, requests, failing audits). |
 | [`baseline/measurements.json`](baseline/measurements.json) | Committed static inventory (payload sizes, gzip sizes, image weights, lazy-loading and sizing attributes, dependency surface). |
 | [`baseline/README.md`](baseline/README.md) | How the numbers were produced, the exact commands, and the caveats. |
-| `scripts/` | Zero-dependency tooling to reproduce the baseline: a production-like static server, a Lighthouse runner and a static inventory script. |
+| [`OPTIMIZATION-REPORT.md`](OPTIMIZATION-REPORT.md) | The step-2 deliverable: what was changed, why, before/after Lighthouse tables, files touched, remaining issues. |
+| [`app/`](app) | The optimised storefront (copy of Task 1 + the delivery work). Same components, same design. |
+| [`optimized/`](optimized) | Optimised-build evidence: Lighthouse digest (4 mobile + 1 desktop), asset inventory, design-parity diff, image-format probe. |
+| `scripts/` | Tooling: production-like static server, Lighthouse runner, asset inventory, design-parity check, image-format probe. |
 
 ---
 
@@ -40,7 +50,21 @@ Baseline Lighthouse (mobile emulation, simulated slow 4G, 4× CPU): **performanc
 
 ## Run the project locally
 
-The storefront itself lives in Task 1 and is untouched:
+The storefront itself lives in Task 1 and is untouched. To run the **optimised** version, use
+[`app/`](app) — it has the same scripts:
+
+```bash
+cd "ADVANCE LEVEL/Task 2/app"
+npm ci
+npm run dev        # optimised showcase, dev server → http://localhost:5177
+npm run build      # production build → app/dist-demo/
+npm run preview    # serve the build          → http://localhost:4177
+npm run storybook  # component docs           → http://localhost:6007
+```
+
+Serve `app/dist-demo` with `scripts/serve-dist.mjs` (not `vite preview`) whenever you are measuring.
+
+The original Task 1 project:
 
 ```bash
 cd "ADVANCE LEVEL/Task 1"
@@ -62,8 +86,9 @@ performance. The audit serves the build with gzip plus the cache policy a static
 
 ```bash
 cd "ADVANCE LEVEL/Task 2"
-node scripts/serve-dist.mjs "../Task 1/dist-demo" 4180
-# → http://127.0.0.1:4180  (gzip, HTML no-cache, hashed assets immutable, /public files 1 h)
+node scripts/serve-dist.mjs "../Task 1/dist-demo" 4180    # baseline build
+node scripts/serve-dist.mjs app/dist-demo 4182            # optimised build
+# → gzip, HTML no-cache, fingerprinted assets + /hero immutable 1 y, other public files 1 day
 ```
 
 Options: `--no-gzip` to see the uncompressed delta.
@@ -121,23 +146,48 @@ A performance budget proposal (to be wired in when the optimisation step starts)
 
 ```bash
 cd "ADVANCE LEVEL/Task 2"
-node scripts/measure-assets.mjs                 # reads ../Task 1, writes baseline/measurements.json
-node scripts/measure-assets.mjs --task1 "../Task 1"
+node scripts/measure-assets.mjs                                        # ../Task 1 → baseline/measurements.json
+node scripts/measure-assets.mjs --project app --out optimized/measurements.json
+```
+
+### Optimised runs and design parity
+
+```bash
+# Lighthouse for the optimised build — --out keeps baseline/ pristine
+node scripts/lighthouse-baseline.mjs http://127.0.0.1:4182/ --label run-1 --only mobile --out optimized
+node scripts/lighthouse-baseline.mjs http://127.0.0.1:4182/ --label run-d --only desktop --out optimized
+
+# element-by-element style diff between the two builds (needs puppeteer-core + a Chrome binary)
+node scripts/check-design-parity.mjs http://127.0.0.1:4180/ http://127.0.0.1:4182/ optimized/design-parity.json
+
+# is WebP/AVIF worth it for this artwork? (needs sharp)
+node scripts/probe-image-formats.mjs
 ```
 
 ---
 
 ## Ground rules for this task
 
-- Task 1 is treated as **read-only reference material**; the audit reads it and builds copies under
-  `/tmp`, so nothing in `ADVANCE LEVEL/Task 1/`, `BASIC LEVEL/` or `INTERMEDIATE LEVEL/` changes.
+- Task 1 is treated as **read-only reference material**: the optimisation pass copied it to
+  `app/` and changed only that copy, so nothing in `ADVANCE LEVEL/Task 1/`, `BASIC LEVEL/` or
+  `INTERMEDIATE LEVEL/` changes.
 - Branding, palette and component APIs stay as they are — this is a performance task, not a redesign.
 - Every number quoted in the report is reproducible with the commands above; raw Lighthouse JSON is
   git-ignored, the digests are committed.
 
-## Next steps (not started)
+## What happened in step 2 (summary)
 
-1. Freeze this baseline (done) and record the numbers in the PR description.
-2. Apply the P0/P1 items from the audit to a working copy under `ADVANCE LEVEL/Task 2/`.
-3. Re-run `lighthouse-baseline.mjs` and `measure-assets.mjs`, diff against `baseline/`, and document
-   the before/after delta.
+Applied to `app/` only, in the five areas the task asked for:
+
+1. **Images** — `width`/`height` on every shipped image, `decoding`, `fetchpriority="high"` + a
+   `<link rel="preload">` for the hero, lazy loading below the fold, bundler-fingerprinted artwork, and a
+   measured (not assumed) decision to keep SVG instead of WebP.
+2. **JavaScript** — five showcase sections and the dialog stack split into lazy chunks, a viewport-gated
+   `DeferredSection` wrapper, deep imports instead of the barrel, `memo` + `useCallback` where it pays.
+3. **CSS** — CSS follows the code split, the entry stylesheet is inlined into the HTML, cascade order
+   preserved.
+4. **Caching** — `public/_headers` + `vercel.json` + the audit server all describe the same policy:
+   immutable for fingerprinted output, `no-cache` for HTML only.
+5. **Accessibility** — both colour-contrast failures fixed with contrast-derived ink, no content removed.
+
+Full detail, tables and caveats: [`OPTIMIZATION-REPORT.md`](OPTIMIZATION-REPORT.md).

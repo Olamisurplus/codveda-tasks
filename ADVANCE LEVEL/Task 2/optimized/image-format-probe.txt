@@ -1,0 +1,12 @@
+phone-front.svg   400px  webp   3388 B (2.3×)  ·  avif   2415 B (1.6×)  ·  png  15953 B (10.7×)  ·  svg 1494 B
+phone-front.svg   800px  webp   7186 B (4.8×)  ·  avif   3572 B (2.4×)  ·  png  34553 B (23.1×)  ·  svg 1494 B
+laptop.svg        400px  webp   3124 B (2.8×)  ·  avif   2152 B (1.9×)  ·  png   9261 B (8.4×)  ·  svg 1108 B
+laptop.svg        800px  webp   6928 B (6.3×)  ·  avif   3277 B (3.0×)  ·  png  22464 B (20.3×)  ·  svg 1108 B
+headphones.svg    400px  webp   5108 B (5.1×)  ·  avif   3335 B (3.3×)  ·  png  11720 B (11.8×)  ·  svg 997 B
+headphones.svg    800px  webp  11252 B (11.3×)  ·  avif   6096 B (6.1×)  ·  png  26166 B (26.2×)  ·  svg 997 B
+watch.svg         400px  webp   4280 B (3.8×)  ·  avif   2824 B (2.5×)  ·  png  13269 B (11.7×)  ·  svg 1137 B
+watch.svg         800px  webp   9198 B (8.1×)  ·  avif   4522 B (4.0×)  ·  png  28934 B (25.4×)  ·  svg 1137 B
+
+Measured with sharp 0.33.5 (libvips 8.15): resize(contain) to the target box, webp q80 / avif q55 /
+png default, SVG density 384 (2x the target box). Reproduce with scripts/probe-image-formats.mjs.
+Every raster encoding is 1.6x-11x larger than the SVG it replaces, so the storefront keeps SVG.

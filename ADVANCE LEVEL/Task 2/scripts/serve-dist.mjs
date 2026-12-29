@@ -6,9 +6,14 @@
  * no compression, no caching), so every baseline run is measured against a
  * production build served with:
  *   - gzip for text resources,
- *   - `Cache-Control: no-cache` for HTML,
- *   - `Cache-Control: public, max-age=31536000, immutable` for hashed assets,
- *   - `Cache-Control: public, max-age=3600` for un-hashed files from /public.
+ *   - `Cache-Control: no-cache` for HTML (it is the only mutable response),
+ *   - `Cache-Control: public, max-age=31536000, immutable` for fingerprinted
+ *     bundles under /assets and for versioned artwork under /hero,
+ *   - `Cache-Control: public, max-age=86400, stale-while-revalidate=604800`
+ *     for anything else that is not fingerprinted.
+ *
+ * The same policy ships as deployment config in `app/public/_headers`
+ * (Netlify / Cloudflare Pages) and `app/vercel.json`.
  *
  * Usage:
  *   node scripts/serve-dist.mjs "../Task 1/dist-demo" 4180
@@ -70,9 +75,18 @@ const server = http.createServer((req, res) => {
   }
 
   const ext = extname(file);
+  const versioned = /^\/hero\//.test(requested);
   const cacheControl =
-    ext === ".html" ? "no-cache" : HASHED.test(file) ? "public, max-age=31536000, immutable" : "public, max-age=3600";
-  const headers = { "Content-Type": TYPES[ext] || "application/octet-stream", "Cache-Control": cacheControl };
+    ext === ".html"
+      ? "no-cache"
+      : HASHED.test(file) || versioned
+        ? "public, max-age=31536000, immutable"
+        : "public, max-age=86400, stale-while-revalidate=604800";
+  const headers = {
+    "Content-Type": TYPES[ext] || "application/octet-stream",
+    "Cache-Control": cacheControl,
+    "X-Content-Type-Options": "nosniff",
+  };
   const acceptsGzip = String(req.headers["accept-encoding"] || "").includes("gzip");
 
   if (GZIP && COMPRESSIBLE.has(ext) && acceptsGzip) {
@@ -92,5 +106,5 @@ server.listen(PORT, "0.0.0.0", () => {
   console.log("surplus Gd audit server → http://127.0.0.1:" + PORT);
   console.log("  root:  " + ROOT);
   console.log("  gzip:  " + (GZIP ? "on" : "off"));
-  console.log("  cache: html no-cache · hashed assets immutable · public files 1 h");
+  console.log("  cache: html no-cache · /assets + /hero immutable 1 y · other public 1 d");
 });

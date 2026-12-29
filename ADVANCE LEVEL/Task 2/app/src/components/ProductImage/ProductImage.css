@@ -1,0 +1,6 @@
+/* `display: contents` keeps the <picture> wrapper out of the layout tree, so a
+   card that switches on modern-format sources lays out exactly like one that
+   does not. */
+.sg-picture {
+  display: contents;
+}

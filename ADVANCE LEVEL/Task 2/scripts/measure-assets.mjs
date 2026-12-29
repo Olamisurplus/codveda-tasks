@@ -9,8 +9,10 @@
  * Usage:
  *   node scripts/measure-assets.mjs                       # ../Task 1
  *   node scripts/measure-assets.mjs --task1 "../Task 1"   # explicit path
+ *   node scripts/measure-assets.mjs --project app --out optimized/measurements.json
  *
- * Writes baseline/measurements.json and prints a summary table.
+ * Writes baseline/measurements.json by default (never point this at the
+ * baseline when measuring the optimized build — pass `--out`).
  */
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, extname, join, relative, resolve } from "node:path";
@@ -19,9 +21,12 @@ import { gzipSync } from "node:zlib";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
-const task1Index = args.indexOf("--task1");
-const TASK1 = resolve(HERE, "..", task1Index >= 0 ? args[task1Index + 1] : "../Task 1");
-const OUT = resolve(HERE, "..", "baseline", "measurements.json");
+const flag = (name, fallback = null) => {
+  const index = args.indexOf("--" + name);
+  return index >= 0 ? args[index + 1] : fallback;
+};
+const TASK1 = resolve(HERE, "..", flag("project", flag("task1", "../Task 1")));
+const OUT = resolve(HERE, "..", flag("out", "baseline/measurements.json"));
 
 const IGNORE = new Set(["node_modules", "dist", "dist-demo", "storybook-static", ".git", ".vite"]);
 const gzipSize = (buffer) => gzipSync(buffer, { level: 9 }).length;
@@ -110,7 +115,10 @@ const assetsBuild = demoBuild && demoBuild["assets/"]
 const libBuild = buildOutput("dist");
 
 /* ---------- images ---------- */
-const imageDir = join(TASK1, "public", "products");
+const imageDir = existsSync(join(TASK1, "src", "assets", "products"))
+  ? join(TASK1, "src", "assets", "products")
+  : join(TASK1, "public", "products");
+const imagePrefix = imageDir.includes("src/assets") ? "src/assets/products/" : "public/products/";
 // Delivery metrics only look at shipped source (src/), never the Storybook config.
 const shippedSource = files
   .filter(
@@ -134,7 +142,7 @@ const images = existsSync(imageDir)
         const width = /<svg[^>]*\swidth="([^"]+)"/.exec(text);
         const height = /<svg[^>]*\sheight="([^"]+)"/.exec(text);
         return {
-          file: "public/products/" + name,
+          file: imagePrefix + name,
           bytes,
           gzip,
           format: extname(name).slice(1),
@@ -174,6 +182,7 @@ const delivery = {
 
 /* ---------- caching / deployment surface ---------- */
 const deployConfigs = ["_headers", "vercel.json", "netlify.toml", "nginx.conf", ".htaccess", "staticwebapp.config.json"]
+  .flatMap((name) => [name, join("public", name)])
   .filter((name) => existsSync(join(TASK1, name)));
 
 const measurements = {

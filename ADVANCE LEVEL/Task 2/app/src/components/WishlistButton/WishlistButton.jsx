@@ -1,0 +1,45 @@
+import cx from "../../lib/cx.js";
+import { Heart } from "../../lib/icons.jsx";
+import "../../styles/tokens.css";
+import "./WishlistButton.css";
+
+/**
+ * Save-to-wishlist toggle. Uses aria-pressed on a real button and a visible
+ * label in `labelled` mode; in `icon` mode the accessible name comes from
+ * visually hidden text, which is why the icon itself is decorative.
+ */
+export default function WishlistButton({
+  active = false,
+  onToggle,
+  label = "Save to wishlist",
+  activeLabel = "Saved to wishlist",
+  size = "md",
+  variant = "icon",
+  className,
+  ...rest
+}) {
+  const text = active ? activeLabel : label;
+
+  return (
+    <button
+      type="button"
+      className={cx(
+        "sg-wishlist",
+        `sg-wishlist--${variant}`,
+        `sg-wishlist--${size}`,
+        active && "is-active",
+        className
+      )}
+      aria-pressed={active}
+      onClick={(event) => onToggle?.(!active, event)}
+      {...rest}
+    >
+      <Heart size={size === "sm" ? 15 : 18} />
+      {variant === "labelled" ? (
+        <span>{text}</span>
+      ) : (
+        <span className="sg-srOnly">{text}</span>
+      )}
+    </button>
+  );
+}
